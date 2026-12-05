@@ -2,7 +2,7 @@
   "county:abbeville": 5,
   "county:aiken": 35,
   "county:allendale": 1,
-  "county:anderson": 29,
+  "county:anderson": 30,
   "county:barnwell": 7,
   "county:beaufort": 96,
   "county:berkeley": 123,
@@ -19,7 +19,7 @@
   "county:fairfield": 7,
   "county:florence": 72,
   "county:georgetown": 33,
-  "county:greenville": 195,
+  "county:greenville": 198,
   "county:greenwood": 79,
   "county:hampton": 2,
   "county:horry": 135,
@@ -41,5 +41,5 @@
   "county:union": 19,
   "county:york": 131,
   "place:charleston": 51,
-  "place:greenville": 81
+  "place:greenville": 83
 }
