@@ -19,7 +19,7 @@
   "county:fairfield": 7,
   "county:florence": 72,
   "county:georgetown": 33,
-  "county:greenville": 198,
+  "county:greenville": 199,
   "county:greenwood": 79,
   "county:hampton": 2,
   "county:horry": 136,
@@ -36,10 +36,10 @@
   "county:pickens": 59,
   "county:richland": 159,
   "county:saluda": 9,
-  "county:spartanburg": 97,
+  "county:spartanburg": 100,
   "county:sumter": 115,
   "county:union": 19,
   "county:york": 131,
   "place:charleston": 51,
-  "place:greenville": 83
+  "place:greenville": 84
 }
