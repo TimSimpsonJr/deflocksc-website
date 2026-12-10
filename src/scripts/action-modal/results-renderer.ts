@@ -103,13 +103,13 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
       ? ('YOUR ' + group.label.toUpperCase())
       : group.label.toUpperCase();
     const header = document.createElement('h3');
-    header.className = 'text-[#737373] text-xs font-bold tracking-wider uppercase mb-4';
+    header.className = 'text-fg-subtle text-xs font-bold tracking-wider uppercase mb-4';
     header.textContent = headerLabel;
 
     if (group.category === 'local' && (group.countyKey || group.cityKey)) {
       const wrongLink = document.createElement('button');
       wrongLink.type = 'button';
-      wrongLink.className = 'text-[#a3a3a3] hover:text-[#d4d4d4] text-xs font-medium transition-colors cursor-pointer bg-transparent border-none ml-2';
+      wrongLink.className = 'text-fg-muted hover:text-fg-soft text-xs font-medium transition-colors cursor-pointer bg-transparent border-none ml-2';
       wrongLink.textContent = group.matchedDistrict ? 'Wrong district?' : 'Select your district';
       wrongLink.setAttribute('data-action', 'wrong-district');
       wrongLink.setAttribute('data-group', String(gi));
@@ -147,7 +147,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
       nameSpan.textContent = rep.name;
       if (rep.party) {
         const partySpan = document.createElement('span');
-        partySpan.className = 'text-xs font-normal ml-1.5 ' + (rep.party === 'R' ? 'text-red-400' : rep.party === 'D' ? 'text-blue-400' : 'text-[#a3a3a3]');
+        partySpan.className = 'text-xs font-normal ml-1.5 ' + (rep.party === 'R' ? 'text-red-400' : rep.party === 'D' ? 'text-blue-400' : 'text-fg-muted');
         partySpan.textContent = '(' + rep.party + ')';
         nameSpan.appendChild(partySpan);
       }
@@ -157,14 +157,14 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
         siteLink.href = rep.website;
         siteLink.target = '_blank';
         siteLink.rel = 'noopener noreferrer';
-        siteLink.className = 'text-[#a3a3a3] hover:text-white text-xs transition-colors';
+        siteLink.className = 'text-fg-muted hover:text-white text-xs transition-colors';
         siteLink.textContent = 'Profile \u2192\uFE0E';
         nameRow.appendChild(siteLink);
       }
       textDiv.appendChild(nameRow);
 
       const officeSpan = document.createElement('span');
-      officeSpan.className = 'text-[#a3a3a3] text-sm block';
+      officeSpan.className = 'text-fg-muted text-sm block';
       officeSpan.textContent = rep.office;
       textDiv.appendChild(officeSpan);
 
@@ -178,7 +178,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
       if (rep.phone) {
         const phoneLink = document.createElement('a');
         phoneLink.href = 'tel:' + rep.phone.replace(/[^+\d]/g, '');
-        phoneLink.className = 'text-[#fbbf24] hover:text-[#fcd34d] text-sm block transition-colors';
+        phoneLink.className = 'text-accent hover:text-accent-hover text-sm block transition-colors';
         phoneLink.textContent = rep.phone;
         textDiv.appendChild(phoneLink);
       }
@@ -211,7 +211,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
       const noRepDiv = document.createElement('div');
       noRepDiv.className = 'py-2';
       const noRepText = document.createElement('p');
-      noRepText.className = 'text-[#a3a3a3] text-sm italic';
+      noRepText.className = 'text-fg-muted text-sm italic';
       noRepText.textContent = 'Enter a full street address to find your specific ' + group.label.toLowerCase() + '.';
       noRepDiv.appendChild(noRepText);
       repListDiv.appendChild(noRepDiv);
@@ -260,7 +260,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
     details.className = 'mt-4';
 
     const summary = document.createElement('summary');
-    summary.className = 'text-[#a3a3a3] hover:text-[#d4d4d4] text-sm font-medium cursor-pointer transition-colors';
+    summary.className = 'text-fg-muted hover:text-fg-soft text-sm font-medium cursor-pointer transition-colors';
     summary.textContent = 'Preview & edit letter';
     details.appendChild(summary);
 
@@ -268,8 +268,8 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
     previewDiv.className = 'mt-3 space-y-3';
 
     const subjectP = document.createElement('p');
-    subjectP.className = 'text-[#a3a3a3] text-sm';
-    subjectP.innerHTML = '<span class="text-[#737373]">Subject:</span> ' + escapeHtml(group.subject);
+    subjectP.className = 'text-fg-muted text-sm';
+    subjectP.innerHTML = '<span class="text-fg-subtle">Subject:</span> ' + escapeHtml(group.subject);
     previewDiv.appendChild(subjectP);
 
     const textarea = document.createElement('textarea');
@@ -290,7 +290,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
 
     if ((group.category === 'state' || group.category === 'local-matched') && group.reps.length > 1) {
       const noteP = document.createElement('p');
-      noteP.className = 'text-[#737373] text-xs italic';
+      noteP.className = 'text-fg-subtle text-xs italic';
       noteP.textContent = 'The greeting will be personalized for each representative when you click Send Email.';
       previewDiv.appendChild(noteP);
     }

@@ -119,8 +119,8 @@ const cards: ToolkitCard[] = [
     height: 100%;
     min-width: 0;
     padding: 1.05rem 1.1rem;
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.3rem;
     color: inherit;
     text-decoration: none;
@@ -133,7 +133,7 @@ const cards: ToolkitCard[] = [
   }
   .tk-card:hover {
     border-color: rgba(255, 255, 255, 0.22);
-    background: #1e1e1e;
+    background: var(--color-surface-hover);
   }
 
   /* Icon well (detailed variant only). */
@@ -150,10 +150,10 @@ const cards: ToolkitCard[] = [
     width: 40px;
     height: 40px;
     flex: none;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.45rem;
-    background: #141414;
-    color: #ef4444;
+    background: var(--color-surface-sunken);
+    color: var(--color-primary-bright);
   }
   .tk-well svg {
     width: 20px;
@@ -167,7 +167,7 @@ const cards: ToolkitCard[] = [
     gap: 0.6rem;
   }
   .tk-title {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: -0.005em;
@@ -175,13 +175,13 @@ const cards: ToolkitCard[] = [
   }
   .tk-arrow {
     flex: none;
-    color: #dc2626;
+    color: var(--color-primary);
     font-size: 1.1rem;
     line-height: 1;
     transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
   }
   .tk-desc {
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 0.88rem;
     line-height: 1.45;
   }
@@ -199,10 +199,10 @@ const cards: ToolkitCard[] = [
     padding: 0 0.55rem;
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 0.3rem;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     white-space: nowrap;
   }

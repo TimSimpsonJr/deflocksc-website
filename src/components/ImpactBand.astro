@@ -44,8 +44,8 @@ const stats = [
 
 <style>
   .impact-band {
-    background: #0d0d0d; /* base-300 */
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-300); /* base-300 */
+    border-top: 1px solid var(--color-hairline-strong);
     padding-block: clamp(3rem, 7vw, 5.5rem);
   }
   .impact-shell {
@@ -63,7 +63,7 @@ const stats = [
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.12;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
 
   /* Three columns held from desktop through phone; type shrinks rather than
@@ -71,12 +71,12 @@ const stats = [
   .impact-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: #171717; /* base-100 */
+    border: 1px solid var(--color-hairline-strong);
+    background: var(--color-base-100); /* base-100 */
   }
   .istat {
     padding: 1.8rem 1.4rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid var(--color-hairline-strong);
     min-width: 0;
   }
   .istat:first-child {
@@ -86,8 +86,8 @@ const stats = [
     font-size: clamp(1.5rem, 4.6vw, 2.7rem);
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: #dc2626; /* primary — large text, ≥3:1 */
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-primary); /* primary — large text, ≥3:1 */
     font-variant-numeric: tabular-nums;
   }
   .istat-t {
@@ -95,9 +95,9 @@ const stats = [
     font-size: 0.63rem;
     font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     line-height: 1.5;
-    color: #a3a3a3; /* muted — small text, ≥4.5:1 on #171717 */
+    color: var(--color-fg-muted); /* muted — small text, ≥4.5:1 on #171717 */
   }
 
   @media (max-width: 560px) {

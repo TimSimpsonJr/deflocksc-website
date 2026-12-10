@@ -2,6 +2,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { COLOR } from "./design-tokens.js";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
@@ -46,7 +47,7 @@ async function renderLogoOverlay(): Promise<Buffer> {
                       width: "10px",
                       height: "10px",
                       borderRadius: "50%",
-                      backgroundColor: "#dc2626",
+                      backgroundColor: COLOR.primary,
                     },
                   },
                 },
@@ -58,7 +59,7 @@ async function renderLogoOverlay(): Promise<Buffer> {
                     style: {
                       fontSize: 22,
                       fontWeight: 700,
-                      color: "#ffffff",
+                      color: COLOR.white,
                       letterSpacing: "0.12em",
                       fontFamily: "Inter",
                     },
@@ -72,7 +73,7 @@ async function renderLogoOverlay(): Promise<Buffer> {
                     style: {
                       fontSize: 22,
                       fontWeight: 700,
-                      color: "#dc2626",
+                      color: COLOR.primary,
                       letterSpacing: "0.12em",
                       fontFamily: "Inter",
                     },
@@ -86,7 +87,7 @@ async function renderLogoOverlay(): Promise<Buffer> {
                     style: {
                       fontSize: 22,
                       fontWeight: 700,
-                      color: "#ffffff",
+                      color: COLOR.white,
                       letterSpacing: "0.12em",
                       fontFamily: "Inter",
                     },
@@ -112,7 +113,7 @@ async function generateWithImage(featuredImage: string): Promise<Buffer> {
 
   // Resize to cover OG dimensions on a dark background
   const base = await sharp(imgBuf)
-    .resize(OG_WIDTH, OG_HEIGHT, { fit: "contain", background: "#111111" })
+    .resize(OG_WIDTH, OG_HEIGHT, { fit: "contain", background: COLOR["surface-inset"] })
     .png()
     .toBuffer();
 
@@ -137,7 +138,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: "60px",
-          backgroundColor: "#111111",
+          backgroundColor: COLOR["surface-inset"],
           fontFamily: "Inter",
         },
         children: [
@@ -147,7 +148,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
               style: {
                 width: "80px",
                 height: "6px",
-                backgroundColor: "#dc2626",
+                backgroundColor: COLOR.primary,
                 marginBottom: "24px",
               },
             },
@@ -159,7 +160,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
               style: {
                 fontSize: title.length > 60 ? 48 : 64,
                 fontWeight: 700,
-                color: "#ffffff",
+                color: COLOR.white,
                 lineHeight: 1.2,
                 marginBottom: "24px",
               },
@@ -171,7 +172,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
               children: "DeflockSC",
               style: {
                 fontSize: 24,
-                color: "#737373",
+                color: COLOR["fg-subtle"],
                 fontWeight: 700,
               },
             },

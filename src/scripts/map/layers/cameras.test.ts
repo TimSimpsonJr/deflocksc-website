@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CAMERA_LAYER_IDS, parseDirection, wikimediaThumbnailUrl, createConeImage } from './cameras.js';
+import { COLOR } from '../../../lib/design-tokens.js';
 
 describe('parseDirection', () => {
   it('returns null for undefined tags', () => {
@@ -203,14 +204,14 @@ describe('createConeImage', () => {
     expect(radius).toBe(7);
     expect(radius).toBeLessThan(36);
     expect(end - start).toBeCloseTo(Math.PI * 2, 10);
-    expect(ops.filter((o) => o.op === 'fill')[1].fillStyle).toBe('#ef4444');
+    expect(ops.filter((o) => o.op === 'fill')[1].fillStyle).toBe(COLOR['primary-bright']);
   });
 
   it('outlines the centre dot with a darker red hairline', () => {
     const { ops } = installCanvasRecorder();
     createConeImage();
     const stroke = ops.find((o) => o.op === 'stroke')!;
-    expect(stroke.strokeStyle).toBe('#991b1b');
+    expect(stroke.strokeStyle).toBe(COLOR['primary-deep']);
     expect(stroke.lineWidth).toBe(1);
   });
 

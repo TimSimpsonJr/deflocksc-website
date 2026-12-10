@@ -24,13 +24,13 @@ src/
     LegislationAsks.astro       # Oconee-model ordinance asks (6 cards + ask-frame stats); keeps legacy #bill-tracker anchor
     TakeActionZone.astro        # Primary CTA band (speak at council) → ActionModal; embeds ToolkitCards
     ToolkitCards.astro          # Shared 4-card /toolkit/* row (homepage + toolkit index)
-    EventsStrip.astro           # Build-time upcoming-events strip (reuses the events-view pipeline)
+    HomeEvents.astro            # Homepage capped events preview reusing EventsExplorer's two-panel
     SignalCta.astro             # Closing Signal-group CTA — no analytics, scraper-hidden redirect
     Nav.astro, Footer.astro     # Fixed nav (Toolkit dropdown + Take Action CTA) + multi-column footer
     ActionModal.astro           # Rep lookup: geolocation, address, or manual dropdown
     CouncilBrief.astro          # Shared city/county "leave-behind" brief: dark on screen, light @media print sheet
     ToolkitFoia/Speaking/Outreach/Legal.astro    # The 4 toolkit subpage bodies
-    EventsList/Month/Map.astro, SubmitEventForm.astro  # Calendar list/month/map views + community submission form
+    EventsExplorer.astro, EventsList/Month/Map.astro, SubmitEventForm.astro  # Events two-panel shell + list/month/map views + submission form
   pages/
     index.astro                 # Homepage — assembles the section components above
     404.astro                   # Branded error page
@@ -44,6 +44,7 @@ src/
     district-matcher.ts, geo-utils.ts, sc-camera-count.ts   # District matching + geometry (rep lookup) + shared SC camera count/payload validator
     overpass.ts                 # Pure Overpass rules: mirrors, query builder, envelope/freshness/like-scope-regression asserts, element mapping
     blog-utils.ts, og-image.ts          # Read-time/related posts + Satori OG image
+    design-tokens.ts            # COLOR mirror of global.css tokens for MapLibre/Satori/canvas (+test asserts no drift)
     event-schema.ts, public-event.ts    # Submitted-event validation + public (private-field-stripped) projection
     recurrence.ts, fold-events.ts       # Recurring-series rule expansion + folding into dated instances
     events-view.ts, council-events.ts   # Calendar view filtering + council-meeting-derived events
@@ -69,7 +70,7 @@ src/
     council-brief.ts            # Typed content for the two council leave-behind briefs (city + county)
     brief-icons.ts, homepage-asks.ts    # Shared Tabler glyphs + homepage-abridged ordinance asks/stats (+ homepage-asks.test.ts)
     toolkit-foia|speaking|outreach|legal.json  # Data for the 4 toolkit subpages
-  styles/global.css             # Font imports, Tailwind + daisyUI `deflock` theme, prose vars, glow-frame
+  styles/global.css             # ALL design tokens: daisyUI `deflock` theme (semantic) + `@theme static` (fg/surface/hairline/print/shadow/tracking) + global skins (+ no-hex-literals.test.ts guard)
   content/blog/ + content.config.ts   # 11 Markdown posts (glob content collection) + collection schema
   umami.d.ts                    # Umami analytics type declarations
 
@@ -103,7 +104,7 @@ docs/                           # architecture/deployment/maintainability/*.md; 
 ## Key Relationships
 
 - **sync-open-civics.mjs (prebuild) → data + public/districts/** — assembles npm package data into project formats
-- **index.astro → Hero · BlogCarousel · ImpactBand · MapSection · LegislationAsks · TakeActionZone · EventsStrip · SignalCta** — rebuilt single-page homepage; TakeActionZone embeds ToolkitCards
+- **index.astro → Hero · BlogCarousel · ImpactBand · MapSection · LegislationAsks · TakeActionZone · HomeEvents · SignalCta** — rebuilt single-page homepage; TakeActionZone embeds ToolkitCards
 - **MapSection + map/core.ts + map/tile-loader.ts** — live per-viewport camera tiles via the same-origin `/deflock-tiles/*` proxy (netlify.toml in prod, astro.config.mjs dev proxy); MapSection clips the accumulated set to SC_BOUNDS before each setData; cameras.ts renders unclustered zoom-scaled dots + zoom-faded cones (no clustering); falls back to committed public/camera-data.json when the CDN fails
 - **fetch-camera-data.ts (via overpass.ts) → build-impact-stats.ts (shared src/lib/sc-camera-count.ts)** — daily Overpass/OSM fetch across 3 mirrors, validated all-or-nothing (SC-bbox envelope + freshness + like-scope regression; non-zero exit + prior snapshot kept on failure), then one PIP pass regenerates camera-data.json (snapshot), camera-counts.json (per-jurisdiction), and impact-stats.json so the numbers never disagree; the build-time SC total in impact-stats.json is what Hero/ImpactBand/MapSection render (SSR, no live endpoint)
 - **refresh-camera-data.yml (daily cron) → fetch-camera-data.ts + build-impact-stats.ts** — Overpass serves CI egress, so the daily refresh runs on GitHub Actions and commits camera-data.json + camera-counts.json + impact-stats.json when the SC count changes
@@ -112,7 +113,8 @@ docs/                           # architecture/deployment/maintainability/*.md; 
 - **CouncilBrief.astro renders cityBrief/countyBrief from council-brief.ts, glyphs from brief-icons.ts** — one shared component; @media print hides site chrome and repaints `.leave-behind` as the light sheet
 - **SignalCta + signal-cta.ts** — button carries no href/data URL; the go.ts "intake" redirect is base64-decoded and assigned at click (scraper-hidden), fires NO analytics
 - **ActionModal + action-modal/ import district-matcher.ts + geo-utils.ts; foia-finder.ts reuses the matcher** — client-side rep lookup + agency location lookup (honors `data-open-action-filter`)
-- **Events pipeline: council-meetings.json + submissions → fold-events (recurrence.ts/fold-events.ts) → events.json → EventsList/Month/Map + EventsStrip** — SubmitEventForm posts through sanitize-text/rate-limit into blob-stores.ts (Netlify Blobs); fold-events.yml refreshes events.json; EventsStrip bakes the same events-view pipeline at build
+- **Events pipeline: council-meetings.json + submissions → fold-events (recurrence.ts/fold-events.ts) → events.json → EventsExplorer (List/Month/Map) + HomeEvents** — SubmitEventForm posts through sanitize-text/rate-limit into blob-stores.ts (Netlify Blobs); fold-events.yml refreshes events.json; HomeEvents bakes the same events-view pipeline at build
 - **/events + /events/* carry NO analytics beacon** — Base.astro suppresses Umami on those paths (who viewed an event is subpoena-sensitive)
 - **scraper.py → bills.json; publish.py ← Obsidian vault** — GitHub Actions scrapes bills; publisher pulls posts tagged `publish: deflocksc`, auto commits + pushes
+- **global.css tokens → every component (utilities / var()); design-tokens.ts mirrors them for non-CSS renderers** — change values in global.css only; design-tokens.test.ts + no-hex-literals.test.ts keep the site token-driven
 - **netlify.toml + public/_headers** — both set security headers (keep CSP/proxy rules in sync); `/u` proxies Umami, `/deflock-tiles/*` proxies the camera CDN

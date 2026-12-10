@@ -56,8 +56,8 @@ const posts = (await getCollection('blog'))
 
 <style>
   .blog-band {
-    background: #1a1a1a; /* base-200 */
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-200); /* base-200 */
+    border-top: 1px solid var(--color-hairline-strong);
     padding-block: clamp(3rem, 7vw, 5.5rem);
   }
   .blog-shell {
@@ -75,7 +75,7 @@ const posts = (await getCollection('blog'))
     font-weight: 600;
     letter-spacing: -0.015em;
     line-height: 1.12;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
 
   .carousel-wrap {
@@ -90,7 +90,7 @@ const posts = (await getCollection('blog'))
     scrollbar-width: thin;
   }
   .carousel:focus-visible {
-    outline: 2px solid #dc2626;
+    outline: 2px solid var(--color-primary);
     outline-offset: 4px;
     border-radius: 0.3rem;
   }
@@ -111,22 +111,22 @@ const posts = (await getCollection('blog'))
     flex-direction: column;
     gap: 0.7rem;
     padding: 1.05rem 1.1rem;
-    background: #1a1a1a; /* base-200 */
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-200); /* base-200 */
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.3rem;
-    color: #e8e8e8;
+    color: var(--color-base-content);
     text-decoration: none;
     transition: border-color 0.18s cubic-bezier(0.23, 1, 0.32, 1),
       background 0.18s cubic-bezier(0.23, 1, 0.32, 1);
   }
   .post-card:hover {
     border-color: rgba(255, 255, 255, 0.22);
-    background: #1e1e1e;
+    background: var(--color-surface-hover);
   }
 
   .post-thumb {
     aspect-ratio: 16 / 10;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.3rem;
     overflow: hidden;
     position: relative;
@@ -138,7 +138,7 @@ const posts = (await getCollection('blog'))
     object-fit: cover;
   }
   .post-thumb--ph {
-    background: linear-gradient(135deg, #201414, #171717 60%);
+    background: linear-gradient(135deg, var(--color-surface-tint), var(--color-base-100) 60%);
     display: grid;
     place-content: center;
   }
@@ -146,14 +146,14 @@ const posts = (await getCollection('blog'))
     content: '';
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(220, 38, 38, 0.05) 1px, transparent 1px);
+    background-image: linear-gradient(color-mix(in srgb, var(--color-primary) 5%, transparent) 1px, transparent 1px);
     background-size: 100% 8px;
   }
   .post-thumb--ph .lens {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    border: 2px solid rgba(220, 38, 38, 0.6);
+    border: 2px solid color-mix(in srgb, var(--color-primary) 60%, transparent);
     position: relative;
     z-index: 1;
   }
@@ -162,7 +162,7 @@ const posts = (await getCollection('blog'))
     position: absolute;
     inset: 8px;
     border-radius: 50%;
-    background: rgba(220, 38, 38, 0.4);
+    background: color-mix(in srgb, var(--color-primary) 40%, transparent);
   }
 
   .post-cat {
@@ -170,7 +170,7 @@ const posts = (await getCollection('blog'))
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    color: #a3a3a3; /* muted — ≥4.5:1 on the card fill */
+    color: var(--color-fg-muted); /* muted — ≥4.5:1 on the card fill */
   }
   .post-card-title {
     margin: 0;
@@ -178,15 +178,15 @@ const posts = (await getCollection('blog'))
     font-weight: 600;
     letter-spacing: -0.005em;
     line-height: 1.25;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
   .post-read {
     margin-top: auto;
     font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #ef4444; /* red — ≥4.5:1 on the card fill */
+    letter-spacing: var(--tracking-caps);
+    color: var(--color-primary-bright); /* red — ≥4.5:1 on the card fill */
   }
 
   .carousel-hint {
@@ -197,7 +197,7 @@ const posts = (await getCollection('blog'))
     font-size: 0.66rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #a3a3a3;
+    letter-spacing: var(--tracking-caps);
+    color: var(--color-fg-muted);
   }
 </style>

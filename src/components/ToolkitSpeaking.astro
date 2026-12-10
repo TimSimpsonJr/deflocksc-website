@@ -5,7 +5,7 @@ import speakingData from '../data/toolkit-speaking.json';
  * Highlight [PLACEHOLDER] markers in talk track text with amber spans.
  */
 function highlightPlaceholders(text: string): string {
-  const highlighted = text.replace(/\[([A-Z\s\/]+)\]/g, '<span class="text-[#fbbf24] font-semibold">[$1]</span>');
+  const highlighted = text.replace(/\[([A-Z\s\/]+)\]/g, '<span class="text-accent font-semibold">[$1]</span>');
   // Split on double-newlines into separate <p> tags for readability
   return highlighted
     .split('\n\n')
@@ -16,10 +16,10 @@ function highlightPlaceholders(text: string): string {
 
 <!-- Intro + Tips -->
 <div class="mb-12">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-4">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-4">
     Speak at a Council Meeting
   </h2>
-  <p class="text-[#d4d4d4] text-base leading-[1.7] mb-6">
+  <p class="text-fg-soft text-base leading-[1.7] mb-6">
     {speakingData.intro}
   </p>
 
@@ -31,8 +31,8 @@ function highlightPlaceholders(text: string): string {
   <!-- Numbered tips -->
   <div class="space-y-4">
     {speakingData.tips.map((tip, i) => (
-      <div class="flex items-start gap-4 text-[#a3a3a3] text-base leading-[1.7]">
-        <span class="font-['Instrument_Sans_Variable',sans-serif] tabular-nums text-[11px] text-[#a3a3a3] tracking-[0.05em] mt-[3px] flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+      <div class="flex items-start gap-4 text-fg-muted text-base leading-[1.7]">
+        <span class="font-['Instrument_Sans_Variable',sans-serif] tabular-nums text-[11px] text-fg-muted tracking-wider mt-[3px] flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
         <span>{tip}</span>
       </div>
     ))}
@@ -41,31 +41,31 @@ function highlightPlaceholders(text: string): string {
 
 <!-- Talk Track -->
 <div class="mb-16">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-2">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-2">
     {speakingData.talkTrack.title}
   </h2>
-  <p class="text-[#a3a3a3] text-sm mb-6">
+  <p class="text-fg-muted text-sm mb-6">
     Read this straight or adapt it. The timing markers help you stay under three minutes.
   </p>
 
   <!-- 1px-gap vertical grid -->
-  <div class="bg-[rgba(255,255,255,0.07)]" style="display:grid;gap:1px">
+  <div class="bg-hairline" style="display:grid;gap:1px">
     {speakingData.talkTrack.sections.map((section, i) => (
       <div class="bg-base-100 p-6 relative overflow-hidden">
         <div class="flex items-baseline gap-3 mb-4">
-          <span class="text-[#e8e8e8] font-semibold text-sm">
+          <span class="text-base-content font-semibold text-sm">
             {section.label}
           </span>
-          <span class="text-xs text-[#a3a3a3]">
+          <span class="text-xs text-fg-muted">
             {section.timing}
           </span>
         </div>
         <div
-          class="text-[#d4d4d4] text-base leading-[1.7] space-y-3"
+          class="text-fg-soft text-base leading-[1.7] space-y-3"
           set:html={highlightPlaceholders(section.text)}
         />
         <!-- Ghost label -->
-        <span class="absolute bottom-3 right-5 font-bold text-[rgba(255,255,255,0.025)] text-[2.5rem] leading-none pointer-events-none select-none" aria-hidden="true">
+        <span class="absolute bottom-3 right-5 font-bold text-white/2.5 text-[2.5rem] leading-none pointer-events-none select-none" aria-hidden="true">
           {String(i + 1).padStart(2, '0')}
         </span>
       </div>
@@ -75,14 +75,14 @@ function highlightPlaceholders(text: string): string {
 
 <!-- Rebuttals — sidebar + panel -->
 <div class="mb-16">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-2">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-2">
     If They Push Back
   </h2>
-  <p class="text-[#a3a3a3] text-sm mb-6">
+  <p class="text-fg-muted text-sm mb-6">
     Common claims you'll hear from council members and how to respond.
   </p>
 
-  <div class="rebuttal-layout md:grid md:grid-cols-[280px_1fr] bg-[rgba(255,255,255,0.07)]" style="gap:1px">
+  <div class="rebuttal-layout md:grid md:grid-cols-[280px_1fr] bg-hairline" style="gap:1px">
     <!-- Claims sidebar -->
     <div class="bg-base-100" role="tablist" aria-label="Rebuttal claims" id="rebuttal-rail">
       {speakingData.rebuttals.map((r, i) => (
@@ -110,8 +110,8 @@ function highlightPlaceholders(text: string): string {
           aria-labelledby={`rebuttal-tab-${i}`}
           hidden={i !== 0}
         >
-          <h3 class="text-[#e8e8e8] font-bold text-lg mb-4">&ldquo;{r.claim}&rdquo;</h3>
-          <p class="text-[#a3a3a3] text-base leading-[1.7]">{r.response}</p>
+          <h3 class="text-base-content font-bold text-lg mb-4">&ldquo;{r.claim}&rdquo;</h3>
+          <p class="text-fg-muted text-base leading-[1.7]">{r.response}</p>
         </div>
       ))}
     </div>
@@ -119,9 +119,9 @@ function highlightPlaceholders(text: string): string {
 </div>
 
 <!-- Leave-behind briefs -->
-<div class="border-t border-[rgba(255,255,255,0.07)] pt-10">
-  <h2 class="text-[#e8e8e8] font-bold text-lg mb-4">Leave one behind</h2>
-  <p class="text-[#a3a3a3] text-base leading-[1.7] mb-6">
+<div class="border-t border-hairline pt-10">
+  <h2 class="text-base-content font-bold text-lg mb-4">Leave one behind</h2>
+  <p class="text-fg-muted text-base leading-[1.7] mb-6">
     A one-page brief with the case, the Oconee model, and the sources. Print copies
     for each member and hand them to the clerk before you speak.
   </p>

@@ -59,7 +59,7 @@ const titleSizeClass = post.data.title.length > 65
   })} />
 
   {/* Progress bar */}
-  <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-[#dc2626] z-50 transition-[width] duration-[50ms] linear" style="width: 0%;" aria-hidden="true"></div>
+  <div id="progress-bar" class="fixed top-0 left-0 h-[3px] bg-primary z-50 transition-[width] duration-[50ms] linear" style="width: 0%;" aria-hidden="true"></div>
 
   {/* Full-bleed hero */}
   <div class="relative -mt-16 md:h-[50vh] md:min-h-[320px] md:max-h-[520px] overflow-hidden bg-black">
@@ -73,7 +73,7 @@ const titleSizeClass = post.data.title.length > 65
     ) : (
       <div class="absolute inset-0 bg-base-300">
         <div class="absolute inset-0 flex items-center justify-center overflow-hidden select-none" aria-hidden="true">
-          <span class="text-[8vw] font-bold text-[#1a1a1a] uppercase leading-none text-center px-8 line-clamp-3">{post.data.title}</span>
+          <span class="text-[8vw] font-bold text-base-200 uppercase leading-none text-center px-8 line-clamp-3">{post.data.title}</span>
         </div>
       </div>
     )}
@@ -87,19 +87,19 @@ const titleSizeClass = post.data.title.length > 65
     )}
 
     {/* Back link */}
-    <a href="/blog" class="hidden md:block absolute top-20 left-6 lg:left-10 text-[#fbbf24] hover:text-[#fcd34d] text-sm font-medium transition-colors z-10 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">&larr; Back to Blog</a>
+    <a href="/blog" class="hidden md:block absolute top-20 left-6 lg:left-10 text-accent hover:text-accent-hover text-sm font-medium transition-colors z-10 [text-shadow:0_1px_8px_rgba(0,0,0,0.8)]">&larr; Back to Blog</a>
 
     {/* Title + meta overlay */}
     <div class="absolute bottom-0 left-0 right-0 px-6 lg:px-10 pb-6 md:pb-8">
       <div class="max-w-[660px] mx-auto lg:mx-0 lg:ml-[calc((100%-660px-240px-2.5rem)/2)] min-w-0">
-        <div class="flex items-center gap-3 label-mono-compact text-[#a0a0a0] mb-2.5 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
+        <div class="flex items-center gap-3 label-mono-compact text-fg-muted mb-2.5 [text-shadow:0_2px_12px_rgba(0,0,0,0.9)]">
           <time datetime={new Date(post.data.date).toISOString()}>
             {new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
           </time>
-          <span class="text-[rgba(255,255,255,0.25)]">/</span>
+          <span class="text-white/25">/</span>
           <span>{readTime} min read</span>
         </div>
-        <h1 class={`${titleSizeClass} font-bold text-[#e8e8e8] leading-tight tracking-[-0.02em] break-words [text-shadow:0_2px_20px_rgba(0,0,0,0.9),0_4px_40px_rgba(0,0,0,0.7)]`}>{post.data.title}</h1>
+        <h1 class={`${titleSizeClass} font-bold text-base-content leading-tight tracking-heading break-words [text-shadow:0_2px_20px_rgba(0,0,0,0.9),0_4px_40px_rgba(0,0,0,0.7)]`}>{post.data.title}</h1>
       </div>
     </div>
   </div>
@@ -111,8 +111,8 @@ const titleSizeClass = post.data.title.length > 65
         <div class="flex items-center gap-2 mb-8 label-mono-compact">
           {post.data.tags.map((tag, i) => (
             <>
-              {i > 0 && <span class="text-[rgba(255,255,255,0.15)]" aria-hidden="true">/</span>}
-              <a href={`/blog#${tag}`} class="text-[#737373] hover:text-[#e8e8e8] transition-colors no-underline">{tag}</a>
+              {i > 0 && <span class="text-white/15" aria-hidden="true">/</span>}
+              <a href={`/blog#${tag}`} class="text-fg-subtle hover:text-base-content transition-colors no-underline">{tag}</a>
             </>
           ))}
         </div>
@@ -124,9 +124,9 @@ const titleSizeClass = post.data.title.length > 65
 
       {/* End mark */}
       <div class="flex justify-center gap-2 mt-16 mb-4" aria-hidden="true">
-        <span class="w-1.5 h-1.5 rounded-full bg-[rgba(255,255,255,0.12)]"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-[rgba(255,255,255,0.12)]"></span>
-        <span class="w-1.5 h-1.5 rounded-full bg-[rgba(255,255,255,0.12)]"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/12"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/12"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-white/12"></span>
       </div>
 
     </article>
@@ -135,13 +135,13 @@ const titleSizeClass = post.data.title.length > 65
     {tocHeadings.length > 0 && (
       <aside class="hidden lg:block col-start-3 col-end-4" aria-label="Table of contents">
         <nav class="sticky top-20 pt-4">
-          <div class="label-mono text-[#737373] mb-4">On this page</div>
+          <div class="label-mono text-fg-subtle mb-4">On this page</div>
           <ul class="space-y-2.5" id="toc-list">
             {tocHeadings.map((h) => (
               <li>
                 <a
                   href={`#${h.slug}`}
-                  class={`toc-link block text-[14px] leading-relaxed text-[#858585] hover:text-[#a0a0a0] transition-colors border-l-2 border-transparent ${h.depth === 3 ? 'pl-6' : 'pl-3'}`}
+                  class={`toc-link block text-[14px] leading-relaxed text-fg-quiet hover:text-fg-muted transition-colors border-l-2 border-transparent ${h.depth === 3 ? 'pl-6' : 'pl-3'}`}
                   data-slug={h.slug}
                 >{h.text}</a>
               </li>
@@ -154,8 +154,8 @@ const titleSizeClass = post.data.title.length > 65
 
   {/* Related posts */}
   {relatedPosts.length > 0 && (
-    <section class="max-w-[900px] mx-auto px-6 pt-16 mt-16 border-t border-[rgba(255,255,255,0.07)]">
-      <div class="label-mono text-[#737373] mb-6">Related Posts</div>
+    <section class="max-w-[900px] mx-auto px-6 pt-16 mt-16 border-t border-hairline">
+      <div class="label-mono text-fg-subtle mb-6">Related Posts</div>
       <div class="grid md:grid-cols-3 gap-5">
         {relatedPosts.map((rp) => (
           <a href={`/blog/${rp.id}`} class="block group" aria-label={rp.data.title}>
@@ -164,12 +164,12 @@ const titleSizeClass = post.data.title.length > 65
                 <img src={rp.data.featuredImage} alt={rp.data.featuredImageAlt ?? rp.data.title} width="300" height="150" loading="lazy" class="w-full object-contain bg-base-300" />
               )}
               <div class="card-body p-4 gap-1">
-                <time class="label-mono-compact text-[#737373]" datetime={new Date(rp.data.date).toISOString()}>
+                <time class="label-mono-compact text-fg-subtle" datetime={new Date(rp.data.date).toISOString()}>
                   {new Date(rp.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
                 </time>
-                <h3 class="text-[15px] font-bold text-[#e8e8e8] mt-1 leading-snug">{rp.data.title}</h3>
+                <h3 class="text-[15px] font-bold text-base-content mt-1 leading-snug">{rp.data.title}</h3>
                 {rp.data.tags && rp.data.tags[0] && (
-                  <span class="label-mono-compact text-[#737373] mt-2 inline-block">{rp.data.tags[0]}</span>
+                  <span class="label-mono-compact text-fg-subtle mt-2 inline-block">{rp.data.tags[0]}</span>
                 )}
               </div>
             </article>
@@ -264,20 +264,20 @@ const titleSizeClass = post.data.title.length > 65
 <style is:global>
   /* Typography plugin theme — deflock palette via the plugin's CSS variables. */
   .blog-post .prose {
-    --tw-prose-invert-body: #b0b0b0;
-    --tw-prose-invert-headings: #e8e8e8;
-    --tw-prose-invert-lead: #a0a0a0;
-    --tw-prose-invert-links: #fbbf24;
-    --tw-prose-invert-bold: #e8e8e8;
-    --tw-prose-invert-counters: #737373;
-    --tw-prose-invert-bullets: #737373;
-    --tw-prose-invert-hr: rgba(255, 255, 255, 0.07);
-    --tw-prose-invert-quotes: #868686;
+    --tw-prose-invert-body: var(--color-fg-body);
+    --tw-prose-invert-headings: var(--color-base-content);
+    --tw-prose-invert-lead: var(--color-fg-muted);
+    --tw-prose-invert-links: var(--color-accent);
+    --tw-prose-invert-bold: var(--color-base-content);
+    --tw-prose-invert-counters: var(--color-fg-subtle);
+    --tw-prose-invert-bullets: var(--color-fg-subtle);
+    --tw-prose-invert-hr: var(--color-hairline);
+    --tw-prose-invert-quotes: var(--color-fg-quiet);
     --tw-prose-invert-quote-borders: rgba(255, 255, 255, 0.15);
-    --tw-prose-invert-captions: #737373;
-    --tw-prose-invert-code: #e8e8e8;
-    --tw-prose-invert-pre-code: #d4d4d4;
-    --tw-prose-invert-pre-bg: #0d0d0d;
+    --tw-prose-invert-captions: var(--color-fg-subtle);
+    --tw-prose-invert-code: var(--color-base-content);
+    --tw-prose-invert-pre-code: var(--color-fg-soft);
+    --tw-prose-invert-pre-bg: var(--color-base-300);
     --tw-prose-invert-th-borders: rgba(255, 255, 255, 0.12);
     --tw-prose-invert-td-borders: rgba(255, 255, 255, 0.06);
   }
@@ -290,14 +290,14 @@ const titleSizeClass = post.data.title.length > 65
 
   /* Inline-code chip (typography colors code but doesn't chip it). */
   .blog-post .prose :not(pre) > code {
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--color-hairline);
     padding: 0.125rem 0.375rem;
     font-weight: 400;
   }
 
   /* Link hover/focus — typography sets only the resting color. */
   .blog-post .prose a:hover,
-  .blog-post .prose a:focus-visible { color: #fcd34d; }
+  .blog-post .prose a:focus-visible { color: var(--color-accent-hover); }
 
   /* Scroll offset so headings land below the fixed nav. */
   .blog-post .prose h2[id],
@@ -327,20 +327,20 @@ const titleSizeClass = post.data.title.length > 65
     font-size: 1.25em;
     line-height: 1.5;
     font-weight: 600;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
   .blog-post .prose blockquote .attribution {
     font-size: 14px;
     font-style: normal;
-    color: #737373;
+    color: var(--color-fg-subtle);
   }
 
   /* Red bold for damning emphasis points. */
-  .blog-post .prose strong.red { color: #dc2626; }
+  .blog-post .prose strong.red { color: var(--color-primary); }
 
   /* TOC active state — prevent hover from overriding red. */
   .toc-link.toc-active {
-    color: #dc2626 !important;
-    border-color: #dc2626 !important;
+    color: var(--color-primary) !important;
+    border-color: var(--color-primary) !important;
   }
 </style>

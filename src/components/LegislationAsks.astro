@@ -17,7 +17,7 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
 <section
   id="legislation"
   aria-labelledby="legislation-heading"
-  class="relative border-t border-[rgba(255,255,255,0.10)] bg-base-200 py-[clamp(3rem,7vw,5.5rem)] scroll-mt-20"
+  class="relative border-t border-hairline-strong bg-base-200 py-[clamp(3rem,7vw,5.5rem)] scroll-mt-20"
 >
   {/* Legacy anchor target: /#bill-tracker still lands here (design §1). */}
   <span id="bill-tracker" class="block scroll-mt-20" aria-hidden="true"></span>
@@ -26,7 +26,7 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     <div class="mb-[2.4rem] max-w-[62ch]" data-reveal="up">
       <h2
         id="legislation-heading"
-        class="m-0 text-balance text-[clamp(1.5rem,3.4vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-[#e8e8e8]"
+        class="m-0 text-balance text-[clamp(1.5rem,3.4vw,2.15rem)] font-semibold leading-[1.12] tracking-[-0.015em] text-base-content"
       >
         What we're asking every SC council to pass.
       </h2>
@@ -108,14 +108,14 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     gap: 1.1rem;
     margin-bottom: 2.2rem;
     padding: 1.3rem 1.4rem;
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.45rem;
   }
   .oconee p {
     margin: 0;
     font-size: 0.98rem;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
   .k-badge {
     flex: none;
@@ -123,12 +123,12 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     align-items: center;
     height: 1.55rem;
     padding: 0 0.55rem;
-    background: #fbbf24;
-    color: #171717;
+    background: var(--color-accent);
+    color: var(--color-base-100);
     border-radius: 0.3rem;
     font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -158,8 +158,8 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     gap: 0.7rem;
     min-width: 0;
     padding: 1.15rem 1.3rem;
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.45rem;
   }
   .dhead {
@@ -174,9 +174,9 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     justify-content: center;
     width: 44px;
     height: 44px;
-    background: #171717;
-    color: #dc2626;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-100);
+    color: var(--color-primary);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.45rem;
   }
   .dicon {
@@ -191,11 +191,11 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     font-weight: 600;
     letter-spacing: -0.005em;
     line-height: 1.25;
-    color: #e8e8e8;
+    color: var(--color-base-content);
   }
   .ddesc {
     margin: 0;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 0.86rem;
     line-height: 1.4;
   }
@@ -203,7 +203,7 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     margin-top: 0.15rem;
     font-size: 0.68rem;
     letter-spacing: 0.03em;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
   }
   .scope-badge {
     flex: none;
@@ -212,12 +212,12 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     align-items: center;
     height: 1.55rem;
     padding: 0 0.55rem;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: 0.3rem;
     font-size: 0.66rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     white-space: nowrap;
   }
@@ -231,14 +231,14 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 2.4rem;
-    background: #171717;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--color-base-100);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 0.45rem;
     overflow: hidden;
   }
   .ask-frame .istat {
     padding: 1.5rem 1.4rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 1px solid var(--color-hairline-strong);
   }
   .ask-frame .istat:first-child {
     border-left: 0;
@@ -248,21 +248,21 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     font-size: clamp(1.5rem, 4.6vw, 2.7rem);
     font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.02em;
-    color: #dc2626;
+    letter-spacing: var(--tracking-heading);
+    color: var(--color-primary);
     font-variant-numeric: tabular-nums;
   }
   .istat.zero .v {
-    color: #fbbf24;
+    color: var(--color-accent);
   }
   .istat .t {
     display: block;
     margin-top: 0.7rem;
     font-size: 0.63rem;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     line-height: 1.5;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
   }
   .istat .cite {
     display: block;
@@ -271,7 +271,7 @@ import { homepageAsks, askFrameStats } from '../data/homepage-asks';
     letter-spacing: 0.03em;
     line-height: 1.4;
     /* Dimmer than the caption but still AA on #171717 (#737373 would be 3.8:1). */
-    color: #8a8a8a;
+    color: var(--color-fg-dim);
   }
   @media (max-width: 560px) {
     .ask-frame .istat {

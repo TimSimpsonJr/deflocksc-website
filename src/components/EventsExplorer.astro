@@ -275,19 +275,19 @@ const island = {
      cards that events-page.ts creates at runtime have no such attribute and would
      render unstyled. Class names here are the contract with that renderer. */
 
-  .events-hero { background: #111111; padding: 7rem 0 3rem; }
+  .events-hero { background: var(--color-surface-inset); padding: 7rem 0 3rem; }
   .events-hero-inner { max-width: 84rem; margin: 0 auto; padding: 0 1.5rem; }
   .events-h1 {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-weight: 700;
     font-size: clamp(1.9rem, 5vw, 3rem);
-    letter-spacing: -0.02em;
+    letter-spacing: var(--tracking-heading);
     margin-bottom: 1rem;
     line-height: 1.1;
   }
-  .events-lede { color: #a0a0a0; font-size: 1.05rem; max-width: 40rem; }
+  .events-lede { color: var(--color-fg-muted); font-size: 1.05rem; max-width: 40rem; }
 
-  .events-body { background: #171717; padding: 0 1.5rem 4rem; }
+  .events-body { background: var(--color-base-100); padding: 0 1.5rem 4rem; }
 
   /* --- Tabs (daisyUI tabs-box, deflock-themed) ---
      The picker is daisyUI `tabs tabs-box` (mockup Section B, Option 1): a
@@ -319,10 +319,10 @@ const island = {
     max-width: 84rem;
     margin: 0 auto;
     padding: 1rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid var(--color-hairline);
     position: sticky;
     top: 4rem;
-    background: #171717;
+    background: var(--color-base-100);
     z-index: 20;
   }
   /* Compact tray: shrink the flex row (daisyUI forces display:flex) to its three
@@ -334,10 +334,10 @@ const island = {
   .events-tab {
     min-height: 44px;                 /* WCAG touch target */
     border: 1px solid transparent;    /* reserve the pill border so activating adds no shift */
-    color: #a3a3a3;                   /* inactive: AA on the base-200 tray */
+    color: var(--color-fg-muted);                   /* inactive: AA on the base-200 tray */
     cursor: pointer;
   }
-  .events-tab:hover { color: #e8e8e8; }
+  .events-tab:hover { color: var(--color-base-content); }
   /* Active pill. Keyed on is-selected + aria-selected (the view tabs) AND
      aria-checked (the type filter, a radiogroup that borrows this exact pill so
      the two controls cannot drift). WCAG 1.4.11: the fill (#3d3d3d) and the
@@ -348,12 +348,12 @@ const island = {
   .events-tab.is-selected,
   .events-tab[aria-selected="true"],
   .events-tab[aria-checked="true"] {
-    background: #3d3d3d;
-    color: #e8e8e8;
+    background: var(--color-line);
+    color: var(--color-base-content);
     border-color: rgba(255, 255, 255, 0.36);
   }
   .events-tab:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
     z-index: 1;
   }
@@ -391,8 +391,8 @@ const island = {
   .event-card {
     display: grid;
     grid-template-columns: 4.25rem minmax(0, 1fr);
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline);
     overflow: hidden;
   }
   .event-date {
@@ -402,15 +402,15 @@ const island = {
     align-items: center;
     justify-content: center;
     gap: 2px;
-    background: #0d0d0d;
-    border-right: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-base-300);
+    border-right: 1px solid var(--color-hairline);
   }
-  .event-date-day { color: #e8e8e8; font-size: 1.7rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .event-date-day { color: var(--color-base-content); font-size: 1.7rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
   .event-date-mon {
     font-family: 'Instrument Sans Variable', sans-serif;
     font-size: 10px;
     letter-spacing: 0.14em;
-    color: #8a8a8a;
+    color: var(--color-fg-dim);
   }
   .event-body { min-width: 0; padding: 1rem; }
 
@@ -427,15 +427,15 @@ const island = {
   }
 
   .event-title {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: 1.05rem;
     font-weight: 700;
     line-height: 1.35;
     margin: 0 0 0.35rem;
   }
-  .event-meta { color: #a3a3a3; font-size: 0.875rem; margin: 0 0 0.35rem; }
-  .event-address { color: #a3a3a3; font-size: 0.8125rem; margin: 0 0 0.35rem; }
-  .event-desc { color: #a3a3a3; font-size: 0.875rem; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+  .event-meta { color: var(--color-fg-muted); font-size: 0.875rem; margin: 0 0 0.35rem; }
+  .event-address { color: var(--color-fg-muted); font-size: 0.8125rem; margin: 0 0 0.35rem; }
+  .event-desc { color: var(--color-fg-muted); font-size: 0.875rem; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
   /* Quiet type/recurrence line ("PUBLIC EVENT · REPEATS MONTHLY"). The de-slopped
      replacement for the old coloured pill badges: the site's label idiom
      (uppercase, letter-spaced). This base stays muted grey (#a3a3a3 ~6.9:1 on the
@@ -449,8 +449,8 @@ const island = {
     font-weight: 600;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #a3a3a3;
+    letter-spacing: var(--tracking-widest);
+    color: var(--color-fg-muted);
     margin: 0;
   }
   .event-card .event-typeline { margin: 0.6rem 0 0; }
@@ -460,46 +460,46 @@ const island = {
      buildCard). Amber #fbbf24 (~11:1), green #4ade80 (~12:1), and council blue
      #60a5fa (≈6.8:1) on #1a1a1a all clear WCAG AA for the 11px label. Scoped to
      .event-card so the shared popover label (.event-pop-typeline) stays muted grey. */
-  .event-card--meetup .event-typeline { color: #fbbf24; }
-  .event-card--public .event-typeline { color: #4ade80; }
-  .event-card--council .event-typeline { color: #60a5fa; }
+  .event-card--meetup .event-typeline { color: var(--color-accent); }
+  .event-card--public .event-typeline { color: var(--color-success-bright); }
+  .event-card--council .event-typeline { color: var(--color-council); }
 
   .event-signal {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     padding: 0 0.9rem;
-    color: #ffffff;
-    background: #dc2626;
+    color: var(--color-white);
+    background: var(--color-primary);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-decoration: none;
     border: none;
     cursor: pointer;
   }
-  .event-signal:hover { background: #b91c1c; }
+  .event-signal:hover { background: var(--color-primary-hover); }
   .event-signal-btn { font-family: inherit; }
 
   /* --- Empty state and past events --- */
   .events-empty {
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline);
     padding: 2rem 1.25rem;
     text-align: center;
   }
   .events-empty[hidden] { display: none; }
-  .events-empty-lead { color: #e8e8e8; font-weight: 700; margin: 0 0 0.5rem; }
-  .events-empty-proof { color: #a3a3a3; font-size: 0.9rem; margin: 0 0 1.25rem; }
+  .events-empty-lead { color: var(--color-base-content); font-weight: 700; margin: 0 0 0.5rem; }
+  .events-empty-proof { color: var(--color-fg-muted); font-size: 0.9rem; margin: 0 0 1.25rem; }
   .events-empty-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 0; }
 
-  .events-past { margin-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.07); padding-top: 1rem; }
-  .events-past summary { color: #a3a3a3; cursor: pointer; }
+  .events-past { margin-top: 2rem; border-top: 1px solid var(--color-hairline); padding-top: 1rem; }
+  .events-past summary { color: var(--color-fg-muted); cursor: pointer; }
   .events-past-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-  .event-past-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; color: #a3a3a3; font-size: 0.85rem; }
-  .event-past-date { font-family: 'Instrument Sans Variable', sans-serif; font-size: 11px; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; }
-  .event-past-title { color: #a3a3a3; font-size: 0.9rem; font-weight: 600; margin: 0; }
+  .event-past-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; color: var(--color-fg-muted); font-size: 0.85rem; }
+  .event-past-date { font-family: 'Instrument Sans Variable', sans-serif; font-size: 11px; letter-spacing: var(--tracking-widest); font-variant-numeric: tabular-nums; }
+  .event-past-title { color: var(--color-fg-muted); font-size: 0.9rem; font-weight: 600; margin: 0; }
   .event-past-place { grid-column: 2; }
 
   /* --- Month view: Cally calendar + day agenda ---
@@ -510,8 +510,8 @@ const island = {
      renders below the calendar — global on purpose, like everything else
      in this sheet: agenda cards are runtime-created nodes. */
   .events-cal-wrap {
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-base-200);
+    border: 1px solid var(--color-hairline);
     padding: 1rem;
   }
   .events-cal {
@@ -521,7 +521,7 @@ const island = {
   }
   /* Meeting-day dot: a small amber marker under the day number, on the
      `has-events` shadow part that events-page.ts's getDayParts assigns.
-     Literal #fbbf24 (the site's amber emphasis colour) — NOT
+     var(--color-secondary) (#fbbf24, the theme's amber; same value) — NOT
      var(--color-accent), which the shared .deflock-calendar theme binds
      to the RED selected-day fill (#dc2626). Only the events calendar ever
      assigns this part, so the shared .deflock-month selector cannot leak
@@ -538,7 +538,7 @@ const island = {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #fbbf24;
+    background: var(--color-secondary);
   }
 
   /* The selected day's agenda, below the calendar. The compact agenda card
@@ -548,25 +548,25 @@ const island = {
      already names the day — and leads with the time instead. */
   .events-agenda {
     margin-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid var(--color-hairline);
     padding-top: 1rem;
   }
-  .events-agenda-head { color: #e8e8e8; font-weight: 700; font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .events-agenda-head { color: var(--color-base-content); font-weight: 700; font-size: 0.95rem; margin: 0 0 0.75rem; }
   .events-agenda-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-  .events-agenda-empty { color: #a3a3a3; font-size: 0.9rem; margin: 0; }
+  .events-agenda-empty { color: var(--color-fg-muted); font-size: 0.9rem; margin: 0; }
   .events-agenda-empty[hidden] { display: none; }
   .agenda-card {
-    background: #171717;
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-base-100);
+    border: 1px solid var(--color-hairline);
     padding: 0.85rem 1rem;
   }
   .agenda-time {
     font-family: 'Instrument Sans Variable', sans-serif;
     font-weight: 700;
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-variant-numeric: tabular-nums;
     margin: 0 0 0.25rem;
   }
@@ -587,15 +587,15 @@ const island = {
   }
   .intake-dialog[hidden] { display: none; }
   .intake-panel {
-    background: #1a1a1a;
+    background: var(--color-base-200);
     border: 1px solid rgba(255, 255, 255, 0.12);
     max-width: 32rem;
     padding: 1.75rem;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 0.9rem;
     line-height: 1.65;
   }
-  .intake-panel h2 { color: #e8e8e8; font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; }
+  .intake-panel h2 { color: var(--color-base-content); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; }
   .intake-panel p { margin: 0 0 1rem; }
   .intake-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 
@@ -617,7 +617,7 @@ const island = {
   }
   .events-filters[hidden] { display: none; }
   .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-  .filter-legend { color: #525252; margin-right: 0.35rem; }
+  .filter-legend { color: var(--color-fg-faint); margin-right: 0.35rem; }
 
   /* County combobox. The label sits left of a fixed-width searchable input that
      wraps below the label on narrow screens. */
@@ -633,17 +633,17 @@ const island = {
   .events-county-ac .autocomplete__input { padding-right: 2rem; }
   .events-county-ac .autocomplete__dropdown-arrow-down {
     z-index: 1;
-    fill: #a3a3a3;
-    color: #a3a3a3;
+    fill: var(--color-fg-muted);
+    color: var(--color-fg-muted);
     pointer-events: none;
   }
   /* The per-county event count carried in each option label. Resting #8a8a8a
      clears AA on the #1a1a1a menu (10px is small text). On the focused/hover row
      the menu paints the whole option #dc2626, so the count goes near-white to stay
      legible against that red, not the pale #fecaca that sat close to it. */
-  .county-opt-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: #8a8a8a; font-variant-numeric: tabular-nums; }
+  .county-opt-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
   .autocomplete__option:hover .county-opt-count,
-  .autocomplete__option--focused .county-opt-count { color: #ffffff; }
+  .autocomplete__option--focused .county-opt-count { color: var(--color-white); }
 
   /* Type filter: an ARIA radiogroup that borrows the view-tabs pill VERBATIM. Each
      radio ships `events-tab tab events-type-btn`, the group ships
@@ -653,11 +653,11 @@ const island = {
      aria-selected; the shared active rule matches both. Only the per-option count
      needs its own styling here. */
   .events-type-btn { gap: 0.4rem; }
-  .seg-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: #8a8a8a; font-variant-numeric: tabular-nums; }
-  .events-tab[aria-checked="true"] .seg-count { color: #c9c9c9; }
+  .seg-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
+  .events-tab[aria-checked="true"] .seg-count { color: var(--color-fg-count-active); }
 
   .filter-clear {
-    color: #737373;
+    color: var(--color-fg-subtle);
     font-size: 0.75rem;
     text-decoration: underline;
     margin-left: 0.35rem;
@@ -690,11 +690,11 @@ const island = {
     letter-spacing: inherit;
     cursor: pointer;
   }
-  .event-title-btn:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 2px; }
+  .event-title-btn:hover { color: var(--color-white); text-decoration: underline; text-underline-offset: 2px; }
   /* Inset ring: the parent .event-title clamps with overflow:hidden + max-height,
      which would clip an outset (positive-offset) outline. Matches the tab/seg
      buttons' inset ring. */
-  .event-title-btn:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+  .event-title-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 
   /* --- Card actions row: type line + inline Share ---
      One flex row (space-between) wrapping the quiet type line and the Share
@@ -731,16 +731,16 @@ const island = {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-family: 'Instrument Sans Variable', sans-serif;
     font-weight: 600;
     font-size: 11px;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     cursor: pointer;
   }
-  .event-share-inline:hover { color: #ffffff; }
-  .event-share-inline:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+  .event-share-inline:hover { color: var(--color-white); }
+  .event-share-inline:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
   .event-share-icon { flex: none; }
 
   /* --- Event detail popover (Section C of the dev mockup) ---
@@ -761,11 +761,11 @@ const island = {
      here via the dialog's data-type. Amber #fbbf24 (~11:1), green #4ade80 (~12:1),
      and council blue #60a5fa (≈6.8:1) all clear WCAG AA on the popover's dark
      base-200 background. */
-  #event-detail[data-type="meetup"] .event-pop-typeline { color: #fbbf24; }
-  #event-detail[data-type="public"] .event-pop-typeline { color: #4ade80; }
-  #event-detail[data-type="council"] .event-pop-typeline { color: #60a5fa; }
+  #event-detail[data-type="meetup"] .event-pop-typeline { color: var(--color-accent); }
+  #event-detail[data-type="public"] .event-pop-typeline { color: var(--color-success-bright); }
+  #event-detail[data-type="council"] .event-pop-typeline { color: var(--color-council); }
   .event-pop-title {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: 1.3rem;
     font-weight: 700;
     line-height: 1.2;
@@ -778,23 +778,23 @@ const island = {
     font-family: 'Instrument Sans Variable', sans-serif;
     font-weight: 600;
     font-size: 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
-    color: #6b6b6b;
+    color: var(--color-fg-faint-strong);
     padding-top: 0.2rem;
   }
-  .event-pop-dd { color: #d4d4d4; font-size: 0.9rem; margin: 0; overflow-wrap: anywhere; }
+  .event-pop-dd { color: var(--color-fg-soft); font-size: 0.9rem; margin: 0; overflow-wrap: anywhere; }
   .event-pop-addr {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    color: #fbbf24;
+    color: var(--color-accent);
     text-decoration: none;
-    border-bottom: 1px solid rgba(251, 191, 36, 0.5);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
     padding-bottom: 1px;
   }
-  .event-pop-addr:hover { color: #fcd34d; border-bottom-color: #fbbf24; }
-  .event-pop-addr:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  .event-pop-addr:hover { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
+  .event-pop-addr:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .event-pop-ext-icon { flex: none; }
   /* Official-schedule link wrapper: the amber .event-pop-addr treatment reused
      from the address link, spaced like the dl above it. Hidden (explicit rule so
@@ -803,9 +803,9 @@ const island = {
   .event-pop-source[hidden] { display: none; }
   /* Recurring-event caveat by the upcoming list. Muted, at the upcoming-footer
      scale. Hidden for one-off events. */
-  .event-pop-caveat { color: #8a8a8a; font-size: 0.8125rem; line-height: 1.5; margin: 0 0 1.25rem; }
+  .event-pop-caveat { color: var(--color-fg-dim); font-size: 0.8125rem; line-height: 1.5; margin: 0 0 1.25rem; }
   .event-pop-caveat[hidden] { display: none; }
-  .event-pop-desc { color: #a3a3a3; font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
+  .event-pop-desc { color: var(--color-fg-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
   .event-pop-desc[hidden] { display: none; }
   .event-pop-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
   #event-detail-signal[hidden] { display: none; }
@@ -816,17 +816,17 @@ const island = {
      arrives pre-filled and pre-selected by events-page.ts. */
   .event-pop-copy-fallback { margin: 1rem 0 0; }
   .event-pop-copy-fallback[hidden] { display: none; }
-  .event-pop-copy-label { display: block; color: #a3a3a3; font-size: 0.8125rem; margin: 0 0 0.35rem; }
+  .event-pop-copy-label { display: block; color: var(--color-fg-muted); font-size: 0.8125rem; margin: 0 0 0.35rem; }
   .event-pop-copy-url {
     width: 100%;
-    background: #0d0d0d;
+    background: var(--color-base-300);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-family: inherit;
     font-size: 0.8125rem;
     padding: 0.45rem 0.55rem;
   }
-  .event-pop-copy-url:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+  .event-pop-copy-url:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
 
   /* --- Popover "Upcoming meetings" list ---
      Shown for any recurring event: a bordered list of the next few dates, the
@@ -839,9 +839,9 @@ const island = {
     font-family: 'Instrument Sans Variable', sans-serif;
     font-weight: 600;
     font-size: 10px;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
-    color: #6b6b6b;
+    color: var(--color-fg-faint-strong);
     margin: 0 0 0.5rem;
   }
   .event-pop-upcoming-list { list-style: none; margin: 0; padding: 0; }
@@ -849,10 +849,10 @@ const island = {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: #d4d4d4;
+    color: var(--color-fg-soft);
     font-size: 0.875rem;
     padding: 0.4rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    border-top: 1px solid var(--color-hairline);
   }
   .event-pop-upcoming-item:first-child { border-top: 0; }
   /* The "Next" tag on the first upcoming row is a daisyUI badge (badge-sm
@@ -860,10 +860,10 @@ const island = {
      CTA colour. daisyUI owns the pill shape; only the colour is overridden here,
      at .badge specificity so it beats the plugin's own badge rules. */
   .event-pop-upcoming-next.badge {
-    color: #fbbf24;
-    border-color: #fbbf24;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
   }
-  .event-pop-upcoming-foot { color: #8a8a8a; font-size: 0.8125rem; margin: 0.5rem 0 0; }
+  .event-pop-upcoming-foot { color: var(--color-fg-dim); font-size: 0.8125rem; margin: 0.5rem 0 0; }
 
   /* Respect reduced-motion for the modal's open/close transition. The id+class
      selectors outrank daisyUI's bare .modal / .modal-box, so no !important. */
@@ -913,20 +913,20 @@ const island = {
     align-items: center;
     gap: 0.35rem;
     margin-top: 1.25rem;
-    color: #fbbf24;
+    color: var(--color-accent);
     font-weight: 600;
     font-size: 0.95rem;
     text-decoration: none;
-    border-bottom: 1px solid rgba(251, 191, 36, 0.5);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
     padding-bottom: 1px;
     width: fit-content;
   }
   .events-explorer--home .events-see-all:hover {
-    color: #fcd34d;
-    border-bottom-color: #fbbf24;
+    color: var(--color-accent-hover);
+    border-bottom-color: var(--color-accent);
   }
   .events-explorer--home .events-see-all:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 </style>

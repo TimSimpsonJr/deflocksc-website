@@ -141,7 +141,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
      component is used only on the two council-brief pages).
      ============================================================ */
   .leave-behind {
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 16px;
     line-height: 1.7;
     max-width: 720px;
@@ -157,7 +157,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     display: inline-flex;
     align-items: center;
     font-weight: 700;
-    color: #e8e8e8;
+    color: var(--color-base-content);
     text-transform: uppercase;
     letter-spacing: 0.14em;
     font-size: 13px;
@@ -166,22 +166,22 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #dc2626;
+    background: var(--color-primary);
     margin-right: 8px;
-    box-shadow: 0 0 7px #dc2626;
+    box-shadow: 0 0 7px var(--color-primary);
     flex: none;
   }
-  .leave-behind .lockup .slash { color: #dc2626; margin: 0 1px; }
+  .leave-behind .lockup .slash { color: var(--color-primary); margin: 0 1px; }
   .leave-behind .filed {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 10.5px;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: #737373;
+    color: var(--color-fg-subtle);
     margin-left: 12px;
   }
   .leave-behind h1 {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-weight: 700;
     font-size: clamp(1.9rem, 5.4vw, 2.5rem);
     line-height: 1.06;
@@ -191,7 +191,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     max-width: 15ch;
   }
   .leave-behind .standfirst {
-    color: #d4d4d4;
+    color: var(--color-fg-soft);
     font-size: clamp(1.02rem, 2.4vw, 1.14rem);
     font-weight: 500;
     line-height: 1.5;
@@ -200,7 +200,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
   }
   .leave-behind section { padding-top: 38px; }
   .leave-behind h2 {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-weight: 700;
     font-size: clamp(1.24rem, 2.8vw, 1.42rem);
     line-height: 1.2;
@@ -215,27 +215,27 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     content: "";
     width: 24px;
     height: 3px;
-    background: #dc2626;
+    background: var(--color-primary);
     flex: none;
   }
   .leave-behind p { margin: 14px 0 0; max-width: 66ch; }
   .leave-behind .lede {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: 1.12rem;
     font-weight: 500;
     line-height: 1.45;
   }
   .leave-behind .lede-close { margin-top: 16px; }
-  .leave-behind strong { color: #e8e8e8; font-weight: 600; }
+  .leave-behind strong { color: var(--color-base-content); font-weight: 600; }
 
   .leave-behind .grounds {
     margin-top: 16px;
     display: grid;
     gap: 1px;
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--color-hairline);
   }
   .leave-behind .grounds .g {
-    background: #141414;
+    background: var(--color-surface-sunken);
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 14px;
@@ -244,7 +244,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
   .leave-behind .grounds .mark {
     width: 8px;
     height: 8px;
-    background: #dc2626;
+    background: var(--color-primary);
     margin-top: 8px;
     flex: none;
   }
@@ -262,7 +262,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 120px;
     line-height: 0.72;
-    color: rgba(220, 38, 38, 0.2);
+    color: color-mix(in srgb, var(--color-primary) 20%, transparent);
     z-index: 0;
     pointer-events: none;
     user-select: none;
@@ -271,7 +271,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     position: relative;
     z-index: 1;
     margin: 0;
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: clamp(1.16rem, 3vw, 1.36rem);
     font-weight: 500;
     line-height: 1.38;
@@ -284,9 +284,9 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     margin-top: 14px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 11px;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
-    color: #8a8a8a;
+    color: var(--color-fg-dim);
   }
 
   .leave-behind .prov {
@@ -294,11 +294,11 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(238px, 1fr));
     gap: 1px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: var(--color-hairline);
+    border: 1px solid var(--color-hairline);
   }
   .leave-behind .pcard {
-    background: #111111;
+    background: var(--color-surface-inset);
     padding: 18px 18px 16px;
     display: flex;
     flex-direction: column;
@@ -314,22 +314,22 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-hairline-strong);
     border-radius: 7px;
-    color: #dc2626;
-    background: #161616;
+    color: var(--color-primary);
+    background: var(--color-base-100);
   }
   .leave-behind .picon svg { width: 21px; height: 21px; }
-  .leave-behind .picon.amber { color: #fbbf24; border-color: rgba(251, 191, 36, 0.28); }
+  .leave-behind .picon.amber { color: var(--color-accent); border-color: color-mix(in srgb, var(--color-accent) 28%, transparent); }
   .leave-behind .ptitle {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.25;
   }
   .leave-behind .pdesc {
     margin: 0;
-    color: #a3a3a3;
+    color: var(--color-fg-muted);
     font-size: 0.92rem;
     line-height: 1.5;
     max-width: none;
@@ -338,10 +338,10 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     margin-top: auto;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 9.5px;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
-    color: #fbbf24;
-    border: 1px solid rgba(251, 191, 36, 0.2);
+    color: var(--color-accent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
     padding: 3px 6px;
     align-self: flex-start;
   }
@@ -351,7 +351,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
   .leave-behind .faq { margin-top: 8px; }
   .leave-behind .faq-item { margin-top: 24px; }
   .leave-behind .faq-item h3 {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     font-weight: 600;
     font-size: 1.05rem;
     line-height: 1.3;
@@ -363,10 +363,10 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     margin-top: 16px;
     display: grid;
     gap: 1px;
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--color-hairline);
   }
   .leave-behind .src {
-    background: #141414;
+    background: var(--color-surface-sunken);
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 6px 16px;
@@ -374,7 +374,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     padding: 12px 2px;
   }
   .leave-behind .src .who a {
-    color: #e8e8e8;
+    color: var(--color-base-content);
     text-decoration: underline;
     text-underline-offset: 2px;
     text-decoration-color: rgba(255, 255, 255, 0.2);
@@ -384,9 +384,9 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
   .leave-behind .src .tag {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 10px;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
-    color: #737373;
+    color: var(--color-fg-subtle);
     white-space: nowrap;
   }
 
@@ -395,13 +395,13 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     padding-top: 22px;
   }
-  .leave-behind .contact .who { color: #e8e8e8; font-weight: 600; font-size: 1.05rem; }
-  .leave-behind .contact .detail { margin-top: 6px; color: #a3a3a3; max-width: 52ch; }
+  .leave-behind .contact .who { color: var(--color-base-content); font-weight: 600; font-size: 1.05rem; }
+  .leave-behind .contact .detail { margin-top: 6px; color: var(--color-fg-muted); max-width: 52ch; }
   .leave-behind .contact .detail a {
-    color: #fbbf24;
+    color: var(--color-accent);
     text-decoration: underline;
     text-underline-offset: 2px;
-    text-decoration-color: rgba(251, 191, 36, 0.4);
+    text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   }
 
   .leave-behind .brief-footer { display: none; }
@@ -415,14 +415,14 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     flex-wrap: wrap;
   }
   .leave-behind .printcta .txt { max-width: 48ch; }
-  .leave-behind .printcta .txt .h { color: #e8e8e8; font-weight: 600; font-size: 1.02rem; }
-  .leave-behind .printcta .txt p { margin: 4px 0 0; font-size: 0.94rem; color: #a3a3a3; }
+  .leave-behind .printcta .txt .h { color: var(--color-base-content); font-weight: 600; font-size: 1.02rem; }
+  .leave-behind .printcta .txt p { margin: 4px 0 0; font-size: 0.94rem; color: var(--color-fg-muted); }
   .leave-behind .printbtn {
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    background: #dc2626;
-    color: #fff;
+    background: var(--color-primary);
+    color: var(--color-white);
     font-weight: 700;
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -433,8 +433,8 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     cursor: pointer;
     white-space: nowrap;
   }
-  .leave-behind .printbtn:hover { background: #b91c1c; }
-  .leave-behind .printbtn:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+  .leave-behind .printbtn:hover { background: var(--color-primary-hover); }
+  .leave-behind .printbtn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
   .leave-behind .printbtn svg { width: 16px; height: 16px; }
 
   /* ============================================================
@@ -453,8 +453,8 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     .no-print { display: none !important; }
 
     html, body {
-      background: #ffffff !important;
-      color: #1b1b1e !important;
+      background: var(--color-white) !important;
+      color: var(--color-print-ink) !important;
     }
     body { min-height: 0 !important; }
     main { padding: 0 !important; }
@@ -462,23 +462,23 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
        bg-[#141414] band and its px-6 pb-20 padding don't print
        behind/after the light sheet. Sibling sections are already
        display:none above, so the surviving section is the brief's. */
-    main section { background: #ffffff !important; }
+    main section { background: var(--color-white) !important; }
     main section > div { padding: 0 !important; max-width: none !important; }
 
     .leave-behind {
-      --ink: #1b1b1e;
-      --muted: #4f4f57;
-      --dim: #64646c;
-      --line: rgba(0, 0, 0, 0.11);
-      --line-strong: rgba(0, 0, 0, 0.16);
-      --brand: #dc2626;
-      --accent: #b45309;
-      --panel2: #fafafa;
+      --ink: var(--color-print-ink);
+      --muted: var(--color-print-muted);
+      --dim: var(--color-print-dim);
+      --line: var(--color-print-line);
+      --line-strong: var(--color-print-line-strong);
+      --brand: var(--color-primary);
+      --accent: var(--color-print-accent);
+      --panel2: var(--color-print-panel);
       color-scheme: light;
       color: var(--ink);
       max-width: none;
       margin: 0;
-      background: #ffffff;
+      background: var(--color-white);
       border: 1px solid var(--line);
       border-top: 5px solid var(--brand);
       border-radius: 3px;
@@ -511,7 +511,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     .leave-behind p { color: var(--ink); max-width: 66ch; margin-top: 11px; }
     .leave-behind .lede { color: var(--ink); }
     .leave-behind strong { color: var(--ink); }
-    .leave-behind a { color: var(--accent); text-decoration-color: rgba(180, 83, 9, 0.45); }
+    .leave-behind a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--color-print-accent) 45%, transparent); }
     .leave-behind .sr-only { display: none; }
 
     .leave-behind .grounds {
@@ -530,7 +530,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
     .leave-behind .grounds .g p { color: var(--ink); }
 
     .leave-behind figure.pull { break-inside: avoid; margin: 18px 0 4px; padding-left: 44px; }
-    .leave-behind figure.pull .qmark { color: rgba(220, 38, 38, 0.17); font-size: 96px; }
+    .leave-behind figure.pull .qmark { color: color-mix(in srgb, var(--color-primary) 17%, transparent); font-size: 96px; }
     .leave-behind figure.pull blockquote { color: var(--ink); }
     .leave-behind figure.pull figcaption { color: var(--dim); }
 
@@ -554,7 +554,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
       height: 36px;
       border: 1px solid var(--line);
       color: var(--brand);
-      background: #fff;
+      background: var(--color-white);
     }
     .leave-behind .picon.amber { color: var(--brand); border-color: var(--line); }
     .leave-behind .picon svg { width: 19px; height: 19px; }
@@ -581,7 +581,7 @@ const noun = brief.variant === 'city' ? 'city' : 'county';
       break-inside: avoid;
     }
     .leave-behind .src:first-child { border-top: none; }
-    .leave-behind .src .who a { color: var(--accent); text-decoration-color: rgba(180, 83, 9, 0.45); font-size: 10pt; }
+    .leave-behind .src .who a { color: var(--accent); text-decoration-color: color-mix(in srgb, var(--color-print-accent) 45%, transparent); font-size: 10pt; }
     .leave-behind .src .tag { color: var(--dim); }
 
     .leave-behind .contact {
