@@ -44,7 +44,7 @@ src/
     district-matcher.ts, geo-utils.ts, sc-camera-count.ts   # District matching + geometry (rep lookup) + shared SC camera count/payload validator
     overpass.ts                 # Pure Overpass rules: mirrors, query builder, envelope/freshness/like-scope-regression asserts, element mapping
     blog-utils.ts, og-image.ts          # Read-time/related posts + Satori OG image
-    design-tokens.ts            # COLOR mirror of global.css tokens for MapLibre/Satori/canvas (+test asserts no drift)
+    design-tokens.ts            # COLOR/VALUE mirror of theme.css for MapLibre/Satori/canvas (+test asserts no drift)
     event-schema.ts, public-event.ts    # Submitted-event validation + public (private-field-stripped) projection
     recurrence.ts, fold-events.ts       # Recurring-series rule expansion + folding into dated instances
     events-view.ts, council-events.ts   # Calendar view filtering + council-meeting-derived events
@@ -70,7 +70,7 @@ src/
     council-brief.ts            # Typed content for the two council leave-behind briefs (city + county)
     brief-icons.ts, homepage-asks.ts    # Shared Tabler glyphs + homepage-abridged ordinance asks/stats (+ homepage-asks.test.ts)
     toolkit-foia|speaking|outreach|legal.json  # Data for the 4 toolkit subpages
-  styles/global.css             # ALL design tokens: daisyUI `deflock` theme (semantic) + `@theme static` (fg/surface/hairline/print/shadow/tracking) + global skins (+ no-hex-literals.test.ts guard)
+  styles/theme.css, global.css  # theme.css = EVERY design value (daisy theme, Tailwind defaults, role tokens; retheme here); global.css imports it + var()-only skins
   content/blog/ + content.config.ts   # 11 Markdown posts (glob content collection) + collection schema
   umami.d.ts                    # Umami analytics type declarations
 
@@ -116,5 +116,5 @@ docs/                           # architecture/deployment/maintainability/*.md; 
 - **Events pipeline: council-meetings.json + submissions → fold-events (recurrence.ts/fold-events.ts) → events.json → EventsExplorer (List/Month/Map) + HomeEvents** — SubmitEventForm posts through sanitize-text/rate-limit into blob-stores.ts (Netlify Blobs); fold-events.yml refreshes events.json; HomeEvents bakes the same events-view pipeline at build
 - **/events + /events/* carry NO analytics beacon** — Base.astro suppresses Umami on those paths (who viewed an event is subpoena-sensitive)
 - **scraper.py → bills.json; publish.py ← Obsidian vault** — GitHub Actions scrapes bills; publisher pulls posts tagged `publish: deflocksc`, auto commits + pushes
-- **global.css tokens → every component (utilities / var()); design-tokens.ts mirrors them for non-CSS renderers** — change values in global.css only; design-tokens.test.ts + no-hex-literals.test.ts keep the site token-driven
+- **theme.css → every component (utilities / var()); design-tokens.ts mirrors it for non-CSS renderers** — change values in theme.css only; design-tokens.test.ts + no-hard-coded-values.test.ts keep the site token-driven
 - **netlify.toml + public/_headers** — both set security headers (keep CSP/proxy rules in sync); `/u` proxies Umami, `/deflock-tiles/*` proxies the camera CDN

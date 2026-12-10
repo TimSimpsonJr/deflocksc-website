@@ -39,7 +39,7 @@
   .events-map-frame {
     position: relative;
     background: var(--color-base-300);
-    border: 1px solid var(--color-hairline);
+    border: var(--border-width) solid var(--color-hairline);
   }
 
   #events-map {
@@ -60,9 +60,9 @@
     padding: 0.5rem 0.75rem;
     margin: 0;
     color: var(--color-fg-muted);
-    font-size: 11px;
-    line-height: 1.5;
-    border-top: 1px solid var(--color-hairline);
+    font-size: var(--text-events-map-attrib);
+    line-height: var(--leading-events-note);
+    border-top: var(--border-width) solid var(--color-hairline);
   }
 
   .events-map-attrib a {
@@ -74,7 +74,7 @@
   :global(.events-map-error) {
     position: absolute;
     inset: 0;
-    z-index: 15;
+    z-index: var(--z-map-panel);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -84,25 +84,25 @@
     text-align: center;
     background: color-mix(in srgb, var(--color-base-300) 92%, transparent);
   }
-  :global(.events-map-error-lead) { color: var(--color-base-content); font-size: 0.95rem; font-weight: 700; margin: 0; }
-  :global(.events-map-error-note) { color: var(--color-fg-muted); font-size: 0.82rem; margin: 0; max-width: 22rem; }
+  :global(.events-map-error-lead) { color: var(--color-base-content); font-size: var(--text-events-emphasis); font-weight: var(--font-weight-bold); margin: 0; }
+  :global(.events-map-error-note) { color: var(--color-fg-muted); font-size: var(--text-events-map-error-note); margin: 0; max-width: var(--container-events-map-error); }
 
   .map-badge {
     position: absolute;
     top: 12px;
     left: 12px;
-    z-index: 10;
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 9px;
-    letter-spacing: 0.15em;
+    z-index: var(--z-above);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-map-badge);
+    letter-spacing: var(--tracking-map-badge);
     text-transform: uppercase;
     color: var(--color-base-content);
     background: color-mix(in srgb, var(--color-base-300) 85%, transparent);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(var(--blur-map-badge));
+    -webkit-backdrop-filter: blur(var(--blur-map-badge));
     padding: 5px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: var(--border-width) solid var(--color-map-badge-edge);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -115,12 +115,12 @@
     border-radius: 50%;
     background: var(--color-primary);
     flex-shrink: 0;
-    animation: map-dot-blink 2s ease-in-out infinite;
+    animation: map-dot-blink var(--duration-map-dot-blink) var(--ease-map-dot-blink) infinite;
   }
 
   @keyframes map-dot-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+    50% { opacity: var(--opacity-map-dot-blink); }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -137,7 +137,7 @@
     position: absolute;
     top: 46px;
     left: 12px;
-    z-index: 11;
+    z-index: var(--z-map-control);
   }
 
   .map-back[hidden] { display: none; }
@@ -149,10 +149,10 @@
      depending on that class. */
   #events-map :global(.maplibregl-ctrl-group) {
     background: color-mix(in srgb, var(--color-neutral) 85%, transparent);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
-    border-radius: 0.5rem;
+    backdrop-filter: blur(var(--blur-map-control));
+    -webkit-backdrop-filter: blur(var(--blur-map-control));
+    border: var(--border-width) solid color-mix(in srgb, var(--color-line) 60%, transparent);
+    border-radius: var(--radius-map-control);
     box-shadow: var(--shadow-map-control);
   }
 
@@ -162,21 +162,21 @@
   }
 
   #events-map :global(.maplibregl-ctrl-group button + button) {
-    border-top: 1px solid var(--color-line);
+    border-top: var(--border-width) solid var(--color-line);
   }
 
   #events-map :global(.maplibregl-ctrl-group button .maplibregl-ctrl-icon) {
-    filter: invert(1) brightness(0.7);
+    filter: var(--filter-map-icon);
   }
 
   #events-map :global(.maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon) {
-    filter: invert(1) brightness(0.9);
+    filter: var(--filter-map-icon-hover);
   }
 
   #events-map :global(.maplibregl-popup-content) {
     background: var(--color-neutral);
-    border: 1px solid var(--color-line);
-    border-radius: 0.75rem;
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-map-popup);
     padding: 12px 14px;
     box-shadow: var(--shadow-map-popup);
   }
@@ -187,7 +187,7 @@
 
   #events-map :global(.maplibregl-popup-close-button) {
     color: var(--color-fg-muted);
-    font-size: 18px;
+    font-size: var(--text-map-popup-close);
     padding: 2px 6px;
   }
 
@@ -195,13 +195,13 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: var(--text-events-popup);
+    line-height: var(--leading-events-popup);
   }
 
-  :global(.events-popup strong) { color: var(--color-white); font-size: 15px; }
+  :global(.events-popup strong) { color: var(--color-white); font-size: var(--text-events-popup-title); }
   :global(.events-popup span)   { color: var(--color-fg-muted); }
-  :global(.events-popup em)     { color: var(--color-accent); font-style: normal; font-size: 12px; }
+  :global(.events-popup em)     { color: var(--color-accent); font-style: normal; font-size: var(--text-events-popup-note); }
 
   /* Event rows inside a city pin's popup. Each is a real <button> (built in
      map/layers/events.ts) that opens the shared detail popover. Styled as a
@@ -222,16 +222,16 @@
     text-align: left;
     background: transparent;
     border: 0;
-    border-radius: 0.25rem;
+    border-radius: var(--radius-map-popup-row);
     padding: 6px 8px;
     color: var(--color-base-content);
     font-family: inherit;
-    font-size: 13px;
-    line-height: 1.35;
+    font-size: var(--text-events-popup);
+    line-height: var(--leading-events-popup-row);
     cursor: pointer;
   }
-  :global(.events-popup-event:hover) { background: rgba(255, 255, 255, 0.06); }
-  :global(.events-popup-event:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  :global(.events-popup-event:hover) { background: var(--color-map-popup-row-hover); }
+  :global(.events-popup-event:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
   /* Raised above `.events-popup span` (0,1,1): that broad rule paints every span
      #a3a3a3, which on specificity would otherwise beat a bare
      `.events-popup-event-date` (0,1,0) and grey out the red date and the light
@@ -240,8 +240,8 @@
      (the form-error red, ~5.4:1 on the #262626 popup) rather than #dc2626, which
      at 10px only reached ~3:1 — under AA for this informational text. */
   :global(.events-popup .events-popup-event-date) {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-size: 10px;
+    font-family: var(--font-body);
+    font-size: var(--text-events-micro);
     letter-spacing: var(--tracking-caps);
     font-variant-numeric: tabular-nums;
     color: var(--color-primary-light);

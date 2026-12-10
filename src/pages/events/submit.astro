@@ -12,12 +12,12 @@ import SubmitEventForm from '../../components/SubmitEventForm.astro';
   <section class="bg-surface-inset pt-28 pb-10 relative overflow-hidden">
     <div
       class="absolute left-4 -top-2 font-bold leading-none text-white/2.5 pointer-events-none select-none"
-      style="font-size: clamp(5rem, 10vw, 9rem)"
+      style="font-size: var(--text-submit-watermark)"
       aria-hidden="true"
     >
       SUBMIT
     </div>
-    <div class="max-w-4xl mx-auto px-6 relative z-10">
+    <div class="max-w-4xl mx-auto px-6 relative z-(--z-above)">
       <p class="label-mono-heading mb-3">Organizers only</p>
       <h1 class="text-base-content font-bold text-3xl md:text-5xl tracking-heading mb-4">
         Post an event.

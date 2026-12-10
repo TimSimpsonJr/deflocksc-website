@@ -276,16 +276,16 @@ const island = {
      render unstyled. Class names here are the contract with that renderer. */
 
   .events-hero { background: var(--color-surface-inset); padding: 7rem 0 3rem; }
-  .events-hero-inner { max-width: 84rem; margin: 0 auto; padding: 0 1.5rem; }
+  .events-hero-inner { max-width: var(--container-wide); margin: 0 auto; padding: 0 1.5rem; }
   .events-h1 {
     color: var(--color-base-content);
-    font-weight: 700;
-    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-events-h1);
     letter-spacing: var(--tracking-heading);
     margin-bottom: 1rem;
-    line-height: 1.1;
+    line-height: var(--leading-events-h1);
   }
-  .events-lede { color: var(--color-fg-muted); font-size: 1.05rem; max-width: 40rem; }
+  .events-lede { color: var(--color-fg-muted); font-size: var(--text-events-lede); max-width: var(--container-events-lede); }
 
   .events-body { background: var(--color-base-100); padding: 0 1.5rem 4rem; }
 
@@ -316,24 +316,24 @@ const island = {
      one source of truth. Unlayered on purpose, so these win over daisyUI's
      @layer utilities rules. */
   .events-tabs-bar {
-    max-width: 84rem;
+    max-width: var(--container-wide);
     margin: 0 auto;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--color-hairline);
+    border-bottom: var(--border-width) solid var(--color-hairline);
     position: sticky;
     top: 4rem;
     background: var(--color-base-100);
-    z-index: 20;
+    z-index: var(--z-sticky);
   }
   /* Compact tray: shrink the flex row (daisyUI forces display:flex) to its three
      tabs so the box reads as a toggle, not a full-width bar. */
   .events-tabs {
     width: fit-content;
-    max-width: 100%;
+    max-width: var(--container-full);
   }
   .events-tab {
     min-height: 44px;                 /* WCAG touch target */
-    border: 1px solid transparent;    /* reserve the pill border so activating adds no shift */
+    border: var(--border-width) solid transparent;    /* reserve the pill border so activating adds no shift */
     color: var(--color-fg-muted);                   /* inactive: AA on the base-200 tray */
     cursor: pointer;
   }
@@ -350,16 +350,16 @@ const island = {
   .events-tab[aria-checked="true"] {
     background: var(--color-line);
     color: var(--color-base-content);
-    border-color: rgba(255, 255, 255, 0.36);
+    border-color: var(--color-events-pill-edge);
   }
   .events-tab:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
-    z-index: 1;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color-alt);
+    outline-offset: var(--focus-ring-offset);
+    z-index: var(--z-raised);
   }
 
   /* --- Panels: tabbed on mobile, two columns on desktop --- */
-  .events-grid { max-width: 84rem; margin: 0 auto; padding-top: 1.5rem; }
+  .events-grid { max-width: var(--container-wide); margin: 0 auto; padding-top: 1.5rem; }
   [data-panel] { display: none; }
   [data-panel].is-active { display: block; }
 
@@ -392,7 +392,7 @@ const island = {
     display: grid;
     grid-template-columns: 4.25rem minmax(0, 1fr);
     background: var(--color-base-200);
-    border: 1px solid var(--color-hairline);
+    border: var(--border-width) solid var(--color-hairline);
     overflow: hidden;
   }
   .event-date {
@@ -403,13 +403,13 @@ const island = {
     justify-content: center;
     gap: 2px;
     background: var(--color-base-300);
-    border-right: 1px solid var(--color-hairline);
+    border-right: var(--border-width) solid var(--color-hairline);
   }
-  .event-date-day { color: var(--color-base-content); font-size: 1.7rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+  .event-date-day { color: var(--color-base-content); font-size: var(--text-event-date-day); font-weight: var(--font-weight-extrabold); line-height: var(--leading-event-date-day); font-variant-numeric: tabular-nums; }
   .event-date-mon {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.14em;
+    font-family: var(--font-body);
+    font-size: var(--text-events-micro);
+    letter-spacing: var(--tracking-event-date-mon);
     color: var(--color-fg-dim);
   }
   .event-body { min-width: 0; padding: 1rem; }
@@ -428,14 +428,14 @@ const island = {
 
   .event-title {
     color: var(--color-base-content);
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: var(--text-event-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-event-title);
     margin: 0 0 0.35rem;
   }
-  .event-meta { color: var(--color-fg-muted); font-size: 0.875rem; margin: 0 0 0.35rem; }
-  .event-address { color: var(--color-fg-muted); font-size: 0.8125rem; margin: 0 0 0.35rem; }
-  .event-desc { color: var(--color-fg-muted); font-size: 0.875rem; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+  .event-meta { color: var(--color-fg-muted); font-size: var(--text-sm); margin: 0 0 0.35rem; }
+  .event-address { color: var(--color-fg-muted); font-size: var(--text-events-small); margin: 0 0 0.35rem; }
+  .event-desc { color: var(--color-fg-muted); font-size: var(--text-sm); margin: 0 0 0.5rem; overflow-wrap: anywhere; }
   /* Quiet type/recurrence line ("PUBLIC EVENT · REPEATS MONTHLY"). The de-slopped
      replacement for the old coloured pill badges: the site's label idiom
      (uppercase, letter-spaced). This base stays muted grey (#a3a3a3 ~6.9:1 on the
@@ -445,9 +445,9 @@ const island = {
      in group", public "Public event", council "Council meeting"), so colour is
      reinforcing, never the sole signal. */
   .event-typeline {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-events-tag);
     text-transform: uppercase;
     letter-spacing: var(--tracking-widest);
     color: var(--color-fg-muted);
@@ -471,8 +471,8 @@ const island = {
     padding: 0 0.9rem;
     color: var(--color-white);
     background: var(--color-primary);
-    font-size: 12px;
-    font-weight: 700;
+    font-size: var(--text-label);
+    font-weight: var(--font-weight-bold);
     text-transform: uppercase;
     letter-spacing: var(--tracking-caps);
     text-decoration: none;
@@ -485,21 +485,21 @@ const island = {
   /* --- Empty state and past events --- */
   .events-empty {
     background: var(--color-base-200);
-    border: 1px solid var(--color-hairline);
+    border: var(--border-width) solid var(--color-hairline);
     padding: 2rem 1.25rem;
     text-align: center;
   }
   .events-empty[hidden] { display: none; }
-  .events-empty-lead { color: var(--color-base-content); font-weight: 700; margin: 0 0 0.5rem; }
-  .events-empty-proof { color: var(--color-fg-muted); font-size: 0.9rem; margin: 0 0 1.25rem; }
+  .events-empty-lead { color: var(--color-base-content); font-weight: var(--font-weight-bold); margin: 0 0 0.5rem; }
+  .events-empty-proof { color: var(--color-fg-muted); font-size: var(--text-events-body); margin: 0 0 1.25rem; }
   .events-empty-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 0; }
 
-  .events-past { margin-top: 2rem; border-top: 1px solid var(--color-hairline); padding-top: 1rem; }
+  .events-past { margin-top: 2rem; border-top: var(--border-width) solid var(--color-hairline); padding-top: 1rem; }
   .events-past summary { color: var(--color-fg-muted); cursor: pointer; }
   .events-past-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-  .event-past-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; color: var(--color-fg-muted); font-size: 0.85rem; }
-  .event-past-date { font-family: 'Instrument Sans Variable', sans-serif; font-size: 11px; letter-spacing: var(--tracking-widest); font-variant-numeric: tabular-nums; }
-  .event-past-title { color: var(--color-fg-muted); font-size: 0.9rem; font-weight: 600; margin: 0; }
+  .event-past-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; color: var(--color-fg-muted); font-size: var(--text-events-past); }
+  .event-past-date { font-family: var(--font-body); font-size: var(--text-events-tag); letter-spacing: var(--tracking-widest); font-variant-numeric: tabular-nums; }
+  .event-past-title { color: var(--color-fg-muted); font-size: var(--text-events-body); font-weight: var(--font-weight-semibold); margin: 0; }
   .event-past-place { grid-column: 2; }
 
   /* --- Month view: Cally calendar + day agenda ---
@@ -511,7 +511,7 @@ const island = {
      in this sheet: agenda cards are runtime-created nodes. */
   .events-cal-wrap {
     background: var(--color-base-200);
-    border: 1px solid var(--color-hairline);
+    border: var(--border-width) solid var(--color-hairline);
     padding: 1rem;
   }
   .events-cal {
@@ -548,29 +548,29 @@ const island = {
      already names the day — and leads with the time instead. */
   .events-agenda {
     margin-top: 1.25rem;
-    border-top: 1px solid var(--color-hairline);
+    border-top: var(--border-width) solid var(--color-hairline);
     padding-top: 1rem;
   }
-  .events-agenda-head { color: var(--color-base-content); font-weight: 700; font-size: 0.95rem; margin: 0 0 0.75rem; }
+  .events-agenda-head { color: var(--color-base-content); font-weight: var(--font-weight-bold); font-size: var(--text-events-emphasis); margin: 0 0 0.75rem; }
   .events-agenda-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
-  .events-agenda-empty { color: var(--color-fg-muted); font-size: 0.9rem; margin: 0; }
+  .events-agenda-empty { color: var(--color-fg-muted); font-size: var(--text-events-body); margin: 0; }
   .events-agenda-empty[hidden] { display: none; }
   .agenda-card {
     background: var(--color-base-100);
-    border: 1px solid var(--color-hairline);
+    border: var(--border-width) solid var(--color-hairline);
     padding: 0.85rem 1rem;
   }
   .agenda-time {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 700;
-    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--text-events-tag);
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
     color: var(--color-base-content);
     font-variant-numeric: tabular-nums;
     margin: 0 0 0.25rem;
   }
-  .agenda-card .event-title { font-size: 1rem; margin: 0 0 0.25rem; }
+  .agenda-card .event-title { font-size: var(--text-base); margin: 0 0 0.25rem; }
   .agenda-card .event-meta { margin: 0; }
   .agenda-card .event-actions { margin: 0.6rem 0 0; }
 
@@ -578,8 +578,8 @@ const island = {
   .intake-dialog {
     position: fixed;
     inset: 0;
-    z-index: 60;
-    background: rgba(0, 0, 0, 0.75);
+    z-index: var(--z-modal);
+    background: var(--color-events-scrim);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -588,14 +588,14 @@ const island = {
   .intake-dialog[hidden] { display: none; }
   .intake-panel {
     background: var(--color-base-200);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    max-width: 32rem;
+    border: var(--border-width) solid var(--color-events-edge);
+    max-width: var(--container-events-dialog);
     padding: 1.75rem;
     color: var(--color-fg-muted);
-    font-size: 0.9rem;
-    line-height: 1.65;
+    font-size: var(--text-events-body);
+    line-height: var(--leading-events-dialog);
   }
-  .intake-panel h2 { color: var(--color-base-content); font-size: 1.25rem; font-weight: 700; margin: 0 0 0.75rem; }
+  .intake-panel h2 { color: var(--color-base-content); font-size: var(--text-xl); font-weight: var(--font-weight-bold); margin: 0 0 0.75rem; }
   .intake-panel p { margin: 0 0 1rem; }
   .intake-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0; }
 
@@ -608,7 +608,7 @@ const island = {
      only the events-specific tweaks (width, dropdown-arrow visibility over the
      opaque input, the count in each option) live here. */
   .events-filters {
-    max-width: 84rem;
+    max-width: var(--container-wide);
     margin: 0 auto;
     padding: 1rem 0 0;
     display: flex;
@@ -624,7 +624,7 @@ const island = {
   .events-county-ac {
     flex: 0 1 22rem;
     width: 22rem;
-    max-width: 100%;
+    max-width: var(--container-full);
   }
   /* The opaque input (#171717, from the global skin) would hide the dropdown arrow,
      which the base stylesheet renders at z-index:-1 behind the input. Lift it above
@@ -632,7 +632,7 @@ const island = {
      combobox so the submit form's city picker (no dropdown arrow) is untouched. */
   .events-county-ac .autocomplete__input { padding-right: 2rem; }
   .events-county-ac .autocomplete__dropdown-arrow-down {
-    z-index: 1;
+    z-index: var(--z-raised);
     fill: var(--color-fg-muted);
     color: var(--color-fg-muted);
     pointer-events: none;
@@ -641,7 +641,7 @@ const island = {
      clears AA on the #1a1a1a menu (10px is small text). On the focused/hover row
      the menu paints the whole option #dc2626, so the count goes near-white to stay
      legible against that red, not the pale #fecaca that sat close to it. */
-  .county-opt-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
+  .county-opt-count { font-family: var(--font-body); font-size: var(--text-events-micro); color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
   .autocomplete__option:hover .county-opt-count,
   .autocomplete__option--focused .county-opt-count { color: var(--color-white); }
 
@@ -653,12 +653,12 @@ const island = {
      aria-selected; the shared active rule matches both. Only the per-option count
      needs its own styling here. */
   .events-type-btn { gap: 0.4rem; }
-  .seg-count { font-family: 'Instrument Sans Variable', sans-serif; font-size: 10px; color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
+  .seg-count { font-family: var(--font-body); font-size: var(--text-events-micro); color: var(--color-fg-dim); font-variant-numeric: tabular-nums; }
   .events-tab[aria-checked="true"] .seg-count { color: var(--color-fg-count-active); }
 
   .filter-clear {
     color: var(--color-fg-subtle);
-    font-size: 0.75rem;
+    font-size: var(--text-xs);
     text-decoration: underline;
     margin-left: 0.35rem;
     min-height: 44px;
@@ -694,7 +694,7 @@ const island = {
   /* Inset ring: the parent .event-title clamps with overflow:hidden + max-height,
      which would clip an outset (positive-offset) outline. Matches the tab/seg
      buttons' inset ring. */
-  .event-title-btn:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .event-title-btn:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
 
   /* --- Card actions row: type line + inline Share ---
      One flex row (space-between) wrapping the quiet type line and the Share
@@ -732,15 +732,15 @@ const island = {
     border: 0;
     background: transparent;
     color: var(--color-fg-muted);
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 11px;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-events-tag);
     text-transform: uppercase;
     letter-spacing: var(--tracking-widest);
     cursor: pointer;
   }
   .event-share-inline:hover { color: var(--color-white); }
-  .event-share-inline:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .event-share-inline:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
   .event-share-icon { flex: none; }
 
   /* --- Event detail popover (Section C of the dev mockup) ---
@@ -766,35 +766,35 @@ const island = {
   #event-detail[data-type="council"] .event-pop-typeline { color: var(--color-council); }
   .event-pop-title {
     color: var(--color-base-content);
-    font-size: 1.3rem;
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: var(--text-event-pop-title);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-event-pop-title);
     margin: 0 0 0.4rem;
     overflow-wrap: anywhere;
     unicode-bidi: isolate;
   }
   .event-pop-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.4rem 1rem; margin: 0 0 1.1rem; }
   .event-pop-dt {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 10px;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-events-micro);
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
     color: var(--color-fg-faint-strong);
     padding-top: 0.2rem;
   }
-  .event-pop-dd { color: var(--color-fg-soft); font-size: 0.9rem; margin: 0; overflow-wrap: anywhere; }
+  .event-pop-dd { color: var(--color-fg-soft); font-size: var(--text-events-body); margin: 0; overflow-wrap: anywhere; }
   .event-pop-addr {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
     color: var(--color-accent);
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+    border-bottom: var(--border-width) solid color-mix(in srgb, var(--color-accent) 50%, transparent);
     padding-bottom: 1px;
   }
   .event-pop-addr:hover { color: var(--color-accent-hover); border-bottom-color: var(--color-accent); }
-  .event-pop-addr:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .event-pop-addr:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset); }
   .event-pop-ext-icon { flex: none; }
   /* Official-schedule link wrapper: the amber .event-pop-addr treatment reused
      from the address link, spaced like the dl above it. Hidden (explicit rule so
@@ -803,9 +803,9 @@ const island = {
   .event-pop-source[hidden] { display: none; }
   /* Recurring-event caveat by the upcoming list. Muted, at the upcoming-footer
      scale. Hidden for one-off events. */
-  .event-pop-caveat { color: var(--color-fg-dim); font-size: 0.8125rem; line-height: 1.5; margin: 0 0 1.25rem; }
+  .event-pop-caveat { color: var(--color-fg-dim); font-size: var(--text-events-small); line-height: var(--leading-events-note); margin: 0 0 1.25rem; }
   .event-pop-caveat[hidden] { display: none; }
-  .event-pop-desc { color: var(--color-fg-muted); font-size: 0.9rem; line-height: 1.6; margin: 0 0 1.25rem; overflow-wrap: anywhere; }
+  .event-pop-desc { color: var(--color-fg-muted); font-size: var(--text-events-body); line-height: var(--leading-events-desc); margin: 0 0 1.25rem; overflow-wrap: anywhere; }
   .event-pop-desc[hidden] { display: none; }
   .event-pop-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
   #event-detail-signal[hidden] { display: none; }
@@ -816,17 +816,17 @@ const island = {
      arrives pre-filled and pre-selected by events-page.ts. */
   .event-pop-copy-fallback { margin: 1rem 0 0; }
   .event-pop-copy-fallback[hidden] { display: none; }
-  .event-pop-copy-label { display: block; color: var(--color-fg-muted); font-size: 0.8125rem; margin: 0 0 0.35rem; }
+  .event-pop-copy-label { display: block; color: var(--color-fg-muted); font-size: var(--text-events-small); margin: 0 0 0.35rem; }
   .event-pop-copy-url {
     width: 100%;
     background: var(--color-base-300);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: var(--border-width) solid var(--color-events-edge);
     color: var(--color-base-content);
     font-family: inherit;
-    font-size: 0.8125rem;
+    font-size: var(--text-events-small);
     padding: 0.45rem 0.55rem;
   }
-  .event-pop-copy-url:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+  .event-pop-copy-url:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
 
   /* --- Popover "Upcoming meetings" list ---
      Shown for any recurring event: a bordered list of the next few dates, the
@@ -836,9 +836,9 @@ const island = {
   .event-pop-upcoming { margin: 0 0 1.25rem; }
   .event-pop-upcoming[hidden] { display: none; }
   .event-pop-upcoming-label {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 10px;
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-events-micro);
     letter-spacing: var(--tracking-widest);
     text-transform: uppercase;
     color: var(--color-fg-faint-strong);
@@ -850,9 +850,9 @@ const island = {
     align-items: center;
     gap: 0.5rem;
     color: var(--color-fg-soft);
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     padding: 0.4rem 0;
-    border-top: 1px solid var(--color-hairline);
+    border-top: var(--border-width) solid var(--color-hairline);
   }
   .event-pop-upcoming-item:first-child { border-top: 0; }
   /* The "Next" tag on the first upcoming row is a daisyUI badge (badge-sm
@@ -863,7 +863,7 @@ const island = {
     color: var(--color-accent);
     border-color: var(--color-accent);
   }
-  .event-pop-upcoming-foot { color: var(--color-fg-dim); font-size: 0.8125rem; margin: 0.5rem 0 0; }
+  .event-pop-upcoming-foot { color: var(--color-fg-dim); font-size: var(--text-events-small); margin: 0.5rem 0 0; }
 
   /* Respect reduced-motion for the modal's open/close transition. The id+class
      selectors outrank daisyUI's bare .modal / .modal-box, so no !important. */
@@ -914,10 +914,10 @@ const island = {
     gap: 0.35rem;
     margin-top: 1.25rem;
     color: var(--color-accent);
-    font-weight: 600;
-    font-size: 0.95rem;
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-events-emphasis);
     text-decoration: none;
-    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 50%, transparent);
+    border-bottom: var(--border-width) solid color-mix(in srgb, var(--color-accent) 50%, transparent);
     padding-bottom: 1px;
     width: fit-content;
   }
@@ -926,7 +926,7 @@ const island = {
     border-bottom-color: var(--color-accent);
   }
   .events-explorer--home .events-see-all:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color-alt);
+    outline-offset: var(--focus-ring-offset);
   }
 </style>

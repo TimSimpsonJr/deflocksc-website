@@ -46,31 +46,31 @@ import ToolkitCards from './ToolkitCards.astro';
      of hardcoding brand hex in component-scoped styles. */
   .hp-band {
     position: relative;
-    border-top: 1px solid var(--color-hairline-strong);
+    border-top: var(--border-width) solid var(--color-hairline-strong);
     padding-block: clamp(3rem, 7vw, 5.5rem);
   }
   .hp-band.b3 { background: var(--color-base-300); }
   .hp-shell {
-    max-width: 1120px;
+    max-width: var(--container-page);
     margin: 0 auto;
     padding-inline: clamp(1rem, 4vw, 2.25rem);
   }
 
-  .sec-head-wrap { max-width: 62ch; margin-bottom: 2.4rem; }
+  .sec-head-wrap { max-width: var(--container-measure); margin-bottom: 2.4rem; }
   .sec-title {
     margin: 0 0 0.75rem;
-    font-size: clamp(1.5rem, 3.4vw, 2.15rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.12;
+    font-size: var(--text-section-title);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-section-title);
+    line-height: var(--leading-section-title);
     color: var(--color-base-content);
     text-wrap: balance;
   }
   .sec-lead {
     margin: 0;
     color: var(--color-fg-muted);
-    font-size: 1.02rem;
-    max-width: 60ch;
+    font-size: var(--text-action-lead);
+    max-width: var(--container-action-lead);
   }
 
   .action-hero {
@@ -87,9 +87,9 @@ import ToolkitCards from './ToolkitCards.astro';
   }
   .brief-note {
     margin: 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    font-size: var(--text-action-note);
+    line-height: var(--leading-action-note);
     color: var(--color-fg-muted);
-    max-width: 64ch;
+    max-width: var(--container-action-note);
   }
 </style>

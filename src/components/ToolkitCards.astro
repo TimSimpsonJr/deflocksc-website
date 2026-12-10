@@ -120,19 +120,19 @@ const cards: ToolkitCard[] = [
     min-width: 0;
     padding: 1.05rem 1.1rem;
     background: var(--color-base-200);
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: 0.3rem;
+    border: var(--border-width) solid var(--color-hairline-strong);
+    border-radius: var(--radius-toolkit-card);
     color: inherit;
     text-decoration: none;
     /* Border brighten + background lift on hover (any pointer); the translate
        and arrow slide below are gated to hover-capable pointers only. */
     transition:
-      border-color 0.18s cubic-bezier(0.23, 1, 0.32, 1),
-      background 0.18s cubic-bezier(0.23, 1, 0.32, 1),
-      transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+      border-color var(--duration-snappy) var(--ease-snap),
+      background var(--duration-snappy) var(--ease-snap),
+      transform var(--duration-snappy) var(--ease-snap);
   }
   .tk-card:hover {
-    border-color: rgba(255, 255, 255, 0.22);
+    border-color: var(--color-hairline-bright);
     background: var(--color-surface-hover);
   }
 
@@ -150,8 +150,8 @@ const cards: ToolkitCard[] = [
     width: 40px;
     height: 40px;
     flex: none;
-    border: 1px solid var(--color-hairline-strong);
-    border-radius: 0.45rem;
+    border: var(--border-width) solid var(--color-hairline-strong);
+    border-radius: var(--radius-toolkit-well);
     background: var(--color-surface-sunken);
     color: var(--color-primary-bright);
   }
@@ -168,22 +168,22 @@ const cards: ToolkitCard[] = [
   }
   .tk-title {
     color: var(--color-base-content);
-    font-size: 1rem;
-    font-weight: 600;
-    letter-spacing: -0.005em;
-    line-height: 1.25;
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-toolkit-card-title);
+    line-height: var(--leading-tight);
   }
   .tk-arrow {
     flex: none;
     color: var(--color-primary);
-    font-size: 1.1rem;
-    line-height: 1;
-    transition: transform 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+    font-size: var(--text-toolkit-arrow);
+    line-height: var(--leading-toolkit-arrow);
+    transition: transform var(--duration-snappy) var(--ease-snap);
   }
   .tk-desc {
     color: var(--color-fg-muted);
-    font-size: 0.88rem;
-    line-height: 1.45;
+    font-size: var(--text-toolkit-card-desc);
+    line-height: var(--leading-toolkit-card-desc);
   }
   .tk-badges {
     display: flex;
@@ -197,11 +197,11 @@ const cards: ToolkitCard[] = [
     align-items: center;
     height: 1.55rem;
     padding: 0 0.55rem;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 0.3rem;
+    border: var(--border-width) solid var(--color-hairline-bright);
+    border-radius: var(--radius-toolkit-card);
     color: var(--color-fg-muted);
-    font-size: 0.66rem;
-    font-weight: 500;
+    font-size: var(--text-toolkit-badge);
+    font-weight: var(--font-weight-medium);
     letter-spacing: var(--tracking-caps);
     text-transform: uppercase;
     white-space: nowrap;

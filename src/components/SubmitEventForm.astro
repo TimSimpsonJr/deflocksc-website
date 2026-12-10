@@ -11,16 +11,16 @@ const cityOptions = allCitySlugs()
   .sort((a, b) => a.label.localeCompare(b.label));
 
 const labelClass =
-  "flex items-baseline font-['Instrument_Sans_Variable',sans-serif] font-semibold text-[10px] uppercase tracking-[0.16em] text-fg-muted mb-1.5";
-const hintClass = 'text-[13px] text-fg-muted mt-1.5 leading-[1.5]';
-const errorClass = 'text-[13px] text-primary-light mt-1.5 leading-[1.5]';
+  "flex items-baseline font-body font-semibold text-form-label uppercase tracking-label text-fg-muted mb-1.5";
+const hintClass = 'text-form-hint text-fg-muted mt-1.5 leading-form-hint';
+const errorClass = 'text-form-hint text-primary-light mt-1.5 leading-form-hint';
 // Required = a red asterisk; the `required` attribute already conveys this to
 // assistive tech, so the glyph is aria-hidden. Optional = visible "(optional)".
 const reqClass = 'text-primary-light ml-1';
-const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtle";
+const optClass = "ml-1.5 normal-case tracking-form-optional text-form-optional text-fg-subtle";
 ---
 
-<div class="max-w-[640px]">
+<div class="max-w-form">
   <p id="submit-status" class="sr-only" role="status" aria-live="polite"></p>
 
   <p
@@ -36,20 +36,20 @@ const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtl
     <fieldset class="border-0 p-0 m-0 mb-8">
       <legend class={labelClass}>Event type<span class={reqClass} aria-hidden="true">*</span></legend>
       <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex gap-3 items-start rounded border border-white/12 p-4 cursor-pointer transition-colors hover:border-white/28 has-[:checked]:border-primary has-[:checked]:bg-primary/6">
+        <label class="flex gap-3 items-start rounded-sm border border-white/12 p-4 cursor-pointer transition-colors hover:border-white/28 has-[:checked]:border-primary has-[:checked]:bg-primary/6">
           <input type="radio" name="type" value="meetup" checked class="radio radio-primary mt-0.5" />
           <span>
             <span class="block text-base-content text-sm font-bold mb-1">Organizing meetup</span>
-            <span class="block text-[13px] text-fg-muted leading-[1.5]">
+            <span class="block text-form-hint text-fg-muted leading-form-hint">
               Title, date, time, city. No address is published. You share the venue inside the Signal group.
             </span>
           </span>
         </label>
-        <label class="flex gap-3 items-start rounded border border-white/12 p-4 cursor-pointer transition-colors hover:border-white/28 has-[:checked]:border-primary has-[:checked]:bg-primary/6">
+        <label class="flex gap-3 items-start rounded-sm border border-white/12 p-4 cursor-pointer transition-colors hover:border-white/28 has-[:checked]:border-primary has-[:checked]:bg-primary/6">
           <input type="radio" name="type" value="public" class="radio radio-primary mt-0.5" />
           <span>
             <span class="block text-base-content text-sm font-bold mb-1">Public event</span>
-            <span class="block text-[13px] text-fg-muted leading-[1.5]">
+            <span class="block text-form-hint text-fg-muted leading-form-hint">
               Council meetings and public-facing actions. Address is required and published.
             </span>
           </span>
@@ -131,7 +131,7 @@ const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtl
           hidden
           role="dialog"
           aria-label="Choose a date"
-          class="absolute z-30 left-0 mt-2 bg-base-100 border border-white/14 rounded-md p-3 shadow-2xl"
+          class="absolute z-(--z-popover) left-0 mt-2 bg-base-100 border border-white/14 rounded-md p-3 shadow-2xl"
         >
           <calendar-date id="date-cally" class="deflock-calendar">
             <span slot="previous" class="sr-only">Previous month</span>
@@ -297,7 +297,7 @@ const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtl
         </summary>
         <div id="signal-setup-panel" class="px-4 pb-4 pt-0">
           <p class="text-fg-muted text-sm mb-3">Four things, once per group.</p>
-          <ol class="list-decimal pl-5 space-y-3 text-fg-muted text-sm leading-[1.6] marker:text-accent">
+          <ol class="list-decimal pl-5 space-y-3 text-fg-muted text-sm leading-form-steps marker:text-accent">
             <li>
               <strong class="text-base-content">Give it a boring name and leave the description blank.</strong>
               Anyone holding the link can read your group's name, description, and member count without joining.
@@ -366,7 +366,7 @@ const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtl
 
   <!-- Success -->
   <div id="success-panel" tabindex="-1" hidden class="border-l-2 border-success bg-success/6 px-5 py-5">
-    <p class="font-['Instrument_Sans_Variable',sans-serif] font-semibold text-[10px] uppercase tracking-[0.16em] text-success-bright mb-2">Published</p>
+    <p class="font-body font-semibold text-form-label uppercase tracking-label text-success-bright mb-2">Published</p>
     <h2 class="text-base-content text-xl font-bold mb-2">Your event is live.</h2>
     <p class="text-fg-muted text-sm mb-4">
       This is its permanent link. Save it now: the id is not something we can look up for you later.
@@ -378,7 +378,7 @@ const optClass = "ml-1.5 normal-case tracking-[0.02em] text-[11px] text-fg-subtl
         readonly
         value=""
         aria-label="Event permalink"
-        class="input flex-1 min-w-0 font-[ui-monospace,SFMono-Regular,Menlo,Consolas,monospace]"
+        class="input flex-1 min-w-0 font-code"
       />
       <button
         type="button"

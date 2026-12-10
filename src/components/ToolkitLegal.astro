@@ -16,7 +16,7 @@ const stateCoords: Record<string, [number, number]> = {
   <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-4">
     {fourthAmendment.title}
   </h2>
-  <p class="text-fg-soft text-base leading-[1.7] mb-8">
+  <p class="text-fg-soft text-base leading-body mb-8">
     {fourthAmendment.intro}
   </p>
 
@@ -31,7 +31,7 @@ const stateCoords: Record<string, [number, number]> = {
           aria-controls={`legal-panel-${i}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="rail-tab px-6 py-4 text-sm font-medium leading-[1.35]"
+          class="rail-tab px-6 py-4 text-sm font-medium leading-toolkit-rail"
         >
           {kp.point}
         </button>
@@ -49,7 +49,7 @@ const stateCoords: Record<string, [number, number]> = {
           hidden={i !== 0}
         >
           <h3 class="text-base-content font-bold text-lg mb-4">{kp.point}</h3>
-          <p class="text-fg-muted text-base leading-[1.7]">{kp.detail}</p>
+          <p class="text-fg-muted text-base leading-body">{kp.detail}</p>
         </div>
       ))}
     </div>
@@ -65,7 +65,7 @@ const stateCoords: Record<string, [number, number]> = {
   <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-6">
     How Other States Compare
   </h2>
-  <p class="text-fg-soft text-base leading-[1.7] mb-8">
+  <p class="text-fg-soft text-base leading-body mb-8">
     At least six states have passed laws restricting how license plate data is collected,
     stored, and shared. South Carolina has none.
   </p>
@@ -75,8 +75,8 @@ const stateCoords: Record<string, [number, number]> = {
       <svg id="state-map-svg" class="w-full h-auto block" viewBox="0 20 960 590" preserveAspectRatio="xMidYMid meet">
         <defs>
           <pattern id="sm-dots-base" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-            <circle cx="4" cy="4" r="1.1" fill="rgba(255,255,255,0.22)"/>
-            <circle cx="12" cy="12" r="1.1" fill="rgba(255,255,255,0.22)"/>
+            <circle cx="4" cy="4" r="1.1" class="fill-toolkit-map-dot"/>
+            <circle cx="12" cy="12" r="1.1" class="fill-toolkit-map-dot"/>
           </pattern>
           <pattern id="sm-dots-amber" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
             <circle cx="4" cy="4" r="1.5" class="fill-accent/80"/>
@@ -115,9 +115,9 @@ const stateCoords: Record<string, [number, number]> = {
     </div>
 
     <!-- Popout tooltip -->
-    <div id="sm-popout" class="absolute bg-base-200 border border-white/12 rounded-md px-4 py-3 pointer-events-none opacity-0 transition-opacity duration-200 z-10 max-w-[300px]" style="box-shadow:0 8px 32px rgba(0,0,0,0.5)">
+    <div id="sm-popout" class="absolute bg-base-200 border border-white/12 rounded-md px-4 py-3 pointer-events-none opacity-0 transition-opacity duration-(--duration-base) z-(--z-above) max-w-toolkit-popout" style="box-shadow: var(--shadow-toolkit-popout)">
       <div id="sm-pop-state" class="label-mono-tight text-accent mb-1.5"></div>
-      <div id="sm-pop-law" class="text-[12px] text-fg-muted leading-[1.55]"></div>
+      <div id="sm-pop-law" class="text-toolkit-popout text-fg-muted leading-toolkit-popout"></div>
     </div>
 
   </div>
@@ -138,8 +138,8 @@ const stateCoords: Record<string, [number, number]> = {
         aria-label={`${bill.bill}: ${bill.title}`}
         aria-haspopup="dialog"
       >
-        <div class="text-base-content font-bold text-[2rem] tracking-[-0.03em] leading-none">{bill.bill}</div>
-        <div class="text-fg-muted text-[15px] leading-[1.5] flex-1">{bill.title}</div>
+        <div class="text-base-content font-bold text-toolkit-bill-num tracking-toolkit-bill-num leading-none">{bill.bill}</div>
+        <div class="text-fg-muted text-toolkit-bill-title leading-toolkit-bill-title flex-1">{bill.title}</div>
         <div class="text-fg-muted text-sm mt-1">See what this bill would change &rarr;&#xFE0E;</div>
         <div class="border-t border-hairline pt-4 mt-auto label-mono-compact flex items-center gap-2">
           <span class="w-[5px] h-[5px] rounded-full bg-accent flex-shrink-0" aria-hidden="true"></span>
@@ -154,8 +154,8 @@ const stateCoords: Record<string, [number, number]> = {
 </div>
 
 <!-- Toolkit bill modal -->
-<div id="tk-bill-backdrop" class="fixed inset-0 z-[100] bg-base-300/85 hidden opacity-0 transition-opacity duration-200 flex items-center justify-center p-5">
-  <div id="tk-bill-modal" role="dialog" aria-modal="true" aria-labelledby="tk-modal-bill-id" class="w-[90vw] max-w-[560px] max-h-[85dvh] flex flex-col bg-base-300 border border-hairline-strong opacity-0 translate-y-5 transition-all duration-250 ease-out" style="border-top: 2px solid var(--color-primary);">
+<div id="tk-bill-backdrop" class="fixed inset-0 z-(--z-top) bg-base-300/85 hidden opacity-0 transition-opacity duration-(--duration-base) flex items-center justify-center p-5">
+  <div id="tk-bill-modal" role="dialog" aria-modal="true" aria-labelledby="tk-modal-bill-id" class="w-[90vw] max-w-toolkit-bill-modal max-h-[85dvh] flex flex-col bg-base-300 border border-hairline-strong opacity-0 translate-y-5 transition-all duration-(--duration-medium) ease-out" style="border-top: var(--border-width-thick) solid var(--color-primary);">
     <!-- Fixed header -->
     <div class="flex-shrink-0 px-6 md:px-8 pt-6 pb-5">
       <!-- Status badge -->
@@ -165,8 +165,8 @@ const stateCoords: Record<string, [number, number]> = {
       </div>
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h3 id="tk-modal-bill-id" class="text-base-content font-black text-[2rem] tracking-[-0.03em] leading-none mb-2"></h3>
-          <p id="tk-modal-bill-title" class="text-fg-muted text-[15px] leading-[1.5]"></p>
+          <h3 id="tk-modal-bill-id" class="text-base-content font-black text-toolkit-bill-num tracking-toolkit-bill-num leading-none mb-2"></h3>
+          <p id="tk-modal-bill-title" class="text-fg-muted text-toolkit-bill-title leading-toolkit-bill-title"></p>
         </div>
         <button id="tk-bill-close" class="text-fg-muted hover:text-white focus-visible:text-white transition-colors text-xl leading-none cursor-pointer flex-shrink-0 w-11 h-11 flex items-center justify-center" aria-label="Close">&times;</button>
       </div>
@@ -198,7 +198,7 @@ const stateCoords: Record<string, [number, number]> = {
   <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-3">
     What's Missing from the Pending Bills
   </h2>
-  <p class="text-fg-soft text-base leading-[1.7]">
+  <p class="text-fg-soft text-base leading-body">
     H4675 closes some of these gaps. The other three bills don't.
   </p>
 </div>
@@ -215,7 +215,7 @@ const stateCoords: Record<string, [number, number]> = {
         aria-controls={`gap-panel-${i}`}
         aria-selected={i === 0 ? 'true' : 'false'}
         tabindex={i === 0 ? 0 : -1}
-        class="rail-tab px-6 py-4 text-sm font-medium leading-[1.35]"
+        class="rail-tab px-6 py-4 text-sm font-medium leading-toolkit-rail"
       >
         {g.gap}
       </button>
@@ -233,7 +233,7 @@ const stateCoords: Record<string, [number, number]> = {
         hidden={i !== 0}
       >
         <h3 class="text-base-content font-bold text-lg mb-4">{g.gap}</h3>
-        <p class="text-fg-muted text-base leading-[1.7]">{g.detail}</p>
+        <p class="text-fg-muted text-base leading-body">{g.detail}</p>
       </div>
     ))}
   </div>

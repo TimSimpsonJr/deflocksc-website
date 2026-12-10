@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CAMERA_LAYER_IDS, parseDirection, wikimediaThumbnailUrl, createConeImage } from './cameras.js';
-import { COLOR } from '../../../lib/design-tokens.js';
+import { COLOR, VALUE } from '../../../lib/design-tokens.js';
 
 describe('parseDirection', () => {
   it('returns null for undefined tags', () => {
@@ -246,7 +246,8 @@ describe('declustered camera layers (design 2026-09-17 §3)', () => {
     // The dots layer definition must not carry a filter at all.
     const dots = source.slice(source.indexOf("id: 'camera-dots'"), source.indexOf("id: 'camera-cones'"));
     expect(dots).not.toContain('filter:');
-    expect(dots).toContain("'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4, 14, 6]");
+    expect(dots).toContain("'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, VALUE['--map-camera-dot-radius-min'], 10, VALUE['--map-camera-dot-radius-mid'], 14, VALUE['--map-camera-dot-radius-max']]");
+    expect([VALUE['--map-camera-dot-radius-min'], VALUE['--map-camera-dot-radius-mid'], VALUE['--map-camera-dot-radius-max']]).toEqual([2, 4, 6]);
   });
 
   it('fades cones in across the overlap-onset zoom band (11 -> 12)', () => {

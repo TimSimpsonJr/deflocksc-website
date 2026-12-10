@@ -1,0 +1,642 @@
+/* ══ theme.css: THE single source of design values ══
+   Every colour, font, size, spacing unit, radius, shadow, motion value,
+   z-layer and container width the site uses is declared here and nowhere
+   else. Retheme the site by editing values in this file only.
+   Imported by global.css right after the Tailwind + daisyUI plugins.
+   Guarded by src/styles/no-hard-coded-values.test.ts (no design values
+   outside this file) and src/lib/design-tokens.test.ts (the TS mirror for
+   MapLibre/Satori/canvas matches the values here). */
+
+/* The brand theme. Maps daisyUI's semantic slots onto the DeflockSC palette
+   (#171717 base, #1a1a1a alt, #0d0d0d deep, #dc2626 red, #fbbf24 amber),
+   slightly-rounded corners (0.3rem fields / 0.45rem boxes, per the approved
+   UI-kit mockup), flat surfaces (no depth, no noise). Content colors
+   are chosen for AA contrast against their backgrounds. Marked default +
+   prefersdark so it applies at :root even without an attribute; Base.astro
+   also stamps data-theme="deflock" on <html> for explicitness. */
+@plugin "daisyui/theme" {
+  name: "deflock";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #171717;
+  --color-base-200: #1a1a1a;
+  --color-base-300: #0d0d0d;
+  --color-base-content: #e8e8e8;
+
+  --color-primary: #dc2626;
+  --color-primary-content: #ffffff;
+  --color-secondary: #fbbf24;
+  --color-secondary-content: #171717;
+  --color-accent: #fbbf24;
+  --color-accent-content: #171717;
+
+  --color-neutral: #262626;
+  --color-neutral-content: #d4d4d4;
+
+  --color-info: #38bdf8;
+  --color-info-content: #0d0d0d;
+  --color-success: #16a34a;
+  --color-success-content: #0d0d0d;
+  --color-warning: #fbbf24;
+  --color-warning-content: #171717;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+
+  --radius-selector: 0.3rem;
+  --radius-field: 0.3rem;
+  --radius-box: 0.45rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* ── Design tokens beyond daisyUI's semantic slots ──
+   The daisyUI `deflock` theme above is the semantic layer (base-100/200/300,
+   base-content, primary, accent, neutral, success, info…). Everything below is
+   what daisyUI has no slot for. `static` emits every variable on :root even
+   when no utility uses it, so component <style> blocks can rely on
+   var(--color-…) and src/lib/design-tokens.ts can mirror the values
+   (design-tokens.test.ts fails if the two drift). Each --color-X also gives the
+   bg-X / text-X / border-X utilities (with /NN alpha modifiers).
+   Names are by role, not hue; the redesign changes values here, not in
+   components. Alpha tints of a token are written at the use site as
+   `utility/NN` or color-mix(in srgb, var(--color-X) NN%, transparent). */
+@theme static {
+  /* Brand ramps: states and on-dark variants of daisy primary / accent / success */
+  --color-primary-hover: #b91c1c;    /* filled red button :hover */
+  --color-primary-deep: #991b1b;     /* camera-dot stroke */
+  --color-primary-darkest: #7f1d1d;  /* lowest step of the event-cluster ramp */
+  --color-primary-bright: #ef4444;   /* red glyphs/text on dark, camera dots */
+  --color-primary-light: #f87171;    /* error/required text, hero stat, link hover */
+  --color-primary-pale: #fca5a5;     /* error-banner text */
+  --color-primary-paler: #fecaca;    /* error-banner link hover */
+  --color-accent-hover: #fcd34d;     /* amber link :hover */
+  --color-success-bright: #4ade80;   /* green text on dark */
+  --color-council: #60a5fa;          /* council-meeting event type */
+
+  /* Surfaces, darkest → lightest (base-300 #0d0d0d, base-100 #171717,
+     base-200 #1a1a1a and neutral #262626 are daisy slots) */
+  --color-surface-inset: #111111;    /* page bands sunk below base-100 */
+  --color-surface-sunken: #141414;   /* card/panel wells */
+  --color-surface-hover: #1e1e1e;    /* card :hover fill */
+  --color-surface-tint: #201414;     /* red-tinted gradient start (carousel fallback card) */
+  --color-line: #404040;             /* opaque borders, scrollbar thumb, disabled glyphs */
+  --color-map-cluster-empty: #3f3f46; /* event-map county with zero events */
+  --color-map-label-halo: #450a0a;   /* halo behind white map cluster counts */
+
+  /* Text, lightest → darkest (white and base-content #e8e8e8 are slots) */
+  --color-fg-soft: #d4d4d4;
+  --color-fg-count-active: #c9c9c9;  /* selected events-tab count */
+  --color-fg-map-label: #c0c0c0;     /* map overlay label */
+  --color-fg-body: #b0b0b0;          /* long-form body (prose, bill modal) */
+  --color-fg-muted: #a3a3a3;
+  --color-fg-caption: #9a9a9a;       /* map caption */
+  --color-fg-lede: #909090;          /* hero lede */
+  --color-fg-dim: #8a8a8a;
+  --color-fg-quiet: #868686;         /* blog TOC links, prose quotes */
+  --color-fg-subtle: #737373;
+  --color-fg-faint-strong: #6b6b6b;  /* event popup meta */
+  --color-fg-faint: #525252;
+
+  /* Hairlines: white at low alpha over the dark surfaces */
+  --color-hairline: rgb(255 255 255 / 0.07);
+  --color-hairline-strong: rgb(255 255 255 / 0.1);
+
+  /* Light print sheet (council leave-behind @media print) */
+  --color-print-ink: #1b1b1e;
+  --color-print-muted: #4f4f57;
+  --color-print-dim: #64646c;
+  --color-print-accent: #b45309;
+  --color-print-panel: #fafafa;
+  --color-print-line: rgb(0 0 0 / 0.11);
+  --color-print-line-strong: rgb(0 0 0 / 0.16);
+
+  /* Elevation (MapLibre chrome) */
+  --shadow-map-control: 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-map-popup: 0 8px 24px rgb(0 0 0 / 0.4);
+
+  /* Letter-spacing beyond Tailwind's scale (tracking-wider 0.05em and
+     tracking-widest 0.1em are Tailwind defaults and already used) */
+  --tracking-heading: -0.02em;       /* display/heading tightening */
+  --tracking-caps: 0.08em;           /* small uppercase labels */
+}
+
+/* ── Tailwind defaults, owned here ──
+   Every Tailwind theme value the site's utilities use, redeclared with
+   Tailwind's own default value so text-sm, max-w-4xl, rounded-md, md:,
+   ease-out, font-semibold… are driven from this file rather than
+   node_modules/tailwindcss/theme.css. Same values: no visual change. */
+@theme static {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  --color-white: #fff;
+  --color-black: #000;
+
+  --spacing: 0.25rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-2xl: 42rem;
+  --container-4xl: 56rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-relaxed: 1.625;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --blur-sm: 8px;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Site tokens: type, shape, depth, motion, layers, focus ──
+   Role-named. Component-specific roles live in the sections further down. */
+@theme static {
+  /* Font families */
+  --font-body: 'Instrument Sans Variable', sans-serif;  /* the site face (body, labels, UI) */
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;  /* codes, citations */
+  --font-quote: Georgia, 'Times New Roman', serif;      /* brief pull-quote glyph */
+  --font-popup: 'Inter', sans-serif;                    /* MapLibre popup (Inter is not loaded: renders the sans-serif fallback) */
+
+  /* Label idiom (.label-mono* in global.css): small uppercase tracked caps */
+  --text-label: 12px;
+  --text-label-heading: 14px;
+  --tracking-label: 0.16em;
+  --tracking-label-tight: 0.13em;
+  --tracking-label-nav: 0.12em;
+  --tracking-heading: -0.02em;       /* display/heading tightening */
+  --tracking-caps: 0.08em;           /* small uppercase labels */
+
+  /* Body copy */
+  --leading-body: 1.7;               /* <body> default line-height */
+
+  /* Shape */
+  --border-width: 1px;               /* hairline borders in component CSS */
+  --border-width-thick: 2px;         /* accent rules, active rails */
+
+  /* Containers (max-width; max-w-* utilities) */
+  --container-page: 1120px;          /* homepage section content width */
+  --container-narrow: 900px;         /* blog/404 hero column */
+  --container-wide: 84rem;           /* events explorer */
+  --container-measure: 62ch;         /* readable line length */
+
+  /* Focus ring */
+  --focus-ring-width: 2px;
+  --focus-ring-color: var(--color-primary);        /* site default (:focus-visible) */
+  --focus-ring-color-alt: var(--color-accent);     /* tabs, rails, controls on red/dark fills */
+  --focus-ring-offset: 2px;
+  --focus-ring-offset-inset: -2px;   /* ring drawn inside the control */
+
+  /* Motion */
+  --duration-progress: 50ms;         /* reading-progress bar */
+  --duration-fast: 0.15s;
+  --duration-snappy: 0.18s;
+  --duration-base: 0.2s;
+  --duration-medium: 0.25s;
+  --duration-slow: 0.5s;
+  --duration-reveal: 0.65s;          /* scroll-reveal entrance */
+  --reveal-stagger: 80ms;            /* per data-reveal-delay step */
+  --ease-standard: ease;
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);     /* ease-out-quint */
+  --ease-reveal: cubic-bezier(0.25, 0.46, 0.45, 0.94);  /* ease-out-quad */
+
+  /* Layers (z-index), bottom → top; use z-(--z-…) or var(--z-…) */
+  --z-base: 0;
+  --z-raised: 1;                     /* lift above a sibling in the same stack */
+  --z-above: 10;                     /* content over a decorative backdrop; map overlays */
+  --z-map-control: 11;
+  --z-map-panel: 15;
+  --z-sticky: 20;                    /* sticky in-page bars */
+  --z-popover: 30;
+  --z-dimmer: 40;                    /* page dimmer behind a spotlighted card */
+  --z-spotlight: 50;                 /* card lifted above the dimmer */
+  --z-nav: 50;                       /* fixed site nav, reading progress */
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-top: 100;                      /* skip link, full-screen bill modal */
+}
+
+/* ── Component roles ──
+   Exact values each component uses, named by area + role. The redesign can
+   point these at a shared scale (e.g. --text-events-h1: var(--text-4xl)). */
+@theme static {
+  /* Shared homepage idioms */
+  --text-section-title: clamp(1.5rem, 3.4vw, 2.15rem);   /* homepage band <h2> */
+  --tracking-section-title: -0.015em;
+  --leading-section-title: 1.12;
+  --text-card-title: 1rem;                                 /* carousel post card + ask card titles */
+  --tracking-card-title: -0.005em;
+  --leading-card-title: 1.25;
+  --radius-card: 0.3rem;                                   /* cards, thumbs, badges, notes on homepage bands */
+  --radius-panel: 0.45rem;                                 /* framed panels: callout, ask cards, stat frame, map frame, signal */
+  --color-hairline-bold: rgba(255, 255, 255, 0.22);        /* emphasised hairline: map frame, scope badge, card :hover, scrollbar thumb */
+
+  /* Stat numbers (impact band + legislation ask-frame) */
+  --text-stat-value: clamp(1.5rem, 4.6vw, 2.7rem);
+  --leading-stat-value: 1.05;
+  --text-stat-value-compact: clamp(1.15rem, 5.4vw, 1.7rem); /* <=560px */
+  --text-stat-caption: 0.63rem;
+  --leading-stat-caption: 1.5;
+  --text-stat-caption-compact: 0.55rem;
+  --tracking-stat-caption-compact: 0.06em;
+
+  /* Hero */
+  --container-hero-copy: 680px;
+  --leading-hero-title: 1.1;
+  --text-hero-stat: 22px;
+  --text-hero-stat-md: 26px;
+  --text-hero-lede: 18px;
+  --text-hero-lede-md: 17px;
+  --leading-hero-lede: 1.65;
+  --container-hero-lede: 540px;
+  --text-shadow-hero: 0 2px 16px rgba(0,0,0,0.6);                                 /* bottom copy block */
+  --text-shadow-hero-lede: 0 1px 12px rgba(0,0,0,0.95), 0 4px 32px rgba(0,0,0,0.85);
+  --filter-hero-cameras: blur(3px) brightness(0.90);       /* camera-pole photo */
+  --opacity-hero-backdrop: 80%;                            /* gradient wash (was opacity-80) */
+  --opacity-hero-cone: 0.3;                                /* light-cone gradient start alpha */
+  --duration-hero-cone: 12s;                               /* CSS fallback period (JS sets per cone) */
+  --duration-hero-cone-min: 10s;                           /* random period = min + rand * spread */
+  --duration-hero-cone-spread: 8s;
+  --duration-hero-cone-delay-spread: 16s;                  /* random negative start offset range */
+  --ease-hero-cone-swing: ease-in-out;
+  --ease-hero-cone-snap: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-hero-cone-hold: linear;
+
+  /* Blinking live dots (nav wordmark, map badge) */
+  --ease-blink: ease-in-out;
+  --duration-nav-blink: 2.5s;
+  --opacity-nav-blink-dim: 0.3;
+  --duration-map-blink: 2s;
+  --opacity-map-blink-dim: 0.25;
+
+  /* Nav */
+  --text-nav-menu: 11px;                                   /* toolkit dropdown items */
+  --shadow-nav-dot: 0 0 5px var(--color-primary);
+  --gradient-nav-sheen: linear-gradient(to right, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 50%, transparent);
+
+  /* Footer */
+  --text-footer-links: 13px;
+
+  /* Map section */
+  --gradient-map-frame: radial-gradient(120% 130% at 30% 20%, var(--color-base-200) 0%, var(--color-surface-sunken) 55%, var(--color-base-300) 100%);
+  --text-map-statline: 0.9rem;
+  --tracking-map-statline: 0.02em;
+  --text-map-caption: 0.9rem;
+  --leading-map-caption: 1.6;
+  --container-map-caption: 46ch;
+  --text-map-overlay: 9px;                                 /* scroll-zoom button + network badge */
+  --tracking-map-overlay: 0.15em;
+  --blur-map-overlay: 4px;
+  --color-map-overlay-border: rgba(255, 255, 255, 0.2);
+  --color-map-overlay-border-hover: rgba(255, 255, 255, 0.35);
+  --color-map-badge-border: rgba(255, 255, 255, 0.08);
+
+  /* MapLibre chrome + camera popup (global.css) */
+  --blur-map-control: 8px;
+  --radius-map-control: 0.5rem;
+  --radius-map-popup: 0.75rem;
+  --filter-map-icon: invert(1) brightness(0.7);
+  --filter-map-icon-hover: invert(1) brightness(0.9);
+  --text-map-popup-close: 18px;
+  --color-popup-scrim: rgba(0, 0, 0, 0.6);                 /* label strip over the camera photo */
+  --text-popup-label: 11px;
+  --text-popup-empty: 13px;
+  --text-popup-body: 13px;
+  --leading-popup-body: 1.4;
+  --text-popup-title: 15px;
+  --text-popup-meta: 12px;
+
+  /* Rail tabs + autocomplete (global.css) */
+  --color-rail-divider: rgba(255, 255, 255, 0.04);
+  --color-rail-hover: rgba(255, 255, 255, 0.04);
+  --color-rail-active: rgba(255, 255, 255, 0.06);
+  --leading-form-input: 1.5;
+  --color-form-option-divider: rgba(255, 255, 255, 0.06);
+
+  /* Impact / asks */
+  --text-asks-callout: 0.98rem;
+  --text-asks-badge: 0.66rem;
+  --text-asks-desc: 0.86rem;
+  --leading-asks-desc: 1.4;
+  --text-asks-cite: 0.68rem;
+  --tracking-asks-cite: 0.03em;
+  --text-asks-stat-cite: 0.62rem;
+  --leading-asks-stat-cite: 1.4;
+  --text-asks-stat-cite-compact: 0.55rem;
+
+  /* Take-action zone */
+  --text-action-lead: 1.02rem;
+  --container-action-lead: 60ch;
+  --text-action-note: 0.9rem;
+  --leading-action-note: 1.55;
+  --container-action-note: 64ch;
+
+  /* Signal CTA */
+  --container-signal: 640px;
+  --text-signal-title: clamp(1.5rem, 3vw, 2rem);
+  --container-signal-lead: 46ch;
+  --leading-signal-body: 1.55;
+  --text-signal-safety: 0.85rem;
+
+  /* Blog carousel */
+  --focus-ring-offset-carousel: 4px;
+  --radius-scrollbar: 4px;
+  --gradient-carousel-placeholder: linear-gradient(135deg, var(--color-surface-tint), var(--color-base-100) 60%);
+  --gradient-carousel-scanlines: linear-gradient(color-mix(in srgb, var(--color-primary) 5%, transparent) 1px, transparent 1px);
+  --text-carousel-cat: 0.6rem;
+  --tracking-carousel-cat: 0.14em;
+  --text-carousel-read: 0.7rem;
+  --text-carousel-hint: 0.66rem;
+
+  /* Blog index + post, 404 */
+  --text-blog-watermark: clamp(5rem, 10vw, 9rem);
+  --text-blog-featured-title: 28px;
+  --text-blog-featured-body: 15px;                         /* featured-card subtitle + summary */
+  --container-blog-summary: 600px;
+  --container-blog-article: 660px;
+  --text-blog-hero-fallback: 8vw;                          /* title watermark when no featured image */
+  --text-shadow-blog-back: 0 1px 8px rgba(0,0,0,0.8);
+  --text-shadow-blog-meta: 0 2px 12px rgba(0,0,0,0.9);
+  --text-shadow-blog-title: 0 2px 20px rgba(0,0,0,0.9), 0 4px 40px rgba(0,0,0,0.7);
+  --text-blog-toc: 14px;
+  --text-blog-related-title: 15px;
+  --text-blog-external-mark: 0.75em;
+  --opacity-blog-external-mark: 0.5;
+  --text-blog-pull-quote: 1.25em;
+  --leading-blog-pull-quote: 1.5;
+  --text-blog-quote-attribution: 14px;
+  --text-notfound-watermark: clamp(10rem, 22vw, 20rem);
+
+  /* Count-up (src/scripts/count-up.ts reads this) */
+  --duration-count-up: 1200ms;
+
+  /* Shared layout */
+  --container-full: 100%;                    /* cap a fit-content row at its parent (events tabs/filters) */
+
+  /* Homepage section heading (HomeEvents; same values/role as TakeActionZone .sec-title/.sec-lead) */
+  --text-section-lead: 1.02rem;
+  --container-section-lead: 60ch;
+
+  /* Events explorer (EventsExplorer.astro) */
+  --text-events-h1: clamp(1.9rem, 5vw, 3rem);
+  --leading-events-h1: 1.1;
+  --text-events-lede: 1.05rem;
+  --container-events-lede: 40rem;
+  --color-events-pill-edge: rgba(255, 255, 255, 0.36);   /* active tab / type-filter pill border */
+  --color-events-edge: rgba(255, 255, 255, 0.12);        /* intake panel + share-URL field border */
+  --color-events-scrim: rgba(0, 0, 0, 0.75);             /* intake dialog backdrop */
+  --text-event-date-day: 1.7rem;
+  --leading-event-date-day: 1;
+  --tracking-event-date-mon: 0.14em;
+  --text-events-micro: 10px;                 /* date month, filter counts, popover dt labels, map popup date */
+  --text-events-tag: 11px;                   /* typeline, past date, agenda time, inline share */
+  --text-event-title: 1.05rem;
+  --leading-event-title: 1.35;
+  --text-events-small: 0.8125rem;            /* address, caveat, copy label/url, upcoming foot */
+  --text-events-body: 0.9rem;                /* empty proof, past title, agenda empty, dialog, popover dd */
+  --text-events-emphasis: 0.95rem;           /* agenda head, see-all link, map error lead */
+  --text-events-past: 0.85rem;
+  --text-event-pop-title: 1.3rem;
+  --leading-event-pop-title: 1.2;
+  --leading-events-note: 1.5;                /* popover caveat, map attribution */
+  --leading-events-desc: 1.6;
+  --container-events-dialog: 32rem;
+  --leading-events-dialog: 1.65;
+
+  /* Events map chrome (EventsMap.astro) */
+  --text-events-map-attrib: 11px;
+  --text-events-map-error-note: 0.82rem;
+  --container-events-map-error: 22rem;
+  --text-events-popup: 13px;
+  --leading-events-popup: 1.45;
+  --text-events-popup-title: 15px;
+  --text-events-popup-note: 12px;
+  --leading-events-popup-row: 1.35;
+  --radius-map-popup-row: 0.25rem;
+  --color-map-popup-row-hover: rgba(255, 255, 255, 0.06);
+  /* Map badge + live dot (same values/role as MapSection.astro's badge) */
+  --text-map-badge: 9px;
+  --tracking-map-badge: 0.15em;
+  --blur-map-badge: 4px;
+  --color-map-badge-edge: rgba(255, 255, 255, 0.08);
+  --duration-map-dot-blink: 2s;
+  --ease-map-dot-blink: ease-in-out;         /* CSS keyword curve, not Tailwind's --ease-in-out */
+  --opacity-map-dot-blink: 0.25;
+
+  /* Submit form + page (SubmitEventForm.astro, pages/events/submit.astro) */
+  --container-form: 640px;
+  --text-form-label: 10px;
+  --text-form-hint: 13px;                    /* field hints/errors, option descriptions */
+  --leading-form-hint: 1.5;
+  --text-form-optional: 11px;
+  --tracking-form-optional: 0.02em;
+  --leading-form-steps: 1.6;                 /* Signal setup steps list */
+  --text-submit-watermark: clamp(5rem, 10vw, 9rem);
+
+  /* MapLibre paint (mirrored in design-tokens.ts VALUE; unitless) */
+  --map-camera-dot-radius-min: 2;
+  --map-camera-dot-radius-mid: 4;
+  --map-camera-dot-radius-max: 6;
+  --map-camera-stroke-width: 1;              /* camera dot stroke + cone icon centre-dot stroke */
+  --font-map-label: Noto Sans Regular;       /* MapLibre glyph stack name */
+  --map-label-halo-width: 1.4;
+  --map-county-fill-opacity: 0.55;
+  --map-county-line-width: 1;
+  --map-county-line-opacity: 0.6;
+  --map-county-selected-width-min: 2;
+  --map-county-selected-width-max: 3;
+  --map-county-selected-opacity: 0.9;
+  --map-county-count-size: 13;
+  --map-city-dot-radius-min: 7;
+  --map-city-dot-radius-max: 13;
+  --map-city-dot-stroke-width: 2;
+  --map-city-dot-opacity: 0.95;
+  --map-city-dot-stroke-opacity: 0.9;
+  --map-city-label-size: 12;
+
+  /* Satori OG card (og-image.ts; mirrored in VALUE) */
+  --font-og: Inter;
+  --og-logo-size: 22;
+  --og-logo-tracking: 0.12em;
+  --og-title-size: 64;
+  --og-title-size-long: 48;
+  --og-title-leading: 1.2;
+  --og-brand-size: 24;
+
+  /* Council leave-behind brief (CouncilBrief.astro), screen */
+  --text-brief-body: 16px;                          /* brief base copy */
+  --text-brief-lockup: 13px;                        /* DEFLOCK/SC wordmark */
+  --text-brief-filed: 10.5px;                       /* "Constituent brief · date" mono stamp */
+  --text-brief-h1: clamp(1.9rem, 5.4vw, 2.5rem);
+  --text-brief-standfirst: clamp(1.02rem, 2.4vw, 1.14rem);
+  --text-brief-h2: clamp(1.24rem, 2.8vw, 1.42rem);
+  --text-brief-lede: 1.12rem;
+  --text-brief-qmark: 120px;                        /* decorative pull-quote glyph */
+  --text-brief-quote: clamp(1.16rem, 3vw, 1.36rem); /* pull-quote */
+  --text-brief-caption: 11px;                       /* pull-quote attribution */
+  --text-brief-card-desc: 0.92rem;                  /* provision card body */
+  --text-brief-cite: 9.5px;                         /* provision card statute chip */
+  --text-brief-h3: 1.05rem;                         /* FAQ question, contact heading */
+  --text-brief-source: 0.98rem;                     /* source link */
+  --text-brief-tag: 10px;                           /* source type tag */
+  --text-brief-cta-heading: 1.02rem;                /* print CTA heading */
+  --text-brief-cta-body: 0.94rem;                   /* print CTA copy */
+  --text-brief-button: 0.8rem;                      /* print button */
+  --leading-brief-h1: 1.06;
+  --leading-brief-standfirst: 1.5;
+  --leading-brief-h2: 1.2;
+  --leading-brief-lede: 1.45;
+  --leading-brief-qmark: 0.72;
+  --leading-brief-quote: 1.38;
+  --leading-brief-card-desc: 1.5;
+  --leading-brief-h3: 1.3;
+  --tracking-brief-lockup: 0.14em;
+  --tracking-brief-h1: -0.022em;
+  --tracking-brief-display: -0.01em;                /* h2 + pull-quote */
+  --tracking-brief-button: 0.09em;
+  --container-brief: 720px;                         /* brief column */
+  --container-brief-h1: 15ch;
+  --container-brief-standfirst: 58ch;
+  --container-brief-measure: 66ch;                  /* paragraph measure (screen + print) */
+  --container-brief-narrow: 48ch;                   /* pull-quote, print CTA text */
+  --container-brief-contact: 52ch;
+  --radius-brief-icon: 7px;                         /* provision icon well */
+  --radius-brief-button: 3px;                       /* print button */
+  --shadow-brief-dot: 0 0 7px var(--color-primary); /* wordmark red dot glow */
+
+  /* Council leave-behind brief, @media print light sheet */
+  --text-brief-print-body: 10.5pt;
+  --text-brief-print-qmark: 96px;
+  --text-brief-print-card-desc: 9.5pt;
+  --text-brief-print-cite: 8pt;
+  --text-brief-print-source: 10pt;
+  --text-brief-print-footer: 8.5pt;
+  --leading-brief-print-body: 1.5;
+  --tracking-brief-print-footer: 0.06em;
+  --radius-brief-print-sheet: 3px;
+  --radius-brief-print-card: 8px;
+  --border-width-brief-print-sheet: 5px;            /* red top rule on the sheet */
+
+  /* Toolkit cards (ToolkitCards.astro) */
+  --color-hairline-bright: rgb(255 255 255 / 0.22); /* card hover border, badge border */
+  --text-toolkit-arrow: 1.1rem;
+  --text-toolkit-card-desc: 0.88rem;
+  --text-toolkit-badge: 0.66rem;
+  --leading-toolkit-arrow: 1;
+  --leading-toolkit-card-desc: 1.45;
+  --tracking-toolkit-card-title: -0.005em;
+  --radius-toolkit-card: 0.3rem;                    /* card + badge */
+  --radius-toolkit-well: 0.45rem;                   /* icon well */
+
+  /* Toolkit tabs (Toolkit{Legal,Outreach,Foia,Speaking}.astro, toolkit index) */
+  --text-toolkit-ghost: clamp(5rem, 10vw, 9rem);    /* "TOOLKIT" ghost word behind the hero */
+  --text-toolkit-ghost-num: 2.5rem;                 /* ghost step number on speaking cards */
+  --text-toolkit-step-num: 11px;                    /* 01/02 step index */
+  --text-toolkit-popout: 12px;                      /* state-map popout law line */
+  --text-toolkit-bill-num: 2rem;                    /* bill number (card + modal) */
+  --text-toolkit-bill-title: 15px;
+  --leading-toolkit-rail: 1.35;                     /* rail tab labels */
+  --leading-toolkit-starter-lead: 1.3;              /* primary conversation starter */
+  --leading-toolkit-starter: 1.4;                   /* secondary conversation starters */
+  --leading-toolkit-small: 1.6;                     /* text-sm supporting copy */
+  --leading-toolkit-steps: 1.8;                     /* FOIA numbered steps */
+  --leading-toolkit-popout: 1.55;
+  --leading-toolkit-bill-title: 1.5;
+  --tracking-toolkit-bill-num: -0.03em;
+  --container-toolkit-popout: 300px;
+  --container-toolkit-bill-modal: 560px;
+  --color-toolkit-map-dot: rgb(255 255 255 / 0.22); /* base dot pattern on the state map */
+  --shadow-toolkit-popout: 0 8px 32px rgb(0 0 0 / 0.5);
+  --shadow-toolkit-lightbox: 0 0 80px rgb(0 0 0 / 0.7);  /* expanded business card */
+  --ease-toolkit-lightbox-in: ease-out;             /* CSS keyword, not Tailwind's --ease-out curve */
+  --ease-toolkit-lightbox-out: ease-in;             /* CSS keyword, not Tailwind's --ease-in curve */
+
+  /* Action modal results (results-renderer.ts): Tailwind red-400 / blue-400 */
+  --color-party-republican: oklch(70.4% 0.191 22.216);
+  --color-party-democrat: oklch(70.7% 0.165 254.624);
+}
+
+/* ── Theme configuration rules (variables that plugins read) ── */
+/* plain rules */
+/* Typography plugin theme — deflock palette via the plugin's CSS variables.
+   Moved verbatim from pages/blog/[...slug].astro (was an is:global, unscoped
+   rule there, so the selector matches the same element). */
+.blog-post .prose {
+  --tw-prose-invert-body: var(--color-fg-body);
+  --tw-prose-invert-headings: var(--color-base-content);
+  --tw-prose-invert-lead: var(--color-fg-muted);
+  --tw-prose-invert-links: var(--color-accent);
+  --tw-prose-invert-bold: var(--color-base-content);
+  --tw-prose-invert-counters: var(--color-fg-subtle);
+  --tw-prose-invert-bullets: var(--color-fg-subtle);
+  --tw-prose-invert-hr: var(--color-hairline);
+  --tw-prose-invert-quotes: var(--color-fg-quiet);
+  --tw-prose-invert-quote-borders: rgba(255, 255, 255, 0.15);
+  --tw-prose-invert-captions: var(--color-fg-subtle);
+  --tw-prose-invert-code: var(--color-base-content);
+  --tw-prose-invert-pre-code: var(--color-fg-soft);
+  --tw-prose-invert-pre-bg: var(--color-base-300);
+  --tw-prose-invert-th-borders: rgba(255, 255, 255, 0.12);
+  --tw-prose-invert-td-borders: rgba(255, 255, 255, 0.06);
+}

@@ -15,7 +15,7 @@ function highlightPlaceholders(text: string): string {
   <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-4">
     Find Your Agency &amp; Request Records
   </h2>
-  <p class="text-fg-soft text-base leading-[1.7] mb-6">
+  <p class="text-fg-soft text-base leading-body mb-6">
     South Carolina's Freedom of Information Act
     (<a href="https://www.scstatehouse.gov/code/t30c004.php" target="_blank" rel="noopener" class="text-accent underline">S.C. Code &sect; 30-4-10</a>)
     gives every person the right to inspect and copy public records. Find the agency you want to request records from, then grab a template below.
@@ -115,7 +115,7 @@ function highlightPlaceholders(text: string): string {
         aria-controls={`foia-panel-${i}`}
         aria-selected={i === 0 ? 'true' : 'false'}
         tabindex={i === 0 ? 0 : -1}
-        class="rail-tab px-6 py-4 text-sm font-medium leading-[1.35]"
+        class="rail-tab px-6 py-4 text-sm font-medium leading-toolkit-rail"
       >
         {tmpl.title}
       </button>
@@ -133,17 +133,17 @@ function highlightPlaceholders(text: string): string {
         hidden={i !== 0}
       >
         <h3 class="text-base-content font-bold text-lg mb-3">{tmpl.title}</h3>
-        <p class="text-fg-muted text-sm leading-[1.6] mb-4">{tmpl.description}</p>
+        <p class="text-fg-muted text-sm leading-toolkit-small mb-4">{tmpl.description}</p>
 
         <!-- Why this matters (inline, no accordion) -->
-        <div class="rounded-[var(--radius-field)] border border-white/9 bg-white/3 p-3 mb-6">
+        <div class="rounded-(--radius-field) border border-white/9 bg-white/3 p-3 mb-6">
           <p class="font-semibold text-sm text-fg-muted mb-1">Why this matters</p>
-          <p class="text-fg-muted text-sm leading-[1.6]">{tmpl.why}</p>
+          <p class="text-fg-muted text-sm leading-toolkit-small">{tmpl.why}</p>
         </div>
 
         <!-- Template text (flat, no nested box) -->
         <div
-          class="template-text text-sm text-fg-soft leading-[1.7] whitespace-pre-wrap mb-6 border-t border-hairline pt-6"
+          class="template-text text-sm text-fg-soft leading-body whitespace-pre-wrap mb-6 border-t border-hairline pt-6"
           set:html={highlightPlaceholders(tmpl.template)}
         />
 
@@ -175,7 +175,7 @@ function highlightPlaceholders(text: string): string {
 <!-- Filing instructions -->
 <div class="border-t border-hairline pt-10">
   <h2 class="text-base-content font-bold text-lg mb-4">How to File Your Request</h2>
-  <ol class="text-fg-soft text-base leading-[1.8] list-decimal list-inside space-y-2">
+  <ol class="text-fg-soft text-base leading-toolkit-steps list-decimal list-inside space-y-2">
     <li>
       <strong class="text-white">Find the records custodian.</strong> Search your agency's
       website for "FOIA" or "public records" to find the designated contact.

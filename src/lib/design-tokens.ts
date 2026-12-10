@@ -1,10 +1,11 @@
 /**
  * Design-token values for contexts that cannot read CSS custom properties:
  * MapLibre paint expressions, the Satori OG-image renderer, sharp, and
- * <canvas> drawing. Keys are the CSS variable names minus `--color-`; every
- * value MUST equal the declaration in src/styles/global.css (the daisyUI
- * `deflock` theme or the @theme static block). design-tokens.test.ts parses
- * global.css and fails on any drift, so change a value there first, then here.
+ * <canvas> drawing. Every value MUST equal its declaration in
+ * src/styles/theme.css; design-tokens.test.ts parses theme.css and fails on
+ * any drift. Retheme by editing theme.css, then mirror the change here.
+ *
+ * COLOR: keys are the CSS variable names minus `--color-`.
  */
 export const COLOR = {
   'base-100': '#171717',
@@ -23,6 +24,48 @@ export const COLOR = {
   'map-label-halo': '#450a0a',
   white: '#ffffff',
 } as const;
+
+/**
+ * Non-colour values (font stacks, sizes, map paint widths/opacities…), keyed
+ * by the full CSS custom-property name in theme.css. Numbers are unitless.
+ */
+export const VALUE = {
+  // MapLibre: camera layer (cameras.ts)
+  '--map-camera-dot-radius-min': 2,
+  '--map-camera-dot-radius-mid': 4,
+  '--map-camera-dot-radius-max': 6,
+  '--map-camera-stroke-width': 1,
+  // MapLibre: events layers (layers/events.ts)
+  '--font-map-label': 'Noto Sans Regular',
+  '--map-label-halo-width': 1.4,
+  '--map-county-fill-opacity': 0.55,
+  '--map-county-line-width': 1,
+  '--map-county-line-opacity': 0.6,
+  '--map-county-selected-width-min': 2,
+  '--map-county-selected-width-max': 3,
+  '--map-county-selected-opacity': 0.9,
+  '--map-county-count-size': 13,
+  '--map-city-dot-radius-min': 7,
+  '--map-city-dot-radius-max': 13,
+  '--map-city-dot-stroke-width': 2,
+  '--map-city-dot-opacity': 0.95,
+  '--map-city-dot-stroke-opacity': 0.9,
+  '--map-city-label-size': 12,
+  // Satori OG card (og-image.ts)
+  '--font-og': 'Inter',
+  '--font-weight-bold': 700,
+  '--og-logo-size': 22,
+  '--og-logo-tracking': '0.12em',
+  '--og-title-size': 64,
+  '--og-title-size-long': 48,
+  '--og-title-leading': 1.2,
+  '--og-brand-size': 24,
+} as const satisfies Record<string, string | number>;
+
+/** Read a VALUE as a number (for MapLibre/Satori numeric props). */
+export function num(name: keyof typeof VALUE): number {
+  return parseFloat(String(VALUE[name]));
+}
 
 export type ColorToken = keyof typeof COLOR;
 

@@ -19,7 +19,7 @@ function highlightPlaceholders(text: string): string {
   <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-4">
     Speak at a Council Meeting
   </h2>
-  <p class="text-fg-soft text-base leading-[1.7] mb-6">
+  <p class="text-fg-soft text-base leading-body mb-6">
     {speakingData.intro}
   </p>
 
@@ -31,8 +31,8 @@ function highlightPlaceholders(text: string): string {
   <!-- Numbered tips -->
   <div class="space-y-4">
     {speakingData.tips.map((tip, i) => (
-      <div class="flex items-start gap-4 text-fg-muted text-base leading-[1.7]">
-        <span class="font-['Instrument_Sans_Variable',sans-serif] tabular-nums text-[11px] text-fg-muted tracking-wider mt-[3px] flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
+      <div class="flex items-start gap-4 text-fg-muted text-base leading-body">
+        <span class="font-body tabular-nums text-toolkit-step-num text-fg-muted tracking-wider mt-[3px] flex-shrink-0">{String(i + 1).padStart(2, '0')}</span>
         <span>{tip}</span>
       </div>
     ))}
@@ -61,11 +61,11 @@ function highlightPlaceholders(text: string): string {
           </span>
         </div>
         <div
-          class="text-fg-soft text-base leading-[1.7] space-y-3"
+          class="text-fg-soft text-base leading-body space-y-3"
           set:html={highlightPlaceholders(section.text)}
         />
         <!-- Ghost label -->
-        <span class="absolute bottom-3 right-5 font-bold text-white/2.5 text-[2.5rem] leading-none pointer-events-none select-none" aria-hidden="true">
+        <span class="absolute bottom-3 right-5 font-bold text-white/2.5 text-toolkit-ghost-num leading-none pointer-events-none select-none" aria-hidden="true">
           {String(i + 1).padStart(2, '0')}
         </span>
       </div>
@@ -93,7 +93,7 @@ function highlightPlaceholders(text: string): string {
           aria-controls={`rebuttal-panel-${i}`}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}
-          class="rail-tab px-6 py-4 text-sm font-medium leading-[1.35]"
+          class="rail-tab px-6 py-4 text-sm font-medium leading-toolkit-rail"
         >
           &ldquo;{r.claim}&rdquo;
         </button>
@@ -111,7 +111,7 @@ function highlightPlaceholders(text: string): string {
           hidden={i !== 0}
         >
           <h3 class="text-base-content font-bold text-lg mb-4">&ldquo;{r.claim}&rdquo;</h3>
-          <p class="text-fg-muted text-base leading-[1.7]">{r.response}</p>
+          <p class="text-fg-muted text-base leading-body">{r.response}</p>
         </div>
       ))}
     </div>
@@ -121,7 +121,7 @@ function highlightPlaceholders(text: string): string {
 <!-- Leave-behind briefs -->
 <div class="border-t border-hairline pt-10">
   <h2 class="text-base-content font-bold text-lg mb-4">Leave one behind</h2>
-  <p class="text-fg-muted text-base leading-[1.7] mb-6">
+  <p class="text-fg-muted text-base leading-body mb-6">
     A one-page brief with the case, the Oconee model, and the sources. Print copies
     for each member and hand them to the clerk before you speak.
   </p>

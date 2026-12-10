@@ -147,7 +147,7 @@ export function renderResults(groups: RepGroup[], cameraCounts?: Record<string, 
       nameSpan.textContent = rep.name;
       if (rep.party) {
         const partySpan = document.createElement('span');
-        partySpan.className = 'text-xs font-normal ml-1.5 ' + (rep.party === 'R' ? 'text-red-400' : rep.party === 'D' ? 'text-blue-400' : 'text-fg-muted');
+        partySpan.className = 'text-xs font-normal ml-1.5 ' + (rep.party === 'R' ? 'text-party-republican' : rep.party === 'D' ? 'text-party-democrat' : 'text-fg-muted');
         partySpan.textContent = '(' + rep.party + ')';
         nameSpan.appendChild(partySpan);
       }

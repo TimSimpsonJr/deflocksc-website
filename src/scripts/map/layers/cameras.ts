@@ -8,7 +8,7 @@
 
 import maplibregl from 'maplibre-gl';
 import { escapeHtml } from '../../../lib/escape-html.js';
-import { COLOR, withAlpha } from '../../../lib/design-tokens.js';
+import { COLOR, VALUE, withAlpha } from '../../../lib/design-tokens.js';
 
 // --- Vendor image lookup ---
 
@@ -99,7 +99,7 @@ export function createConeImage(): { width: number; height: number; data: Uint8C
   ctx.fillStyle = COLOR['primary-bright'];
   ctx.fill();
   ctx.strokeStyle = COLOR['primary-deep'];
-  ctx.lineWidth = 1;
+  ctx.lineWidth = VALUE['--map-camera-stroke-width'];
   ctx.stroke();
 
   return {
@@ -194,8 +194,8 @@ export function addCameraLayers(map: maplibregl.Map, geojson: GeoJSON.FeatureCol
     source: 'cameras',
     paint: {
       'circle-color': COLOR['primary-bright'],
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4, 14, 6],
-      'circle-stroke-width': 1,
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, VALUE['--map-camera-dot-radius-min'], 10, VALUE['--map-camera-dot-radius-mid'], 14, VALUE['--map-camera-dot-radius-max']],
+      'circle-stroke-width': VALUE['--map-camera-stroke-width'],
       'circle-stroke-color': COLOR['primary-deep'],
     },
   });

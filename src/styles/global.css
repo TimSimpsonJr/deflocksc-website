@@ -30,123 +30,8 @@
   themes: false;
 }
 
-/* The brand theme. Maps daisyUI's semantic slots onto the DeflockSC palette
-   (#171717 base, #1a1a1a alt, #0d0d0d deep, #dc2626 red, #fbbf24 amber),
-   slightly-rounded corners (0.3rem fields / 0.45rem boxes, per the approved
-   UI-kit mockup), flat surfaces (no depth, no noise). Content colors
-   are chosen for AA contrast against their backgrounds. Marked default +
-   prefersdark so it applies at :root even without an attribute; Base.astro
-   also stamps data-theme="deflock" on <html> for explicitness. */
-@plugin "daisyui/theme" {
-  name: "deflock";
-  default: true;
-  prefersdark: true;
-  color-scheme: dark;
-
-  --color-base-100: #171717;
-  --color-base-200: #1a1a1a;
-  --color-base-300: #0d0d0d;
-  --color-base-content: #e8e8e8;
-
-  --color-primary: #dc2626;
-  --color-primary-content: #ffffff;
-  --color-secondary: #fbbf24;
-  --color-secondary-content: #171717;
-  --color-accent: #fbbf24;
-  --color-accent-content: #171717;
-
-  --color-neutral: #262626;
-  --color-neutral-content: #d4d4d4;
-
-  --color-info: #38bdf8;
-  --color-info-content: #0d0d0d;
-  --color-success: #16a34a;
-  --color-success-content: #0d0d0d;
-  --color-warning: #fbbf24;
-  --color-warning-content: #171717;
-  --color-error: #dc2626;
-  --color-error-content: #ffffff;
-
-  --radius-selector: 0.3rem;
-  --radius-field: 0.3rem;
-  --radius-box: 0.45rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
-
-/* ── Design tokens beyond daisyUI's semantic slots ──
-   The daisyUI `deflock` theme above is the semantic layer (base-100/200/300,
-   base-content, primary, accent, neutral, success, info…). Everything below is
-   what daisyUI has no slot for. `static` emits every variable on :root even
-   when no utility uses it, so component <style> blocks can rely on
-   var(--color-…) and src/lib/design-tokens.ts can mirror the values
-   (design-tokens.test.ts fails if the two drift). Each --color-X also gives the
-   bg-X / text-X / border-X utilities (with /NN alpha modifiers).
-   Names are by role, not hue; the redesign changes values here, not in
-   components. Alpha tints of a token are written at the use site as
-   `utility/NN` or color-mix(in srgb, var(--color-X) NN%, transparent). */
-@theme static {
-  /* Brand ramps: states and on-dark variants of daisy primary / accent / success */
-  --color-primary-hover: #b91c1c;    /* filled red button :hover */
-  --color-primary-deep: #991b1b;     /* camera-dot stroke */
-  --color-primary-darkest: #7f1d1d;  /* lowest step of the event-cluster ramp */
-  --color-primary-bright: #ef4444;   /* red glyphs/text on dark, camera dots */
-  --color-primary-light: #f87171;    /* error/required text, hero stat, link hover */
-  --color-primary-pale: #fca5a5;     /* error-banner text */
-  --color-primary-paler: #fecaca;    /* error-banner link hover */
-  --color-accent-hover: #fcd34d;     /* amber link :hover */
-  --color-success-bright: #4ade80;   /* green text on dark */
-  --color-council: #60a5fa;          /* council-meeting event type */
-
-  /* Surfaces, darkest → lightest (base-300 #0d0d0d, base-100 #171717,
-     base-200 #1a1a1a and neutral #262626 are daisy slots) */
-  --color-surface-inset: #111111;    /* page bands sunk below base-100 */
-  --color-surface-sunken: #141414;   /* card/panel wells */
-  --color-surface-hover: #1e1e1e;    /* card :hover fill */
-  --color-surface-tint: #201414;     /* red-tinted gradient start (carousel fallback card) */
-  --color-line: #404040;             /* opaque borders, scrollbar thumb, disabled glyphs */
-  --color-map-cluster-empty: #3f3f46; /* event-map county with zero events */
-  --color-map-label-halo: #450a0a;   /* halo behind white map cluster counts */
-
-  /* Text, lightest → darkest (white and base-content #e8e8e8 are slots) */
-  --color-fg-soft: #d4d4d4;
-  --color-fg-count-active: #c9c9c9;  /* selected events-tab count */
-  --color-fg-map-label: #c0c0c0;     /* map overlay label */
-  --color-fg-body: #b0b0b0;          /* long-form body (prose, bill modal) */
-  --color-fg-muted: #a3a3a3;
-  --color-fg-caption: #9a9a9a;       /* map caption */
-  --color-fg-lede: #909090;          /* hero lede */
-  --color-fg-dim: #8a8a8a;
-  --color-fg-quiet: #868686;         /* blog TOC links, prose quotes */
-  --color-fg-subtle: #737373;
-  --color-fg-faint-strong: #6b6b6b;  /* event popup meta */
-  --color-fg-faint: #525252;
-
-  /* Hairlines: white at low alpha over the dark surfaces */
-  --color-hairline: rgb(255 255 255 / 0.07);
-  --color-hairline-strong: rgb(255 255 255 / 0.1);
-
-  /* Light print sheet (council leave-behind @media print) */
-  --color-print-ink: #1b1b1e;
-  --color-print-muted: #4f4f57;
-  --color-print-dim: #64646c;
-  --color-print-accent: #b45309;
-  --color-print-panel: #fafafa;
-  --color-print-line: rgb(0 0 0 / 0.11);
-  --color-print-line-strong: rgb(0 0 0 / 0.16);
-
-  /* Elevation (MapLibre chrome) */
-  --shadow-map-control: 0 4px 12px rgb(0 0 0 / 0.3);
-  --shadow-map-popup: 0 8px 24px rgb(0 0 0 / 0.4);
-
-  /* Letter-spacing beyond Tailwind's scale (tracking-wider 0.05em and
-     tracking-widest 0.1em are Tailwind defaults and already used) */
-  --tracking-heading: -0.02em;       /* display/heading tightening */
-  --tracking-caps: 0.08em;           /* small uppercase labels */
-}
+/* All design tokens (daisyUI `deflock` theme + Tailwind @theme) live in theme.css. */
+@import "./theme.css";
 
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -158,8 +43,8 @@
 /* Placed in @layer base so component/utility classes can override */
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
   }
 
   :focus:not(:focus-visible) {
@@ -169,40 +54,40 @@
 
 /* Label idiom — Instrument Sans, uppercase + letter-spacing */
 .label-mono {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--tracking-label);
 }
 .label-mono-tight {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--tracking-label-tight);
 }
 .label-mono-compact {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-caps);
 }
 .label-mono-nav {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tracking-label-nav);
 }
 
 .label-mono-heading {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label-heading);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--tracking-label);
   color: var(--color-fg-soft);
 }
 
@@ -212,10 +97,10 @@
    and popup skin instead of MapLibre's unstyled defaults. */
 .map-dark .maplibregl-ctrl-group {
   background: color-mix(in srgb, var(--color-neutral) 85%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid color-mix(in srgb, var(--color-line) 60%, transparent);
-  border-radius: 0.5rem;
+  backdrop-filter: blur(var(--blur-map-control));
+  -webkit-backdrop-filter: blur(var(--blur-map-control));
+  border: var(--border-width) solid color-mix(in srgb, var(--color-line) 60%, transparent);
+  border-radius: var(--radius-map-control);
   box-shadow: var(--shadow-map-control);
 }
 
@@ -225,15 +110,15 @@
 }
 
 .map-dark .maplibregl-ctrl-group button + button {
-  border-top: 1px solid var(--color-line);
+  border-top: var(--border-width) solid var(--color-line);
 }
 
 .map-dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-  filter: invert(1) brightness(0.7);
+  filter: var(--filter-map-icon);
 }
 
 .map-dark .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
-  filter: invert(1) brightness(0.9);
+  filter: var(--filter-map-icon-hover);
 }
 
 .map-dark .maplibregl-ctrl-group button:hover {
@@ -242,12 +127,12 @@
 
 .map-dark .maplibregl-popup-content {
   background: var(--color-neutral);
-  border: 1px solid var(--color-line);
-  border-radius: 0.75rem;
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-map-popup);
   padding: 0;
   box-shadow: var(--shadow-map-popup);
   overflow: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-popup);
 }
 
 .map-dark .maplibregl-popup-tip {
@@ -256,7 +141,7 @@
 
 .map-dark .maplibregl-popup-close-button {
   color: var(--color-fg-subtle);
-  font-size: 18px;
+  font-size: var(--text-map-popup-close);
   padding: 4px 8px;
   right: 2px;
   top: 2px;
@@ -292,10 +177,10 @@
   left: 0;
   right: 0;
   padding: 4px 8px;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-popup-scrim);
   color: var(--color-fg-soft);
-  font-size: 11px;
-  font-weight: 500;
+  font-size: var(--text-popup-label);
+  font-weight: var(--font-weight-medium);
   text-align: center;
 }
 
@@ -308,8 +193,8 @@
 
 .camera-popup-img-empty span {
   color: var(--color-fg-faint);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: var(--text-popup-empty);
+  font-weight: var(--font-weight-medium);
   text-transform: uppercase;
   letter-spacing: var(--tracking-wider);
 }
@@ -317,39 +202,39 @@
 .camera-popup-mfr {
   padding: 12px 14px 0;
   color: var(--color-fg-muted);
-  font-size: 13px;
-  line-height: 1.4;
+  font-size: var(--text-popup-body);
+  line-height: var(--leading-popup-body);
 }
 
 .camera-popup-mfr strong {
   color: var(--color-white);
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--text-popup-title);
+  font-weight: var(--font-weight-bold);
 }
 
 .camera-popup-op {
   padding: 6px 14px 0;
   color: var(--color-fg-subtle);
-  font-size: 12px;
+  font-size: var(--text-popup-meta);
 }
 
 .camera-popup-dir {
   padding: 6px 14px 0;
   color: var(--color-fg-subtle);
-  font-size: 12px;
+  font-size: var(--text-popup-meta);
 }
 
 .camera-popup-link {
   display: block;
   padding: 10px 14px;
   margin-top: 10px;
-  border-top: 1px solid var(--color-line);
+  border-top: var(--border-width) solid var(--color-line);
   color: var(--color-primary-bright);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--text-popup-meta);
+  font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-wider);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--duration-base) var(--ease-standard);
 }
 
 .camera-popup-link:hover {
@@ -385,19 +270,19 @@
   text-align: left;
   background: transparent;
   border: 0;
-  border-left: 2px solid transparent;
+  border-left: var(--border-width-thick) solid transparent;
   color: var(--color-fg-muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
 }
-.rail-tab + .rail-tab { border-top: 1px solid rgba(255, 255, 255, 0.04); }
-.rail-tab:hover { background: rgba(255, 255, 255, 0.04); color: var(--color-base-content); }
+.rail-tab + .rail-tab { border-top: var(--border-width) solid var(--color-rail-divider); }
+.rail-tab:hover { background: var(--color-rail-hover); color: var(--color-base-content); }
 .rail-tab[aria-selected="true"] {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--color-rail-active);
   color: var(--color-base-content);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
-.rail-tab:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.rail-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
 
 /* Filter chips: daisy radio-as-btn groups (blog tags, FOIA agency types).
    All chips stay visible; :checked is the semantic active state and paints
@@ -435,8 +320,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .has-js [data-reveal] {
     opacity: 0;
-    transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: opacity var(--duration-reveal) var(--ease-reveal),
+                transform var(--duration-reveal) var(--ease-reveal);
   }
   .has-js [data-reveal="up"]    { transform: translateY(24px); }
   .has-js [data-reveal="down"]  { transform: translateY(-24px); }
@@ -449,10 +334,10 @@
   }
 
   /* Stagger delay tiers */
-  [data-reveal-delay="1"] { transition-delay: 80ms; }
-  [data-reveal-delay="2"] { transition-delay: 160ms; }
-  [data-reveal-delay="3"] { transition-delay: 240ms; }
-  [data-reveal-delay="4"] { transition-delay: 320ms; }
+  [data-reveal-delay="1"] { transition-delay: var(--reveal-stagger); }
+  [data-reveal-delay="2"] { transition-delay: calc(var(--reveal-stagger) * 2); }
+  [data-reveal-delay="3"] { transition-delay: calc(var(--reveal-stagger) * 3); }
+  [data-reveal-delay="4"] { transition-delay: calc(var(--reveal-stagger) * 4); }
 }
 
 /* ── Events submit form: enhanced pickers ──
@@ -474,11 +359,11 @@
 .autocomplete__input {
   background-color: var(--color-base-100);
   color: var(--color-base-content);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  border: var(--border-width) solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   border-radius: var(--radius-field);
   padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-form-input);
   -webkit-appearance: none;
   appearance: none;
 }
@@ -487,8 +372,8 @@
 }
 .autocomplete__input--focused,
 .autocomplete__input:focus {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
   border-color: var(--color-fg-soft);
   box-shadow: none;
 }
@@ -497,14 +382,14 @@
 }
 .autocomplete__menu {
   background-color: var(--color-base-200);
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
+  border: var(--border-width) solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   border-top: 0;
   color: var(--color-base-content);
 }
 .autocomplete__option {
   color: var(--color-base-content);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.875rem;
+  border-bottom: var(--border-width) solid var(--color-form-option-divider);
+  font-size: var(--text-sm);
 }
 /* The base stylesheet zebra-stripes odd rows to near-white (#f3f2f1), which is
    unreadable under the dark skin (#e8e8e8 text ≈ 1.08:1). Flatten odd rows to
@@ -534,7 +419,7 @@
   padding-right: 2rem;
 }
 #city-field .autocomplete__dropdown-arrow-down {
-  z-index: 1;
+  z-index: var(--z-raised);
   fill: var(--color-fg-muted);
   color: var(--color-fg-muted);
   pointer-events: none;
@@ -549,12 +434,12 @@
   --color-accent: var(--color-primary);
   --color-text-on-accent: var(--color-white);
   color: var(--color-base-content);
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 0.875rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
 }
 .deflock-calendar::part(heading) {
   color: var(--color-base-content);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 .deflock-calendar::part(button) {
   color: var(--color-base-content);
@@ -565,7 +450,7 @@
 }
 calendar-month.deflock-month::part(heading) {
   color: var(--color-base-content);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   padding-bottom: 0.5rem;
 }
 calendar-month.deflock-month::part(button) {
@@ -576,8 +461,8 @@ calendar-month.deflock-month::part(button):hover {
   background-color: var(--color-neutral);
 }
 calendar-month.deflock-month::part(today) {
-  outline: 1px solid color-mix(in srgb, var(--color-secondary) 50%, transparent);
-  outline-offset: -1px;
+  outline: var(--border-width) solid color-mix(in srgb, var(--color-secondary) 50%, transparent);
+  outline-offset: calc(var(--border-width) * -1);
 }
 calendar-month.deflock-month::part(outside) {
   color: var(--color-fg-faint);

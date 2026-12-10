@@ -1,9 +1,9 @@
 ---
 ---
 
-<nav aria-label="Main navigation" class="fixed top-0 left-0 right-0 z-50 border-b border-transparent transition-[background-color,border-color] duration-500">
+<nav aria-label="Main navigation" class="fixed top-0 left-0 right-0 z-(--z-nav) border-b border-transparent transition-[background-color,border-color] duration-(--duration-slow)">
   <div class="navbar h-16 min-h-0 py-0 px-6 md:px-12 justify-between">
-    <a href="/" class="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-[0.12em]">
+    <a href="/" class="flex items-center gap-2 text-white font-bold text-sm uppercase tracking-label-nav">
       <span class="status-dot w-[6px] h-[6px] rounded-full bg-primary flex-shrink-0" aria-hidden="true"></span>
       DEFLOCK<span class="text-primary">/</span>SC
     </a>
@@ -13,16 +13,16 @@
       <div class="hidden md:inline-flex md:items-center relative" id="toolkit-dropdown">
         <a href="/toolkit" class="text-fg-muted hover:text-white font-bold text-xs uppercase tracking-widest transition-colors inline-flex items-center gap-1">
           Toolkit
-          <svg class="w-3 h-3 toolkit-chevron transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="w-3 h-3 toolkit-chevron transition-transform duration-(--duration-base)" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
           </svg>
         </a>
-        <div class="toolkit-menu absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible transition-[opacity,visibility] duration-200">
+        <div class="toolkit-menu absolute top-full left-1/2 -translate-x-1/2 pt-3 opacity-0 invisible transition-[opacity,visibility] duration-(--duration-base)">
           <ul class="menu menu-sm bg-base-200 border border-hairline rounded-field min-w-[180px] p-1">
-            <li><a href="/toolkit/foia" class="text-fg-muted hover:text-white font-bold text-[11px] uppercase tracking-widest">FOIA Templates</a></li>
-            <li><a href="/toolkit/speaking" class="text-fg-muted hover:text-white font-bold text-[11px] uppercase tracking-widest">Speaking Guide</a></li>
-            <li><a href="/toolkit/outreach" class="text-fg-muted hover:text-white font-bold text-[11px] uppercase tracking-widest">Outreach Kit</a></li>
-            <li><a href="/toolkit/legal" class="text-fg-muted hover:text-white font-bold text-[11px] uppercase tracking-widest">Legal Primer</a></li>
+            <li><a href="/toolkit/foia" class="text-fg-muted hover:text-white font-bold text-nav-menu uppercase tracking-widest">FOIA Templates</a></li>
+            <li><a href="/toolkit/speaking" class="text-fg-muted hover:text-white font-bold text-nav-menu uppercase tracking-widest">Speaking Guide</a></li>
+            <li><a href="/toolkit/outreach" class="text-fg-muted hover:text-white font-bold text-nav-menu uppercase tracking-widest">Outreach Kit</a></li>
+            <li><a href="/toolkit/legal" class="text-fg-muted hover:text-white font-bold text-nav-menu uppercase tracking-widest">Legal Primer</a></li>
           </ul>
         </div>
       </div>
@@ -127,21 +127,21 @@
 
 <style>
   .status-dot {
-    box-shadow: 0 0 5px var(--color-primary);
-    animation: nav-blink 2.5s ease-in-out infinite;
+    box-shadow: var(--shadow-nav-dot);
+    animation: nav-blink var(--duration-nav-blink) var(--ease-blink) infinite;
   }
   @keyframes nav-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
+    50% { opacity: var(--opacity-nav-blink-dim); }
   }
   nav::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 50%, transparent);
+    background: var(--gradient-nav-sheen);
     pointer-events: none;
     opacity: 0;
-    transition: opacity 500ms;
+    transition: opacity var(--duration-slow);
   }
   nav.nav-solid::after {
     opacity: 1;

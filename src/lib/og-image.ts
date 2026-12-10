@@ -2,7 +2,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { COLOR } from "./design-tokens.js";
+import { COLOR, VALUE } from "./design-tokens.js";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
@@ -12,7 +12,7 @@ const INTER_BOLD = await readFile(
 );
 
 const FONTS = [
-  { name: "Inter", data: INTER_BOLD, weight: 700 as const, style: "normal" as const },
+  { name: VALUE["--font-og"], data: INTER_BOLD, weight: 700 as const, style: "normal" as const },
 ];
 
 /** Render the DEFLOCK/SC logo overlay as a transparent PNG via Satori. */
@@ -57,11 +57,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "DEFLOCK",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
                       color: COLOR.white,
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -71,11 +71,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "/",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
                       color: COLOR.primary,
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -85,11 +85,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "SC",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
                       color: COLOR.white,
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -139,7 +139,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
           justifyContent: "flex-end",
           padding: "60px",
           backgroundColor: COLOR["surface-inset"],
-          fontFamily: "Inter",
+          fontFamily: VALUE["--font-og"],
         },
         children: [
           {
@@ -158,10 +158,10 @@ async function generateTextCard(title: string): Promise<Buffer> {
             props: {
               children: title,
               style: {
-                fontSize: title.length > 60 ? 48 : 64,
-                fontWeight: 700,
+                fontSize: title.length > 60 ? VALUE["--og-title-size-long"] : VALUE["--og-title-size"],
+                fontWeight: VALUE["--font-weight-bold"],
                 color: COLOR.white,
-                lineHeight: 1.2,
+                lineHeight: VALUE["--og-title-leading"],
                 marginBottom: "24px",
               },
             },
@@ -171,9 +171,9 @@ async function generateTextCard(title: string): Promise<Buffer> {
             props: {
               children: "DeflockSC",
               style: {
-                fontSize: 24,
+                fontSize: VALUE["--og-brand-size"],
                 color: COLOR["fg-subtle"],
-                fontWeight: 700,
+                fontWeight: VALUE["--font-weight-bold"],
               },
             },
           },
