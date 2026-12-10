@@ -233,12 +233,13 @@
   :global(.events-popup-event:hover) { background: var(--color-map-popup-row-hover); }
   :global(.events-popup-event:focus-visible) { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
   /* Raised above `.events-popup span` (0,1,1): that broad rule paints every span
-     #a3a3a3, which on specificity would otherwise beat a bare
+     fg-muted, which on specificity would otherwise beat a bare
      `.events-popup-event-date` (0,1,0) and grey out the red date and the light
      title. Prefixing with `.events-popup` (0,2,0) restores the intended colours;
-     the title inherits the button's #e8e8e8. The date red is the lighter #f87171
-     (the form-error red, ~5.4:1 on the #262626 popup) rather than #dc2626, which
-     at 10px only reached ~3:1 — under AA for this informational text. */
+     the title inherits the button's base-content. The date red is the lighter
+     primary-light (the form-error red; primary-light on neutral must stay AA,
+     contrast.test.ts) rather than primary, which at 10px only reached ~3:1 —
+     under AA for this informational text. */
   :global(.events-popup .events-popup-event-date) {
     font-family: var(--font-body);
     font-size: var(--text-events-micro);

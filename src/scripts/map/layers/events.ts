@@ -88,7 +88,7 @@ const EVENT_LAYER_IDS = [
 ];
 
 /**
- * The map frame's dark background (#0d0d0d, matching .events-map-frame). The
+ * The map frame's dark background (base-300, matching .events-map-frame). The
  * outside-SC mask is painted this colour so the masked area reads as the frame,
  * not as a second map.
  */

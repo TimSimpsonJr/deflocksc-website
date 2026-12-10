@@ -346,8 +346,7 @@
    enhanced on desktop with a Cally calendar. Both build DOM at runtime (Cally
    inside shadow roots), so the widget skins live here in global CSS rather than
    in the component's build-scoped <style>. Values mirror the daisyUI `deflock`
-   theme (base-100 #171717, base-content #e8e8e8, primary #dc2626) for AA
-   contrast. These rules are unlayered and follow the imported base stylesheet,
+   theme (base-100, base-content, primary) for AA contrast. These rules are unlayered and follow the imported base stylesheet,
    so they win over accessible-autocomplete's light defaults by source order. */
 
 /* City combobox (accessible-autocomplete, default `autocomplete__` namespace).
@@ -391,8 +390,8 @@
   border-bottom: var(--border-width) solid var(--color-form-option-divider);
   font-size: var(--text-sm);
 }
-/* The base stylesheet zebra-stripes odd rows to near-white (#f3f2f1), which is
-   unreadable under the dark skin (#e8e8e8 text ≈ 1.08:1). Flatten odd rows to
+/* The base stylesheet zebra-stripes odd rows to near-white, which is
+   unreadable under the dark skin (base-content text ≈ 1:1). Flatten odd rows to
    the menu fill so every row matches. Placed before the hover/focused rule so
    the red active state (equal specificity) still wins via source order. */
 .autocomplete__option--odd {
@@ -410,7 +409,7 @@
 }
 
 /* With showAllValues the widget renders a dropdown arrow; the base stylesheet
-   places it at z-index:-1, where the opaque #171717 input hides it. Lift it
+   places it at z-index:-1, where the opaque base-100 input hides it. Lift it
    above the input and pad the input so text never runs under it — the same
    treatment the reviewed events-page county combobox uses. Scoped to
    #city-field so the address typeahead in the same form (no dropdown arrow,

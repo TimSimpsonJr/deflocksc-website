@@ -28,13 +28,9 @@ const SRC = fileURLToPath(new URL('..', import.meta.url));
 const TOKEN_FILES = new Set(['styles/theme.css', 'lib/design-tokens.ts']);
 
 /** Genuine exceptions: file (relative to src/), a substring of the hit, and why. */
-const ALLOWLIST: { file: string; match: string; why: string }[] = [
-  {
-    file: 'layouts/Base.astro',
-    match: '#171717',
-    why: '<meta name="theme-color"> is read by the browser UI, not CSS, so it cannot take var(); mirrors --color-base-100',
-  },
-];
+// Empty: even <meta name="theme-color"> reads COLOR from design-tokens.ts.
+// Add an entry with a reason rather than widening the checks.
+const ALLOWLIST: { file: string; match: string; why: string }[] = [];
 
 // ── file walk ──
 function walk(dir: string, out: string[] = []): string[] {
@@ -177,10 +173,10 @@ describe('no hard-coded design values outside theme.css', () => {
 
 describe('guard self-check', () => {
   it('flags each category and passes tokenised code', () => {
-    const bad = `<div class="text-[13px] tracking-[0.16em] max-w-[900px] z-[60] [text-shadow:0_1px_2px_red]"></div>
+    const bad = `<meta name="theme-color" content="#171717" /><div class="text-[13px] tracking-[0.16em] max-w-[900px] z-[60] [text-shadow:0_1px_2px_red]"></div>
 <style>.a { color: #fff; font-size: 12px; transition: color 0.2s ease; border: 1px solid var(--x); z-index: 3; }</style>`;
     const hits = violations('x.astro', bad);
-    for (const s of ['text-[13px]', 'tracking-[0.16em]', 'max-w-[900px]', 'z-[60]', 'text-shadow', '#fff', 'font-size', 'transition', 'border', 'z-index']) {
+    for (const s of ['#171717', 'text-[13px]', 'tracking-[0.16em]', 'max-w-[900px]', 'z-[60]', 'text-shadow', '#fff', 'font-size', 'transition', 'border', 'z-index']) {
       expect(hits.join('\n')).toContain(s);
     }
     const good = `<div class="w-[5px] grid-cols-[280px_1fr] z-(--z-modal) text-fg-muted bg-primary/8 has-[:checked]:bg-base-200"></div>
