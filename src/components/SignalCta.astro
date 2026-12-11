@@ -51,49 +51,49 @@
   /* Band skeleton + shell (shared homepage rhythm, §1). */
   .hp-band {
     position: relative;
-    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    border-top: var(--border-width) solid var(--color-hairline-strong);
     padding-block: clamp(3rem, 7vw, 5.5rem);
   }
-  .hp-band.b2 { background: #1a1a1a; }
+  .hp-band.b2 { background: var(--color-base-200); }
   .hp-shell {
-    max-width: 1120px;
+    max-width: var(--container-page);
     margin: 0 auto;
     padding-inline: clamp(1rem, 4vw, 2.25rem);
   }
 
   .signal {
-    max-width: 640px;
+    max-width: var(--container-signal);
     margin: 0 auto;
     padding: clamp(1.8rem, 4vw, 2.8rem);
-    background: #171717;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 0.45rem;
+    background: var(--color-base-100);
+    border: var(--border-width) solid var(--color-hairline-strong);
+    border-radius: var(--radius-panel);
     text-align: center;
   }
   .signal-title {
     margin: 0 0 0.7rem;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    color: #e8e8e8;
+    font-size: var(--text-signal-title);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-section-title);
+    color: var(--color-base-content);
     text-wrap: balance;
   }
   .signal-lead {
     margin: 0 auto 1.6rem;
-    color: #a3a3a3;
-    max-width: 46ch;
-    line-height: 1.55;
+    color: var(--color-fg-muted);
+    max-width: var(--container-signal-lead);
+    line-height: var(--leading-signal-body);
   }
   .signal-safety {
     margin: 1.5rem 0 0;
     padding: 0.9rem 1rem;
-    background: #1a1a1a;
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-radius: 0.3rem;
+    background: var(--color-base-200);
+    border: var(--border-width) solid var(--color-hairline-strong);
+    border-radius: var(--radius-card);
     text-align: left;
-    font-size: 0.85rem;
-    line-height: 1.55;
-    color: #a3a3a3;
+    font-size: var(--text-signal-safety);
+    line-height: var(--leading-signal-body);
+    color: var(--color-fg-muted);
   }
-  .signal-safety .lead-in { color: #fbbf24; font-weight: 600; }
+  .signal-safety .lead-in { color: var(--color-accent); font-weight: var(--font-weight-semibold); }
 </style>

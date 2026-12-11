@@ -30,52 +30,8 @@
   themes: false;
 }
 
-/* The brand theme. Maps daisyUI's semantic slots onto the DeflockSC palette
-   (#171717 base, #1a1a1a alt, #0d0d0d deep, #dc2626 red, #fbbf24 amber),
-   slightly-rounded corners (0.3rem fields / 0.45rem boxes, per the approved
-   UI-kit mockup), flat surfaces (no depth, no noise). Content colors
-   are chosen for AA contrast against their backgrounds. Marked default +
-   prefersdark so it applies at :root even without an attribute; Base.astro
-   also stamps data-theme="deflock" on <html> for explicitness. */
-@plugin "daisyui/theme" {
-  name: "deflock";
-  default: true;
-  prefersdark: true;
-  color-scheme: dark;
-
-  --color-base-100: #171717;
-  --color-base-200: #1a1a1a;
-  --color-base-300: #0d0d0d;
-  --color-base-content: #e8e8e8;
-
-  --color-primary: #dc2626;
-  --color-primary-content: #ffffff;
-  --color-secondary: #fbbf24;
-  --color-secondary-content: #171717;
-  --color-accent: #fbbf24;
-  --color-accent-content: #171717;
-
-  --color-neutral: #262626;
-  --color-neutral-content: #d4d4d4;
-
-  --color-info: #38bdf8;
-  --color-info-content: #0d0d0d;
-  --color-success: #16a34a;
-  --color-success-content: #0d0d0d;
-  --color-warning: #fbbf24;
-  --color-warning-content: #171717;
-  --color-error: #dc2626;
-  --color-error-content: #ffffff;
-
-  --radius-selector: 0.3rem;
-  --radius-field: 0.3rem;
-  --radius-box: 0.45rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-}
+/* All design tokens (daisyUI `deflock` theme + Tailwind @theme) live in theme.css. */
+@import "./theme.css";
 
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -87,8 +43,8 @@
 /* Placed in @layer base so component/utility classes can override */
 @layer base {
   :focus-visible {
-    outline: 2px solid #dc2626;
-    outline-offset: 2px;
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
   }
 
   :focus:not(:focus-visible) {
@@ -98,41 +54,41 @@
 
 /* Label idiom — Instrument Sans, uppercase + letter-spacing */
 .label-mono {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--tracking-label);
 }
 .label-mono-tight {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.13em;
+  letter-spacing: var(--tracking-label-tight);
 }
 .label-mono-compact {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--tracking-caps);
 }
 .label-mono-nav {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--tracking-label-nav);
 }
 
 .label-mono-heading {
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-size: var(--text-label-heading);
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: #d4d4d4;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-fg-soft);
 }
 
 /* ── MapLibre dark chrome ──
@@ -140,12 +96,12 @@
    scoped to one component) so a second map container gets the same controls
    and popup skin instead of MapLibre's unstyled defaults. */
 .map-dark .maplibregl-ctrl-group {
-  background: rgba(38, 38, 38, 0.85);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(64, 64, 64, 0.6);
-  border-radius: 0.5rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  background: color-mix(in srgb, var(--color-neutral) 85%, transparent);
+  backdrop-filter: blur(var(--blur-map-control));
+  -webkit-backdrop-filter: blur(var(--blur-map-control));
+  border: var(--border-width) solid color-mix(in srgb, var(--color-line) 60%, transparent);
+  border-radius: var(--radius-map-control);
+  box-shadow: var(--shadow-map-control);
 }
 
 .map-dark .maplibregl-ctrl-group button {
@@ -154,45 +110,45 @@
 }
 
 .map-dark .maplibregl-ctrl-group button + button {
-  border-top: 1px solid #404040;
+  border-top: var(--border-width) solid var(--color-line);
 }
 
 .map-dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-  filter: invert(1) brightness(0.7);
+  filter: var(--filter-map-icon);
 }
 
 .map-dark .maplibregl-ctrl-group button:hover .maplibregl-ctrl-icon {
-  filter: invert(1) brightness(0.9);
+  filter: var(--filter-map-icon-hover);
 }
 
 .map-dark .maplibregl-ctrl-group button:hover {
-  background: rgba(64, 64, 64, 0.5);
+  background: color-mix(in srgb, var(--color-line) 50%, transparent);
 }
 
 .map-dark .maplibregl-popup-content {
-  background: #262626;
-  border: 1px solid #404040;
-  border-radius: 0.75rem;
+  background: var(--color-neutral);
+  border: var(--border-width) solid var(--color-line);
+  border-radius: var(--radius-map-popup);
   padding: 0;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-map-popup);
   overflow: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-popup);
 }
 
 .map-dark .maplibregl-popup-tip {
-  border-top-color: #262626;
+  border-top-color: var(--color-neutral);
 }
 
 .map-dark .maplibregl-popup-close-button {
-  color: #737373;
-  font-size: 18px;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-map-popup-close);
   padding: 4px 8px;
   right: 2px;
   top: 2px;
 }
 
 .map-dark .maplibregl-popup-close-button:hover {
-  color: #d4d4d4;
+  color: var(--color-fg-soft);
   background: transparent;
 }
 
@@ -203,7 +159,7 @@
 
 .camera-popup-img {
   position: relative;
-  background: #171717;
+  background: var(--color-base-100);
   height: 120px;
   overflow: hidden;
 }
@@ -221,10 +177,10 @@
   left: 0;
   right: 0;
   padding: 4px 8px;
-  background: rgba(0, 0, 0, 0.6);
-  color: #d4d4d4;
-  font-size: 11px;
-  font-weight: 500;
+  background: var(--color-popup-scrim);
+  color: var(--color-fg-soft);
+  font-size: var(--text-popup-label);
+  font-weight: var(--font-weight-medium);
   text-align: center;
 }
 
@@ -236,58 +192,58 @@
 }
 
 .camera-popup-img-empty span {
-  color: #525252;
-  font-size: 13px;
-  font-weight: 500;
+  color: var(--color-fg-faint);
+  font-size: var(--text-popup-empty);
+  font-weight: var(--font-weight-medium);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--tracking-wider);
 }
 
 .camera-popup-mfr {
   padding: 12px 14px 0;
-  color: #a3a3a3;
-  font-size: 13px;
-  line-height: 1.4;
+  color: var(--color-fg-muted);
+  font-size: var(--text-popup-body);
+  line-height: var(--leading-popup-body);
 }
 
 .camera-popup-mfr strong {
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
+  color: var(--color-white);
+  font-size: var(--text-popup-title);
+  font-weight: var(--font-weight-bold);
 }
 
 .camera-popup-op {
   padding: 6px 14px 0;
-  color: #737373;
-  font-size: 12px;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-popup-meta);
 }
 
 .camera-popup-dir {
   padding: 6px 14px 0;
-  color: #737373;
-  font-size: 12px;
+  color: var(--color-fg-subtle);
+  font-size: var(--text-popup-meta);
 }
 
 .camera-popup-link {
   display: block;
   padding: 10px 14px;
   margin-top: 10px;
-  border-top: 1px solid #404040;
-  color: #ef4444;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  border-top: var(--border-width) solid var(--color-line);
+  color: var(--color-primary-bright);
+  font-size: var(--text-popup-meta);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wider);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color var(--duration-base) var(--ease-standard);
 }
 
 .camera-popup-link:hover {
-  color: #f87171;
+  color: var(--color-primary-light);
 }
 
 /* Dark scrollbars — matches site background */
 * {
-  scrollbar-color: #404040 transparent;
+  scrollbar-color: var(--color-line) transparent;
   scrollbar-width: thin;
 }
 
@@ -314,27 +270,27 @@
   text-align: left;
   background: transparent;
   border: 0;
-  border-left: 2px solid transparent;
-  color: #a3a3a3;
+  border-left: var(--border-width-thick) solid transparent;
+  color: var(--color-fg-muted);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  transition: background var(--duration-fast), color var(--duration-fast), border-color var(--duration-fast);
 }
-.rail-tab + .rail-tab { border-top: 1px solid rgba(255, 255, 255, 0.04); }
-.rail-tab:hover { background: rgba(255, 255, 255, 0.04); color: #e8e8e8; }
+.rail-tab + .rail-tab { border-top: var(--border-width) solid var(--color-rail-divider); }
+.rail-tab:hover { background: var(--color-rail-hover); color: var(--color-base-content); }
 .rail-tab[aria-selected="true"] {
-  background: rgba(255, 255, 255, 0.06);
-  color: #e8e8e8;
-  font-weight: 600;
+  background: var(--color-rail-active);
+  color: var(--color-base-content);
+  font-weight: var(--font-weight-semibold);
 }
-.rail-tab:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+.rail-tab:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color-alt); outline-offset: var(--focus-ring-offset-inset); }
 
 /* Filter chips: daisy radio-as-btn groups (blog tags, FOIA agency types).
    All chips stay visible; :checked is the semantic active state and paints
    the mockup's primary fill. */
 .filter-chip:checked {
-  background: #dc2626;
-  border-color: #dc2626;
-  color: #ffffff;
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-white);
 }
 
 /* daisyUI breadcrumbs, deflock skin: the approved mockup separates crumbs
@@ -350,7 +306,7 @@
   width: auto;
   height: auto;
   opacity: 1;
-  color: #525252;
+  color: var(--color-fg-faint);
   background: none;
 }
 
@@ -364,8 +320,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .has-js [data-reveal] {
     opacity: 0;
-    transition: opacity 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-                transform 0.65s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition: opacity var(--duration-reveal) var(--ease-reveal),
+                transform var(--duration-reveal) var(--ease-reveal);
   }
   .has-js [data-reveal="up"]    { transform: translateY(24px); }
   .has-js [data-reveal="down"]  { transform: translateY(-24px); }
@@ -378,10 +334,10 @@
   }
 
   /* Stagger delay tiers */
-  [data-reveal-delay="1"] { transition-delay: 80ms; }
-  [data-reveal-delay="2"] { transition-delay: 160ms; }
-  [data-reveal-delay="3"] { transition-delay: 240ms; }
-  [data-reveal-delay="4"] { transition-delay: 320ms; }
+  [data-reveal-delay="1"] { transition-delay: var(--reveal-stagger); }
+  [data-reveal-delay="2"] { transition-delay: calc(var(--reveal-stagger) * 2); }
+  [data-reveal-delay="3"] { transition-delay: calc(var(--reveal-stagger) * 3); }
+  [data-reveal-delay="4"] { transition-delay: calc(var(--reveal-stagger) * 4); }
 }
 
 /* ── Events submit form: enhanced pickers ──
@@ -390,8 +346,7 @@
    enhanced on desktop with a Cally calendar. Both build DOM at runtime (Cally
    inside shadow roots), so the widget skins live here in global CSS rather than
    in the component's build-scoped <style>. Values mirror the daisyUI `deflock`
-   theme (base-100 #171717, base-content #e8e8e8, primary #dc2626) for AA
-   contrast. These rules are unlayered and follow the imported base stylesheet,
+   theme (base-100, base-content, primary) for AA contrast. These rules are unlayered and follow the imported base stylesheet,
    so they win over accessible-autocomplete's light defaults by source order. */
 
 /* City combobox (accessible-autocomplete, default `autocomplete__` namespace).
@@ -401,60 +356,60 @@
   position: relative;
 }
 .autocomplete__input {
-  background-color: #171717;
-  color: #e8e8e8;
-  border: 1px solid color-mix(in oklab, #e8e8e8 20%, transparent);
+  background-color: var(--color-base-100);
+  color: var(--color-base-content);
+  border: var(--border-width) solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   border-radius: var(--radius-field);
   padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  font-size: var(--text-sm);
+  line-height: var(--leading-form-input);
   -webkit-appearance: none;
   appearance: none;
 }
 .autocomplete__input::placeholder {
-  color: #737373;
+  color: var(--color-fg-subtle);
 }
 .autocomplete__input--focused,
 .autocomplete__input:focus {
-  outline: 2px solid #dc2626;
-  outline-offset: 2px;
-  border-color: #d4d4d4;
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+  border-color: var(--color-fg-soft);
   box-shadow: none;
 }
 .autocomplete__hint {
-  color: #737373;
+  color: var(--color-fg-subtle);
 }
 .autocomplete__menu {
-  background-color: #1a1a1a;
-  border: 1px solid color-mix(in oklab, #e8e8e8 20%, transparent);
+  background-color: var(--color-base-200);
+  border: var(--border-width) solid color-mix(in oklab, var(--color-base-content) 20%, transparent);
   border-top: 0;
-  color: #e8e8e8;
+  color: var(--color-base-content);
 }
 .autocomplete__option {
-  color: #e8e8e8;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 0.875rem;
+  color: var(--color-base-content);
+  border-bottom: var(--border-width) solid var(--color-form-option-divider);
+  font-size: var(--text-sm);
 }
-/* The base stylesheet zebra-stripes odd rows to near-white (#f3f2f1), which is
-   unreadable under the dark skin (#e8e8e8 text ≈ 1.08:1). Flatten odd rows to
+/* The base stylesheet zebra-stripes odd rows to near-white, which is
+   unreadable under the dark skin (base-content text ≈ 1:1). Flatten odd rows to
    the menu fill so every row matches. Placed before the hover/focused rule so
    the red active state (equal specificity) still wins via source order. */
 .autocomplete__option--odd {
-  background-color: #1a1a1a;
+  background-color: var(--color-base-200);
 }
 .autocomplete__option:hover,
 .autocomplete__option--focused {
-  background-color: #dc2626;
-  color: #ffffff;
-  border-bottom-color: #dc2626;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  border-bottom-color: var(--color-primary);
 }
 .autocomplete__option--no-results {
-  background-color: #1a1a1a;
-  color: #a3a3a3;
+  background-color: var(--color-base-200);
+  color: var(--color-fg-muted);
 }
 
 /* With showAllValues the widget renders a dropdown arrow; the base stylesheet
-   places it at z-index:-1, where the opaque #171717 input hides it. Lift it
+   places it at z-index:-1, where the opaque base-100 input hides it. Lift it
    above the input and pad the input so text never runs under it — the same
    treatment the reviewed events-page county combobox uses. Scoped to
    #city-field so the address typeahead in the same form (no dropdown arrow,
@@ -463,9 +418,9 @@
   padding-right: 2rem;
 }
 #city-field .autocomplete__dropdown-arrow-down {
-  z-index: 1;
-  fill: #a3a3a3;
-  color: #a3a3a3;
+  z-index: var(--z-raised);
+  fill: var(--color-fg-muted);
+  color: var(--color-fg-muted);
   pointer-events: none;
 }
 
@@ -475,43 +430,43 @@
    `calendar-date` are light-DOM elements with their own shadow roots, so a
    single ::part() hop from the document stylesheet reaches their parts. */
 .deflock-calendar {
-  --color-accent: #dc2626;
-  --color-text-on-accent: #ffffff;
-  color: #e8e8e8;
-  font-family: 'Instrument Sans Variable', sans-serif;
-  font-size: 0.875rem;
+  --color-accent: var(--color-primary);
+  --color-text-on-accent: var(--color-white);
+  color: var(--color-base-content);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
 }
 .deflock-calendar::part(heading) {
-  color: #e8e8e8;
-  font-weight: 700;
+  color: var(--color-base-content);
+  font-weight: var(--font-weight-bold);
 }
 .deflock-calendar::part(button) {
-  color: #e8e8e8;
+  color: var(--color-base-content);
   border-radius: var(--radius-field);
 }
 .deflock-calendar::part(button):hover {
-  background-color: #262626;
+  background-color: var(--color-neutral);
 }
 calendar-month.deflock-month::part(heading) {
-  color: #e8e8e8;
-  font-weight: 700;
+  color: var(--color-base-content);
+  font-weight: var(--font-weight-bold);
   padding-bottom: 0.5rem;
 }
 calendar-month.deflock-month::part(button) {
-  color: #e8e8e8;
+  color: var(--color-base-content);
   border-radius: var(--radius-field);
 }
 calendar-month.deflock-month::part(button):hover {
-  background-color: #262626;
+  background-color: var(--color-neutral);
 }
 calendar-month.deflock-month::part(today) {
-  outline: 1px solid rgba(251, 191, 36, 0.5);
-  outline-offset: -1px;
+  outline: var(--border-width) solid color-mix(in srgb, var(--color-secondary) 50%, transparent);
+  outline-offset: calc(var(--border-width) * -1);
 }
 calendar-month.deflock-month::part(outside) {
-  color: #525252;
+  color: var(--color-fg-faint);
 }
 calendar-month.deflock-month::part(disallowed) {
-  color: #404040;
+  color: var(--color-line);
   cursor: not-allowed;
 }

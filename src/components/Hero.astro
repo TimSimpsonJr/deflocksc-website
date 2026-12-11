@@ -8,12 +8,12 @@ import impactStats from '../data/impact-stats.json';
 const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString('en-US');
 ---
 
-<section aria-labelledby="hero-heading" class="bg-[#0d0d0d] min-h-[680px] md:min-h-[720px] flex flex-col pt-4 pb-16 relative overflow-hidden">
+<section aria-labelledby="hero-heading" class="bg-base-300 min-h-[680px] md:min-h-[720px] flex flex-col pt-4 pb-16 relative overflow-hidden">
   <!-- Subtle gradient background -->
-  <div class="absolute inset-0 bg-gradient-to-br from-[#171717] via-[#1a1a1a] to-[#171717] opacity-80" aria-hidden="true"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-base-100 via-base-200 to-base-100 opacity-(--opacity-hero-backdrop)" aria-hidden="true"></div>
 
   <!-- Camera poles and animated light cones -->
-  <div class="absolute top-[22%] md:top-6 lg:-top-5 left-1/2 -translate-x-1/2 pointer-events-none" style="z-index: 1;" aria-hidden="true">
+  <div class="absolute top-[22%] md:top-6 lg:-top-5 left-1/2 -translate-x-1/2 pointer-events-none" style="z-index: var(--z-raised);" aria-hidden="true">
     <div class="relative w-[650px] md:w-[1000px] lg:w-[1300px]">
 
       <!-- Camera image -->
@@ -29,7 +29,7 @@ const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString
           width="1300" height="752"
           alt="" aria-hidden="true"
           class="max-w-none w-full h-auto"
-          style="filter: blur(3px) brightness(0.90); mask-image: linear-gradient(to bottom, black 50%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);" />
+          style="filter: var(--filter-hero-cameras); mask-image: linear-gradient(to bottom, black 50%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, black 50%, transparent 100%);" />
       </picture>
 
       <!-- Animated light cones (on top of camera image, overflow visible so cones aren't clipped at image edges) -->
@@ -37,8 +37,8 @@ const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString
         viewBox="0 0 5098 2949" style="overflow: visible;" aria-hidden="true">
         <defs>
           <linearGradient id="cone-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="white" stop-opacity="0.3" />
-            <stop offset="100%" stop-color="white" stop-opacity="0" />
+            <stop offset="0%" style="stop-color: var(--color-white); stop-opacity: var(--opacity-hero-cone);" />
+            <stop offset="100%" style="stop-color: var(--color-white);" stop-opacity="0" />
           </linearGradient>
           <filter id="cone-blur" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur in="SourceGraphic" stdDeviation="30" />
@@ -66,25 +66,25 @@ const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString
   <div class="flex-grow min-h-[3rem]"></div>
 
   <!-- Bottom content -->
-  <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12" style="text-shadow: 0 2px 16px rgba(0,0,0,0.6);">
-    <div class="max-w-[680px]">
-      <div class="w-8 h-[2px] bg-[#dc2626] mb-8" data-reveal="up" aria-hidden="true"></div>
-      <h1 id="hero-heading" data-reveal="up" data-reveal-delay="1" class="text-white font-bold text-3xl md:text-5xl lg:text-6xl tracking-[-0.02em] leading-[1.1] mb-4">
-        In 1984, the Thought Police weren't looking for criminals. Neither is <span class="text-[#dc2626]">Flock Safety</span>.
+  <div class="relative z-(--z-above) w-full max-w-7xl mx-auto px-6 md:px-12" style="text-shadow: var(--text-shadow-hero);">
+    <div class="max-w-hero-copy">
+      <div class="w-8 h-[2px] bg-primary mb-8" data-reveal="up" aria-hidden="true"></div>
+      <h1 id="hero-heading" data-reveal="up" data-reveal-delay="1" class="text-white font-bold text-3xl md:text-5xl lg:text-6xl tracking-heading leading-hero-title mb-4">
+        In 1984, the Thought Police weren't looking for criminals. Neither is <span class="text-primary">Flock Safety</span>.
       </h1>
-      <p data-reveal="up" data-reveal-delay="2" class="text-[#d4d4d4] font-semibold text-[22px] md:text-[26px] mb-4 leading-snug">
-        <span class="text-[#f87171] tabular-nums">99%</span> of the plates they scan belong to people suspected of nothing.
+      <p data-reveal="up" data-reveal-delay="2" class="text-fg-soft font-semibold text-hero-stat md:text-hero-stat-md mb-4 leading-snug">
+        <span class="text-primary-light tabular-nums">99%</span> of the plates they scan belong to people suspected of nothing.
       </p>
-      <p data-reveal="up" data-reveal-delay="3" class="text-[#909090] text-[18px] md:text-[17px] leading-[1.65] max-w-[540px] mb-8" style="text-shadow: 0 1px 12px rgba(0,0,0,0.95), 0 4px 32px rgba(0,0,0,0.85);">
+      <p data-reveal="up" data-reveal-delay="3" class="text-fg-lede text-hero-lede md:text-hero-lede-md leading-hero-lede max-w-hero-lede mb-8" style="text-shadow: var(--text-shadow-hero-lede);">
         South Carolina has more than {cameraFloor} of these cameras logging your daily movements, and not one state law that says who can look, or for how long they keep it.
       </p>
       <div data-reveal="up" data-reveal-delay="4" class="flex flex-wrap items-center gap-4">
         <button type="button" data-open-action
-          class="bg-[#dc2626] hover:bg-[#b91c1c] text-white font-bold text-xs uppercase tracking-[0.08em] px-8 py-3.5 rounded-[var(--radius-field)] transition-colors cursor-pointer">
+          class="bg-primary hover:bg-primary-hover text-white font-bold text-xs uppercase tracking-caps px-8 py-3.5 rounded-(--radius-field) transition-colors cursor-pointer">
           Contact Your Reps
         </button>
         <a href="#map"
-          class="inline-flex items-center justify-center border border-[rgba(255,255,255,0.22)] hover:border-white text-[#e8e8e8] hover:bg-white/[0.06] font-bold text-xs uppercase tracking-[0.08em] px-8 py-3.5 rounded-[var(--radius-field)] transition-colors">
+          class="inline-flex items-center justify-center border border-white/22 hover:border-white text-base-content hover:bg-white/[0.06] font-bold text-xs uppercase tracking-caps px-8 py-3.5 rounded-(--radius-field) transition-colors">
           See the map
         </a>
       </div>
@@ -94,18 +94,18 @@ const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString
 
 <style>
   @keyframes cone-sweep {
-    0%   { transform: rotate(-20deg); animation-timing-function: ease-in-out; }
-    38%  { transform: rotate(18deg);  animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
-    43%  { transform: rotate(-8deg);  animation-timing-function: linear; }
-    53%  { transform: rotate(-8deg);  animation-timing-function: ease-in-out; }
-    83%  { transform: rotate(20deg);  animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); }
-    88%  { transform: rotate(2deg);   animation-timing-function: linear; }
-    95%  { transform: rotate(2deg);   animation-timing-function: ease-in-out; }
+    0%   { transform: rotate(-20deg); animation-timing-function: var(--ease-hero-cone-swing); }
+    38%  { transform: rotate(18deg);  animation-timing-function: var(--ease-hero-cone-snap); }
+    43%  { transform: rotate(-8deg);  animation-timing-function: var(--ease-hero-cone-hold); }
+    53%  { transform: rotate(-8deg);  animation-timing-function: var(--ease-hero-cone-swing); }
+    83%  { transform: rotate(20deg);  animation-timing-function: var(--ease-hero-cone-snap); }
+    88%  { transform: rotate(2deg);   animation-timing-function: var(--ease-hero-cone-hold); }
+    95%  { transform: rotate(2deg);   animation-timing-function: var(--ease-hero-cone-swing); }
     100% { transform: rotate(-20deg); }
   }
 
   .hero-cone {
-    animation: cone-sweep var(--dur, 12s) var(--del, 0s) infinite;
+    animation: cone-sweep var(--dur, var(--duration-hero-cone)) var(--del, 0s) infinite;
     will-change: transform;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
@@ -129,13 +129,27 @@ const cameraFloor = (Math.floor(impactStats.scTotal / 100) * 100).toLocaleString
 </style>
 
 <script>
+  // Sweep timing comes from theme.css (--duration-hero-cone-*); fallbacks are
+  // the original values. Each cone gets a random period in [min, min + spread)
+  // and a random negative delay so the cones never sweep in step.
+  const rootStyle = getComputedStyle(document.documentElement);
+  const seconds = (name: string, fallback: number) => {
+    const raw = rootStyle.getPropertyValue(name).trim();
+    const n = parseFloat(raw);
+    if (!Number.isFinite(n)) return fallback;
+    return raw.endsWith('ms') ? n / 1000 : raw.endsWith('s') ? n : fallback;
+  };
+  const coneMin = seconds('--duration-hero-cone-min', 10);
+  const coneSpread = seconds('--duration-hero-cone-spread', 8);
+  const coneDelaySpread = seconds('--duration-hero-cone-delay-spread', 16);
+
   document.querySelectorAll('.hero-cone').forEach((cone) => {
     const origin = cone.getAttribute('data-origin') || '0 0';
     const [cx, cy] = origin.split(' ');
     const el = cone as SVGElement;
     el.style.transformOrigin = `${cx}px ${cy}px`;
-    el.style.setProperty('--dur', `${10 + Math.random() * 8}s`);
-    el.style.setProperty('--del', `${-Math.random() * 16}s`);
+    el.style.setProperty('--dur', `${coneMin + Math.random() * coneSpread}s`);
+    el.style.setProperty('--del', `${-Math.random() * coneDelaySpread}s`);
     if (Math.random() > 0.5) {
       el.style.animationDirection = 'reverse';
     }
