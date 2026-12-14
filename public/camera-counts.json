@@ -19,7 +19,7 @@
   "county:fairfield": 11,
   "county:florence": 72,
   "county:georgetown": 33,
-  "county:greenville": 199,
+  "county:greenville": 200,
   "county:greenwood": 79,
   "county:hampton": 2,
   "county:horry": 136,
@@ -41,5 +41,5 @@
   "county:union": 19,
   "county:york": 131,
   "place:charleston": 51,
-  "place:greenville": 84
+  "place:greenville": 85
 }
