@@ -71,7 +71,7 @@ export function initLegalTab(): void {
       const law = el.dataset.law || '';
       const isSC = el.dataset.sc === 'true';
       popState.textContent = state;
-      popState.style.color = isSC ? '#dc2626' : '#fbbf24';
+      popState.style.color = isSC ? 'var(--color-primary)' : 'var(--color-accent)';
       popLaw.textContent = law;
 
       const wrapRect = wrap.getBoundingClientRect();

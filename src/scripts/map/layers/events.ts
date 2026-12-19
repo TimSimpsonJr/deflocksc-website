@@ -24,6 +24,7 @@ import type { Occurrence } from '../../../lib/events-view.js';
 // Used by the click handlers below and re-exported (see below) so this layer module
 // still surfaces it; the single definition and full rationale live in that module.
 import { CROSSFADE_ZOOM } from './events-constants.js';
+import { COLOR, VALUE, withAlpha } from '../../../lib/design-tokens.js';
 
 /** [lng, lat] per city slug. */
 export type Centroids = Record<string, [number, number]>;
@@ -87,11 +88,11 @@ const EVENT_LAYER_IDS = [
 ];
 
 /**
- * The map frame's dark background (#0d0d0d, matching .events-map-frame). The
+ * The map frame's dark background (base-300, matching .events-map-frame). The
  * outside-SC mask is painted this colour so the masked area reads as the frame,
  * not as a second map.
  */
-const MASK_COLOR = '#0d0d0d';
+const MASK_COLOR = COLOR['base-300'];
 
 /**
  * A ring that wraps the whole web-mercator world. Used as the exterior of the
@@ -349,15 +350,15 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
       'fill-color': [
         'case',
         ['==', ['get', 'count'], 0],
-        '#3f3f46',
+        COLOR['map-cluster-empty'],
         [
           'interpolate', ['linear'], ['get', 'count'],
-          1, '#7f1d1d',
-          3, '#b91c1c',
-          8, '#ef4444',
+          1, COLOR['primary-darkest'],
+          3, COLOR['primary-hover'],
+          8, COLOR['primary-bright'],
         ],
       ],
-      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0.55, 8, 0],
+      'fill-opacity': ['interpolate', ['linear'], ['zoom'], 7, VALUE['--map-county-fill-opacity'], 8, 0],
     },
   });
 
@@ -371,11 +372,11 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
       'line-color': [
         'case',
         ['==', ['get', 'count'], 0],
-        'rgba(255,255,255,0.14)',
-        '#fca5a5',
+        withAlpha(COLOR.white, 0.14),
+        COLOR['primary-pale'],
       ],
-      'line-width': 1,
-      'line-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0.6, 8, 0],
+      'line-width': VALUE['--map-county-line-width'],
+      'line-opacity': ['interpolate', ['linear'], ['zoom'], 7, VALUE['--map-county-line-opacity'], 8, 0],
     },
   });
 
@@ -389,9 +390,9 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
     type: 'line',
     source: 'county-selected',
     paint: {
-      'line-color': '#fbbf24',
-      'line-width': ['interpolate', ['linear'], ['zoom'], 7, 2, 10, 3],
-      'line-opacity': 0.9,
+      'line-color': COLOR.accent,
+      'line-width': ['interpolate', ['linear'], ['zoom'], 7, VALUE['--map-county-selected-width-min'], 10, VALUE['--map-county-selected-width-max']],
+      'line-opacity': VALUE['--map-county-selected-opacity'],
     },
   });
 
@@ -402,14 +403,14 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
     filter: ['>', ['get', 'count'], 0],
     layout: {
       'text-field': ['to-string', ['get', 'count']],
-      'text-font': ['Noto Sans Regular'],
-      'text-size': 13,
+      'text-font': [VALUE['--font-map-label']],
+      'text-size': VALUE['--map-county-count-size'],
       'text-allow-overlap': true,
     },
     paint: {
-      'text-color': '#ffffff',
-      'text-halo-color': '#450a0a',
-      'text-halo-width': 1.4,
+      'text-color': COLOR.white,
+      'text-halo-color': COLOR['map-label-halo'],
+      'text-halo-width': VALUE['--map-label-halo-width'],
       'text-opacity': ['interpolate', ['linear'], ['zoom'], 7, 1, 8, 0],
     },
   });
@@ -421,12 +422,12 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
     type: 'circle',
     source: 'event-cities',
     paint: {
-      'circle-color': '#ef4444',
-      'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, 7, 5, 13],
-      'circle-stroke-width': 2,
-      'circle-stroke-color': 'rgba(255,255,255,0.75)',
-      'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0, 8, 0.95],
-      'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0, 8, 0.9],
+      'circle-color': COLOR['primary-bright'],
+      'circle-radius': ['interpolate', ['linear'], ['get', 'count'], 1, VALUE['--map-city-dot-radius-min'], 5, VALUE['--map-city-dot-radius-max']],
+      'circle-stroke-width': VALUE['--map-city-dot-stroke-width'],
+      'circle-stroke-color': withAlpha(COLOR.white, 0.75),
+      'circle-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0, 8, VALUE['--map-city-dot-opacity']],
+      'circle-stroke-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0, 8, VALUE['--map-city-dot-stroke-opacity']],
     },
   });
 
@@ -436,15 +437,15 @@ export function addEventLayers(map: maplibregl.Map, data: EventLayerData): void 
     source: 'event-cities',
     layout: {
       'text-field': ['get', 'label'],
-      'text-font': ['Noto Sans Regular'],
-      'text-size': 12,
+      'text-font': [VALUE['--font-map-label']],
+      'text-size': VALUE['--map-city-label-size'],
       'text-anchor': 'top',
       'text-offset': [0, 1.1],
     },
     paint: {
-      'text-color': '#e8e8e8',
-      'text-halo-color': '#0d0d0d',
-      'text-halo-width': 1.4,
+      'text-color': COLOR['base-content'],
+      'text-halo-color': COLOR['base-300'],
+      'text-halo-width': VALUE['--map-label-halo-width'],
       'text-opacity': ['interpolate', ['linear'], ['zoom'], 7, 0, 8, 1],
     },
   });

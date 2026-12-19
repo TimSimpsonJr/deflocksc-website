@@ -8,6 +8,7 @@
 
 import maplibregl from 'maplibre-gl';
 import { escapeHtml } from '../../../lib/escape-html.js';
+import { COLOR, VALUE, withAlpha } from '../../../lib/design-tokens.js';
 
 // --- Vendor image lookup ---
 
@@ -89,16 +90,16 @@ export function createConeImage(): { width: number; height: number; data: Uint8C
   const endAngle = -Math.PI / 2 + halfAngle;
   ctx.arc(cx, cy, radius, startAngle, endAngle);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(239, 68, 68, 0.45)';
+  ctx.fillStyle = withAlpha(COLOR['primary-bright'], 0.45);
   ctx.fill();
 
   // Center dot
   ctx.beginPath();
   ctx.arc(cx, cy, 7, 0, Math.PI * 2);
-  ctx.fillStyle = '#ef4444';
+  ctx.fillStyle = COLOR['primary-bright'];
   ctx.fill();
-  ctx.strokeStyle = '#991b1b';
-  ctx.lineWidth = 1;
+  ctx.strokeStyle = COLOR['primary-deep'];
+  ctx.lineWidth = VALUE['--map-camera-stroke-width'];
   ctx.stroke();
 
   return {
@@ -192,10 +193,10 @@ export function addCameraLayers(map: maplibregl.Map, geojson: GeoJSON.FeatureCol
     type: 'circle',
     source: 'cameras',
     paint: {
-      'circle-color': '#ef4444',
-      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4, 14, 6],
-      'circle-stroke-width': 1,
-      'circle-stroke-color': '#991b1b',
+      'circle-color': COLOR['primary-bright'],
+      'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, VALUE['--map-camera-dot-radius-min'], 10, VALUE['--map-camera-dot-radius-mid'], 14, VALUE['--map-camera-dot-radius-max']],
+      'circle-stroke-width': VALUE['--map-camera-stroke-width'],
+      'circle-stroke-color': COLOR['primary-deep'],
     },
   });
 

@@ -48,34 +48,34 @@ function typeBadge(type: FoiaContact['type']): string {
 
 function renderAgencyCard(contact: FoiaContact): string {
   const cameraLine = contact.hasAlprCameras
-    ? `<p class="text-[#fca5a5] text-sm font-semibold">${contact.cameraCount ? contact.cameraCount + ' ALPR cameras confirmed' : 'ALPR cameras confirmed'}</p>`
+    ? `<p class="text-primary-pale text-sm font-semibold">${contact.cameraCount ? contact.cameraCount + ' ALPR cameras confirmed' : 'ALPR cameras confirmed'}</p>`
     : '';
 
   const emailLine = contact.custodian.email
-    ? `<p class="text-[#d4d4d4] text-sm">${contact.custodian.email}</p>`
+    ? `<p class="text-fg-soft text-sm">${contact.custodian.email}</p>`
     : '';
 
   const phoneLine = contact.custodian.phone
-    ? `<p class="text-[#a3a3a3] text-sm">${contact.custodian.phone}</p>`
+    ? `<p class="text-fg-muted text-sm">${contact.custodian.phone}</p>`
     : '';
 
   const addressLine = contact.custodian.address
-    ? `<p class="text-[#737373] text-xs mt-1">${contact.custodian.address}</p>`
+    ? `<p class="text-fg-subtle text-xs mt-1">${contact.custodian.address}</p>`
     : '';
 
   const notesLine = contact.notes
-    ? `<p class="text-[#737373] text-xs italic mt-2"><span class="not-italic font-semibold text-[#525252]">Note:</span> ${contact.notes}</p>`
+    ? `<p class="text-fg-subtle text-xs italic mt-2"><span class="not-italic font-semibold text-fg-faint">Note:</span> ${contact.notes}</p>`
     : '';
 
   const clerkHint = contact.type === 'clerk'
-    ? '<p class="text-[#fbbf24] text-xs mt-1">Request budget and approval records</p>'
+    ? '<p class="text-accent text-xs mt-1">Request budget and approval records</p>'
     : '';
 
   return `
     <div class="card bg-base-200 border border-white/10 p-4 hover:border-white/20 transition-colors">
       <div class="flex items-start justify-between gap-3 mb-2">
         <div>
-          <h4 class="text-[#e8e8e8] font-semibold text-sm">${contact.name}</h4>
+          <h4 class="text-base-content font-semibold text-sm">${contact.name}</h4>
           <div class="flex items-center gap-2 mt-1">
             ${typeBadge(contact.type)}
             ${cameraLine}
@@ -83,14 +83,14 @@ function renderAgencyCard(contact: FoiaContact): string {
         </div>
         <button
           type="button"
-          class="foia-use-btn shrink-0 btn btn-neutral btn-sm min-h-11 text-xs uppercase tracking-[0.05em]"
+          class="foia-use-btn shrink-0 btn btn-neutral btn-sm min-h-11 text-xs uppercase tracking-wider"
           data-agency-id="${contact.id}"
         >
           Use This Agency
         </button>
       </div>
       <div class="mt-2">
-        <p class="text-[#a3a3a3] text-xs mb-1">${contact.custodian.title}${contact.custodian.name ? ': ' + contact.custodian.name : ''}</p>
+        <p class="text-fg-muted text-xs mb-1">${contact.custodian.title}${contact.custodian.name ? ': ' + contact.custodian.name : ''}</p>
         ${emailLine}
         ${phoneLine}
         ${addressLine}
@@ -103,7 +103,7 @@ function renderAgencyCard(contact: FoiaContact): string {
 
 function renderAgencyList(agencies: FoiaContact[], container: HTMLElement): void {
   if (agencies.length === 0) {
-    container.innerHTML = '<p class="text-[#525252] text-sm py-4">No agencies found.</p>';
+    container.innerHTML = '<p class="text-fg-faint text-sm py-4">No agencies found.</p>';
     return;
   }
 
@@ -138,12 +138,12 @@ function applyAutoFill(contact: FoiaContact): void {
 
     let html = original;
     html = html.replace(
-      /(<span class="text-\[#fbbf24\] font-semibold">)?\[AGENCY NAME\](<\/span>)?/g,
-      `<span class="text-[#fbbf24] font-semibold">${agencyName}</span>`
+      /(<span class="text-accent font-semibold">)?\[AGENCY NAME\](<\/span>)?/g,
+      `<span class="text-accent font-semibold">${agencyName}</span>`
     );
     html = html.replace(
-      /(<span class="text-\[#fbbf24\] font-semibold">)?\[AGENCY RECORDS CUSTODIAN\](<\/span>)?/g,
-      `<span class="text-[#fbbf24] font-semibold">${custodianName}</span>`
+      /(<span class="text-accent font-semibold">)?\[AGENCY RECORDS CUSTODIAN\](<\/span>)?/g,
+      `<span class="text-accent font-semibold">${custodianName}</span>`
     );
     el.innerHTML = html;
   });
