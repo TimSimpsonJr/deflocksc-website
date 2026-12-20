@@ -19,10 +19,10 @@
   "county:fairfield": 11,
   "county:florence": 72,
   "county:georgetown": 34,
-  "county:greenville": 200,
+  "county:greenville": 201,
   "county:greenwood": 79,
   "county:hampton": 2,
-  "county:horry": 137,
+  "county:horry": 138,
   "county:jasper": 28,
   "county:kershaw": 32,
   "county:lancaster": 102,
@@ -34,12 +34,12 @@
   "county:oconee": 17,
   "county:orangeburg": 28,
   "county:pickens": 59,
-  "county:richland": 159,
+  "county:richland": 160,
   "county:saluda": 9,
   "county:spartanburg": 101,
   "county:sumter": 117,
   "county:union": 19,
   "county:york": 131,
   "place:charleston": 51,
-  "place:greenville": 84
+  "place:greenville": 85
 }
