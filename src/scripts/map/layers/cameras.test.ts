@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CAMERA_LAYER_IDS, parseDirection, wikimediaThumbnailUrl, createConeImage } from './cameras.js';
+import { COLOR, VALUE } from '../../../lib/design-tokens.js';
 
 describe('parseDirection', () => {
   it('returns null for undefined tags', () => {
@@ -203,14 +204,14 @@ describe('createConeImage', () => {
     expect(radius).toBe(7);
     expect(radius).toBeLessThan(36);
     expect(end - start).toBeCloseTo(Math.PI * 2, 10);
-    expect(ops.filter((o) => o.op === 'fill')[1].fillStyle).toBe('#ef4444');
+    expect(ops.filter((o) => o.op === 'fill')[1].fillStyle).toBe(COLOR['primary-bright']);
   });
 
   it('outlines the centre dot with a darker red hairline', () => {
     const { ops } = installCanvasRecorder();
     createConeImage();
     const stroke = ops.find((o) => o.op === 'stroke')!;
-    expect(stroke.strokeStyle).toBe('#991b1b');
+    expect(stroke.strokeStyle).toBe(COLOR['primary-deep']);
     expect(stroke.lineWidth).toBe(1);
   });
 
@@ -245,7 +246,8 @@ describe('declustered camera layers (design 2026-09-17 §3)', () => {
     // The dots layer definition must not carry a filter at all.
     const dots = source.slice(source.indexOf("id: 'camera-dots'"), source.indexOf("id: 'camera-cones'"));
     expect(dots).not.toContain('filter:');
-    expect(dots).toContain("'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, 2, 10, 4, 14, 6]");
+    expect(dots).toContain("'circle-radius': ['interpolate', ['linear'], ['zoom'], 4, VALUE['--map-camera-dot-radius-min'], 10, VALUE['--map-camera-dot-radius-mid'], 14, VALUE['--map-camera-dot-radius-max']]");
+    expect([VALUE['--map-camera-dot-radius-min'], VALUE['--map-camera-dot-radius-mid'], VALUE['--map-camera-dot-radius-max']]).toEqual([2, 4, 6]);
   });
 
   it('fades cones in across the overlap-onset zoom band (11 -> 12)', () => {
