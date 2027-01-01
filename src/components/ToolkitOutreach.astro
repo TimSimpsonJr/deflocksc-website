@@ -16,19 +16,19 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
 
 <!-- Section 1: One-Pager -->
 <div class="mb-16">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-4">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-4">
     {outreachData.onePager.title}
   </h2>
-  <p class="text-[#a3a3a3] text-sm mb-6">
+  <p class="text-fg-muted text-sm mb-6">
     A quick overview you can share with anyone. Print it, email it, or read it out loud.
   </p>
 
   <!-- 1px-gap vertical grid -->
-  <div class="bg-[rgba(255,255,255,0.07)] mb-6" style="display:grid;gap:1px">
+  <div class="bg-hairline mb-6" style="display:grid;gap:1px">
     {outreachData.onePager.sections.map((section, i) => (
       <div class="bg-base-100 p-6 relative overflow-hidden">
-        <h3 class="text-[#e8e8e8] font-bold text-base mb-2">{section.heading}</h3>
-        <p class="text-[#d4d4d4] text-base leading-[1.7]">{section.text}</p>
+        <h3 class="text-base-content font-bold text-base mb-2">{section.heading}</h3>
+        <p class="text-fg-soft text-base leading-body">{section.text}</p>
       </div>
     ))}
   </div>
@@ -36,13 +36,13 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
   <div class="flex flex-wrap gap-3">
     <button
       type="button"
-      class="copy-onepager-btn btn btn-primary min-h-11 text-xs uppercase tracking-[0.1em]"
+      class="copy-onepager-btn btn btn-primary min-h-11 text-xs uppercase tracking-widest"
     >
       Copy Text
     </button>
     <a
       href="/toolkit/outreach/one-pager.pdf"
-      class="btn btn-ghost min-h-11 text-sm font-semibold text-[#a3a3a3] hover:text-white"
+      class="btn btn-ghost min-h-11 text-sm font-semibold text-fg-muted hover:text-white"
       download
     >
       <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -60,31 +60,31 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
 
 <!-- Section 2: Conversation Starters — asymmetric grid -->
 <div class="mb-16">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-2">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-2">
     Talk to Your Community
   </h2>
-  <p class="text-[#a3a3a3] text-sm mb-6">
+  <p class="text-fg-muted text-sm mb-6">
     Pick the right opener for your audience.
   </p>
 
-  <div class="bg-[rgba(255,255,255,0.07)] md:grid md:grid-cols-2" style="gap:1px">
+  <div class="bg-hairline md:grid md:grid-cols-2" style="gap:1px">
     <!-- Primary: Neighbors (spans 3 rows on desktop) -->
     <div class="bg-base-200 p-8 md:row-span-3 flex flex-col justify-center">
-      <p class="text-[#a3a3a3] font-semibold text-sm mb-3">{primaryStarter.audience}</p>
-      <p class="text-[#e8e8e8] font-bold text-lg md:text-xl leading-[1.3] mb-4">
+      <p class="text-fg-muted font-semibold text-sm mb-3">{primaryStarter.audience}</p>
+      <p class="text-base-content font-bold text-lg md:text-xl leading-toolkit-starter-lead mb-4">
         &ldquo;{primaryStarter.opener}&rdquo;
       </p>
-      <p class="text-[#a3a3a3] text-base leading-[1.7]">{primaryStarter.followUp}</p>
+      <p class="text-fg-muted text-base leading-body">{primaryStarter.followUp}</p>
     </div>
 
     <!-- Secondary starters -->
     {secondaryStarters.map((starter) => (
       <div class="bg-base-100 p-6">
-        <p class="text-[#a3a3a3] font-semibold text-sm mb-2">{starter.audience}</p>
-        <p class="text-[#e8e8e8] font-bold text-base leading-[1.4] mb-3">
+        <p class="text-fg-muted font-semibold text-sm mb-2">{starter.audience}</p>
+        <p class="text-base-content font-bold text-base leading-toolkit-starter mb-3">
           &ldquo;{starter.opener}&rdquo;
         </p>
-        <p class="text-[#a3a3a3] text-sm leading-[1.6]">{starter.followUp}</p>
+        <p class="text-fg-muted text-sm leading-toolkit-small">{starter.followUp}</p>
       </div>
     ))}
   </div>
@@ -92,18 +92,18 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
 
 <!-- Section 3: Business Cards -->
 <div class="mb-16">
-  <h2 class="text-[#e8e8e8] font-bold text-xl md:text-2xl tracking-[-0.02em] mb-2">
+  <h2 class="text-base-content font-bold text-xl md:text-2xl tracking-heading mb-2">
     Business Cards
   </h2>
-  <p class="text-[#a3a3a3] text-sm mb-2">
+  <p class="text-fg-muted text-sm mb-2">
     Leave these at coffee shops, on bulletin boards, or hand them out at events.
   </p>
-  <p class="text-[#a3a3a3] text-sm mb-6">
+  <p class="text-fg-muted text-sm mb-6">
     Print on Avery 8371 cardstock or any 3.5&times;2 inch business card paper.
   </p>
 
   <!-- 1px-gap card grid -->
-  <div class="bg-[rgba(255,255,255,0.07)] grid sm:grid-cols-2" style="gap:1px">
+  <div class="bg-hairline grid sm:grid-cols-2" style="gap:1px">
     {outreachData.businessCards.map((card) => (
       <div class="bg-base-100 p-4 flex flex-col gap-3">
         <!-- Card image preview with inline-expand lightbox -->
@@ -131,14 +131,14 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
         <div class="flex flex-wrap gap-3">
           <a
             href={`/toolkit/outreach/card-${card.id}.png`}
-            class="label-mono-compact text-[#a3a3a3] hover:text-[#e8e8e8] transition-colors"
+            class="label-mono-compact text-fg-muted hover:text-base-content transition-colors"
             download
           >
             PNG
           </a>
           <a
             href={`/toolkit/outreach/cards-${card.id}-print.pdf`}
-            class="label-mono-compact text-[#a3a3a3] hover:text-[#e8e8e8] transition-colors"
+            class="label-mono-compact text-fg-muted hover:text-base-content transition-colors"
             download
           >
             Print Sheet (PDF)
@@ -149,12 +149,12 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
   </div>
 </div>
 
-<div id="card-dimmer" class="fixed inset-0 bg-[rgba(10,10,10,0.7)] z-40 hidden cursor-pointer" aria-hidden="true"></div>
+<div id="card-dimmer" class="fixed inset-0 bg-base-300/70 z-(--z-dimmer) hidden cursor-pointer" aria-hidden="true"></div>
 
 <!-- Section 4: Share Links -->
-<div class="border-t border-[rgba(255,255,255,0.07)] pt-10">
-  <h2 class="text-[#e8e8e8] font-bold text-lg mb-4">Share the Toolkit</h2>
-  <p class="text-[#a3a3a3] text-base leading-[1.7] mb-6">
+<div class="border-t border-hairline pt-10">
+  <h2 class="text-base-content font-bold text-lg mb-4">Share the Toolkit</h2>
+  <p class="text-fg-muted text-base leading-body mb-6">
     Spread the word with a single click. Each link opens with a pre-written message you can edit before posting.
   </p>
 
@@ -164,7 +164,7 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
       href={twitterUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="btn btn-ghost min-h-11 text-sm font-bold text-[#a3a3a3] hover:text-white"
+      class="btn btn-ghost min-h-11 text-sm font-bold text-fg-muted hover:text-white"
     >
       <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -177,7 +177,7 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
       href={facebookUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="btn btn-ghost min-h-11 text-sm font-bold text-[#a3a3a3] hover:text-white"
+      class="btn btn-ghost min-h-11 text-sm font-bold text-fg-muted hover:text-white"
     >
       <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
@@ -188,7 +188,7 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
     <!-- Email -->
     <a
       href={emailUrl}
-      class="btn btn-ghost min-h-11 text-sm font-bold text-[#a3a3a3] hover:text-white"
+      class="btn btn-ghost min-h-11 text-sm font-bold text-fg-muted hover:text-white"
     >
       <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -203,7 +203,7 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
   @media (min-width: 640px) {
     .card-zoom {
       cursor: pointer;
-      transition: transform 0.2s;
+      transition: transform var(--duration-base);
     }
     .card-zoom:hover {
       transform: scale(1.02);
@@ -213,14 +213,14 @@ const secondaryStarters = outreachData.conversationStarters.slice(1);
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      z-index: 50;
+      z-index: var(--z-spotlight);
       width: min(85vw, 630px);
-      box-shadow: 0 0 80px rgba(0,0,0,0.7);
+      box-shadow: var(--shadow-toolkit-lightbox);
       border-radius: 0;
-      animation: lightbox-in 0.2s ease-out;
+      animation: lightbox-in var(--duration-base) var(--ease-toolkit-lightbox-in);
     }
     .card-zoom.expanded.closing {
-      animation: lightbox-out 0.15s ease-in forwards;
+      animation: lightbox-out var(--duration-fast) var(--ease-toolkit-lightbox-out) forwards;
     }
   }
 

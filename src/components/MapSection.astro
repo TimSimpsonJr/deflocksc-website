@@ -8,14 +8,14 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
 ---
 
 <section id="map" aria-labelledby="map-section-heading"
-  class="bg-base-100 border-t border-[rgba(255,255,255,0.10)] relative overflow-hidden scroll-mt-20"
+  class="bg-base-100 border-t border-hairline-strong relative overflow-hidden scroll-mt-20"
   style="padding-block: clamp(3rem, 7vw, 5.5rem);">
-  <div class="mx-auto w-full max-w-[1120px] px-[clamp(1rem,4vw,2.25rem)]">
+  <div class="mx-auto w-full max-w-page px-[clamp(1rem,4vw,2.25rem)]">
 
     <!-- Heading -->
-    <div data-reveal="up" class="max-w-[62ch] mb-10">
-      <h2 id="map-section-heading" class="text-white font-semibold tracking-[-0.015em] leading-[1.12]"
-          style="font-size:clamp(1.5rem,3.4vw,2.15rem);text-wrap:balance;">
+    <div data-reveal="up" class="max-w-measure mb-10">
+      <h2 id="map-section-heading" class="text-white font-semibold tracking-section-title leading-section-title"
+          style="font-size:var(--text-section-title);text-wrap:balance;">
         These cameras are watching your South Carolina town right now.
       </h2>
     </div>
@@ -30,7 +30,7 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
           <button
             id="map-toggle"
             type="button"
-            class="inline-block bg-[#dc2626] hover:bg-[#b91c1c] text-white font-bold text-sm uppercase tracking-[0.05em] px-8 py-4 transition-colors cursor-pointer"
+            class="inline-block bg-primary hover:bg-primary-hover text-white font-bold text-sm uppercase tracking-wider px-8 py-4 transition-colors cursor-pointer"
           >
             Explore the camera map &rarr;&#xFE0E;
           </button>
@@ -64,12 +64,12 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     </div>
 
     <!-- Attribution -->
-    <div class="mt-8 pt-6 border-t border-[rgba(255,255,255,0.10)]">
-      <p class="text-[#a3a3a3] text-xs">
+    <div class="mt-8 pt-6 border-t border-hairline-strong">
+      <p class="text-fg-muted text-xs">
         Map tiles by <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &middot; <a href="https://openmaptiles.org" target="_blank" rel="noopener">OpenMapTiles</a> &middot; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap</a>
       </p>
-      <p class="text-[#9a9a9a] text-xs mt-1">
-        Camera locations come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-[#fbbf24] hover:text-[#fcd34d] transition-colors">OpenStreetMap</a> (&copy; OpenStreetMap contributors, ODbL), the open dataset DeFlock draws on, refreshed daily. Spot one we're missing? Report it at <a href="https://deflock.org" target="_blank" rel="noopener" class="text-[#fbbf24] hover:text-[#fcd34d] transition-colors">DeFlock.org</a>.
+      <p class="text-fg-caption text-xs mt-1">
+        Camera locations come from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="text-accent hover:text-accent-hover transition-colors">OpenStreetMap</a> (&copy; OpenStreetMap contributors, ODbL), the open dataset DeFlock draws on, refreshed daily. Spot one we're missing? Report it at <a href="https://deflock.org" target="_blank" rel="noopener" class="text-accent hover:text-accent-hover transition-colors">DeFlock.org</a>.
       </p>
     </div>
 
@@ -103,10 +103,10 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     min-width: 0;
     aspect-ratio: 16 / 9;
     min-height: 320px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 0.45rem;
+    border: var(--border-width) solid var(--color-hairline-bold);
+    border-radius: var(--radius-panel);
     overflow: hidden;
-    background: radial-gradient(120% 130% at 30% 20%, #1c1c1c 0%, #141414 55%, #0d0d0d 100%);
+    background: var(--gradient-map-frame);
   }
 
   .map-side {
@@ -116,21 +116,21 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     align-items: flex-start;
   }
   .map-statline {
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-size: 0.9rem;
-    color: #e8e8e8;
-    letter-spacing: 0.02em;
+    font-family: var(--font-body);
+    font-size: var(--text-map-statline);
+    color: var(--color-base-content);
+    letter-spacing: var(--tracking-map-statline);
   }
   .map-statline .n {
-    color: #ef4444; /* red — ≥4.5:1 on #171717 */
-    font-weight: 700;
+    color: var(--color-primary-bright); /* red — AA on base-100 (contrast.test.ts) */
+    font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
   }
   .map-caption {
-    font-size: 0.9rem;
-    color: #a3a3a3;
-    line-height: 1.6;
-    max-width: 46ch;
+    font-size: var(--text-map-caption);
+    color: var(--color-fg-muted);
+    line-height: var(--leading-map-caption);
+    max-width: var(--container-map-caption);
   }
 
   /* Scroll-to-zoom toggle button */
@@ -139,39 +139,39 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 10;
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 9px;
-    letter-spacing: 0.15em;
+    z-index: var(--z-above);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-map-overlay);
+    letter-spacing: var(--tracking-map-overlay);
     text-transform: uppercase;
-    color: #c0c0c0;
-    background: rgba(13, 13, 13, 0.9);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    color: var(--color-fg-map-label);
+    background: color-mix(in srgb, var(--color-base-300) 90%, transparent);
+    backdrop-filter: blur(var(--blur-map-overlay));
+    -webkit-backdrop-filter: blur(var(--blur-map-overlay));
     padding: 6px 12px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: var(--border-width) solid var(--color-map-overlay-border);
     display: flex;
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    transition: color 0.15s, border-color 0.15s;
+    transition: color var(--duration-fast), border-color var(--duration-fast);
   }
   .map-scroll-btn:hover {
-    color: #e8e8e8;
-    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--color-base-content);
+    border-color: var(--color-map-overlay-border-hover);
   }
   .map-scroll-btn[aria-pressed="true"] {
-    color: #dc2626;
-    border-color: rgba(220, 38, 38, 0.5);
+    color: var(--color-primary);
+    border-color: color-mix(in srgb, var(--color-primary) 50%, transparent);
   }
   .map-scroll-btn[aria-pressed="true"] .scroll-btn-icon {
-    color: #dc2626;
+    color: var(--color-primary);
   }
   .scroll-btn-icon {
     flex-shrink: 0;
-    color: #a3a3a3;
-    transition: color 0.15s;
+    color: var(--color-fg-muted);
+    transition: color var(--duration-fast);
   }
   @media (max-width: 767px) {
     .map-scroll-btn {
@@ -184,18 +184,18 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     position: absolute;
     top: 12px;
     left: 16px;
-    z-index: 10;
-    font-family: 'Instrument Sans Variable', sans-serif;
-    font-weight: 600;
-    font-size: 9px;
-    letter-spacing: 0.15em;
+    z-index: var(--z-above);
+    font-family: var(--font-body);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--text-map-overlay);
+    letter-spacing: var(--tracking-map-overlay);
     text-transform: uppercase;
-    color: #e8e8e8;
-    background: rgba(13, 13, 13, 0.85);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    color: var(--color-base-content);
+    background: color-mix(in srgb, var(--color-base-300) 85%, transparent);
+    backdrop-filter: blur(var(--blur-map-overlay));
+    -webkit-backdrop-filter: blur(var(--blur-map-overlay));
     padding: 5px 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: var(--border-width) solid var(--color-map-badge-border);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -206,14 +206,14 @@ const jurisdictions = impactStats.jurisdictions.toLocaleString('en-US');
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #dc2626;
+    background: var(--color-primary);
     flex-shrink: 0;
-    animation: map-dot-blink 2s ease-in-out infinite;
+    animation: map-dot-blink var(--duration-map-blink) var(--ease-blink) infinite;
   }
 
   @keyframes map-dot-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+    50% { opacity: var(--opacity-map-blink-dim); }
   }
 
   @media (prefers-reduced-motion: reduce) {

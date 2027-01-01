@@ -28,13 +28,23 @@ export interface CountUpFormat {
 }
 
 export interface CountUpOptions {
-  /** Animation length in ms (default 1200). */
+  /** Animation length in ms (default: theme.css --duration-count-up, 1200ms). */
   duration?: number;
   /** IntersectionObserver visibility threshold (default 0.4). */
   threshold?: number;
 }
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const DEFAULT_DURATION_MS = 1200;
+
+/** --duration-count-up from theme.css ("1200ms" / "1.2s"); the default when unset. */
+function themeDuration(): number {
+  if (typeof document === 'undefined' || typeof getComputedStyle !== 'function') return DEFAULT_DURATION_MS;
+  const raw = getComputedStyle(document.documentElement).getPropertyValue('--duration-count-up').trim();
+  const n = parseFloat(raw);
+  if (!Number.isFinite(n)) return DEFAULT_DURATION_MS;
+  return raw.endsWith('ms') ? n : raw.endsWith('s') ? n * 1000 : DEFAULT_DURATION_MS;
+}
 
 /** Parse "1,624" / "110+" / "422M+" / "0" into a value plus its formatting. */
 export function parseStat(text: string): CountUpFormat | null {
@@ -93,7 +103,7 @@ export function countUpNow(el: HTMLElement, options: CountUpOptions = {}): void 
     return;
   }
   el.textContent = formatStat(0, fmt);
-  runCountUp(el, fmt, options.duration ?? 1200);
+  runCountUp(el, fmt, options.duration ?? themeDuration());
 }
 
 /**
@@ -129,7 +139,7 @@ export function observeCountUps(
         const el = entry.target as HTMLElement;
         const fmt = tracked.get(el);
         obs.unobserve(el);
-        if (fmt) runCountUp(el, fmt, options.duration ?? 1200);
+        if (fmt) runCountUp(el, fmt, options.duration ?? themeDuration());
       }
     },
     { threshold: options.threshold ?? 0.4, rootMargin: '0px 0px -40px 0px' },

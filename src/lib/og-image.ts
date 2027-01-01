@@ -2,6 +2,7 @@ import satori from "satori";
 import sharp from "sharp";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
+import { COLOR, VALUE } from "./design-tokens.js";
 
 const OG_WIDTH = 1200;
 const OG_HEIGHT = 630;
@@ -11,7 +12,7 @@ const INTER_BOLD = await readFile(
 );
 
 const FONTS = [
-  { name: "Inter", data: INTER_BOLD, weight: 700 as const, style: "normal" as const },
+  { name: VALUE["--font-og"], data: INTER_BOLD, weight: 700 as const, style: "normal" as const },
 ];
 
 /** Render the DEFLOCK/SC logo overlay as a transparent PNG via Satori. */
@@ -46,7 +47,7 @@ async function renderLogoOverlay(): Promise<Buffer> {
                       width: "10px",
                       height: "10px",
                       borderRadius: "50%",
-                      backgroundColor: "#dc2626",
+                      backgroundColor: COLOR.primary,
                     },
                   },
                 },
@@ -56,11 +57,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "DEFLOCK",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
-                      color: "#ffffff",
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
+                      color: COLOR.white,
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -70,11 +71,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "/",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
-                      color: "#dc2626",
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
+                      color: COLOR.primary,
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -84,11 +85,11 @@ async function renderLogoOverlay(): Promise<Buffer> {
                   props: {
                     children: "SC",
                     style: {
-                      fontSize: 22,
-                      fontWeight: 700,
-                      color: "#ffffff",
-                      letterSpacing: "0.12em",
-                      fontFamily: "Inter",
+                      fontSize: VALUE["--og-logo-size"],
+                      fontWeight: VALUE["--font-weight-bold"],
+                      color: COLOR.white,
+                      letterSpacing: VALUE["--og-logo-tracking"],
+                      fontFamily: VALUE["--font-og"],
                     },
                   },
                 },
@@ -112,7 +113,7 @@ async function generateWithImage(featuredImage: string): Promise<Buffer> {
 
   // Resize to cover OG dimensions on a dark background
   const base = await sharp(imgBuf)
-    .resize(OG_WIDTH, OG_HEIGHT, { fit: "contain", background: "#111111" })
+    .resize(OG_WIDTH, OG_HEIGHT, { fit: "contain", background: COLOR["surface-inset"] })
     .png()
     .toBuffer();
 
@@ -137,8 +138,8 @@ async function generateTextCard(title: string): Promise<Buffer> {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: "60px",
-          backgroundColor: "#111111",
-          fontFamily: "Inter",
+          backgroundColor: COLOR["surface-inset"],
+          fontFamily: VALUE["--font-og"],
         },
         children: [
           {
@@ -147,7 +148,7 @@ async function generateTextCard(title: string): Promise<Buffer> {
               style: {
                 width: "80px",
                 height: "6px",
-                backgroundColor: "#dc2626",
+                backgroundColor: COLOR.primary,
                 marginBottom: "24px",
               },
             },
@@ -157,10 +158,10 @@ async function generateTextCard(title: string): Promise<Buffer> {
             props: {
               children: title,
               style: {
-                fontSize: title.length > 60 ? 48 : 64,
-                fontWeight: 700,
-                color: "#ffffff",
-                lineHeight: 1.2,
+                fontSize: title.length > 60 ? VALUE["--og-title-size-long"] : VALUE["--og-title-size"],
+                fontWeight: VALUE["--font-weight-bold"],
+                color: COLOR.white,
+                lineHeight: VALUE["--og-title-leading"],
                 marginBottom: "24px",
               },
             },
@@ -170,9 +171,9 @@ async function generateTextCard(title: string): Promise<Buffer> {
             props: {
               children: "DeflockSC",
               style: {
-                fontSize: 24,
-                color: "#737373",
-                fontWeight: 700,
+                fontSize: VALUE["--og-brand-size"],
+                color: COLOR["fg-subtle"],
+                fontWeight: VALUE["--font-weight-bold"],
               },
             },
           },
